@@ -1,5 +1,6 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { ArrowUp } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -49,15 +50,15 @@ const ScrollToTopButton = () => {
   };
 
   return (
-    <div
+    <button
+      type="button"
       className={`scroll-to-top ${isVisible ? 'visible' : ''}`}
       onClick={scrollToTop}
-      style={{ cursor: 'pointer' }}
+      aria-label="Scroll to top"
+      title="Scroll to top"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 19V5M12 5L7 10M12 5L17 10" stroke="#333" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    </div>
+      <ArrowUp size={20} strokeWidth={2.2} aria-hidden="true" />
+    </button>
   );
 };
 
@@ -94,8 +95,8 @@ function AppContent() {
                     <Route path="/spirituality/temples" element={<PageImports.Temples />} />
                     <Route path="/spirituality/churches" element={<PageImports.Churches />} />
                     <Route path="/spirituality/masjids" element={<PageImports.Masjids />} />
-                    <Route path="/religion-east-godavari" element={<PageImports.ReligionPage />} />
-                    <Route path="/wellness-east-godavari" element={<PageImports.PhotoGallery />} />
+                    <Route path="/religion-polavaram" element={<PageImports.ReligionPage />} />
+                    <Route path="/wellness-polavaram" element={<PageImports.PhotoGallery />} />
                     <Route path="/experiences" element={<PageImports.ExperiencesPage />} />
                     <Route path="/experience/:category/:experienceId" element={<PageImports.ExperienceDetail />} />
                     <Route path="/destination-page/:id" element={<PageImports.DestinationDetailPage />} />
@@ -107,7 +108,7 @@ function AppContent() {
                     <Route path="/services/:destinationId" element={<PageImports.DestinationServices />} />
                     <Route path="/all-tour-guides" element={<PageImports.AllTourGuides />} />
                     <Route path="/how-to-reach" element={<PageImports.HowToReach />} />
-                    <Route path="/east-godavari-map" element={<PageImports.EastGodavariMap />} />
+                    <Route path="/polavaram-map" element={<PageImports.PolavaramMap />} />
                     <Route path="/living-facilities" element={<PageImports.LivingFacilities />} />
                     <Route path="/hospitality/:id" element={<PageImports.HospitalityDetail />} />
                     <Route path="/all-tourist-offices" element={<PageImports.AllTouristOffices />} />

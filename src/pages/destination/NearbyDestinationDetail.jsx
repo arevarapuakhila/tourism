@@ -1,6 +1,9 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Ambulance, ArrowRight, Bus, Camera, ChevronRight, Flame, MapPin, Phone, Plane, Siren, TrainFront } from 'lucide-react';
 import { destinations } from '../../data/content';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import './DestinationDetail.css';
 
 const getNearbyDestinationPath = (nearbyDest) => {
   if (!nearbyDest) return '#';
@@ -100,14 +103,14 @@ const NearbyDestinationDetail = () => {
 
       {/* Top Navigation Links */}
       <div style={{
-        background: '#FFF9E1',
+        background: '#F7F5EF',
         padding: '1rem 0',
-        borderBottom: '1px solid #e0e0e0'
+        borderBottom: '1px solid rgba(217, 199, 163, 0.65)'
       }}>
         <div className="container" style={{
           display: 'flex',
           justifyContent: 'center',
-          gap: '2rem',
+          gap: '1.5rem',
           flexWrap: 'wrap'
         }}>
           {destData.topLinks.map((link, index) => (
@@ -115,11 +118,11 @@ const NearbyDestinationDetail = () => {
               key={index}
               href={link.link}
               style={{
-                color: '#FF9D00',
+                color: '#123B32',
                 textDecoration: 'none',
                 fontSize: '14px',
-                fontWeight: '500',
-                padding: '0.5rem 1rem'
+                fontWeight: '600',
+                padding: '0.45rem 0.9rem'
               }}
             >
               {link.title}
@@ -131,15 +134,15 @@ const NearbyDestinationDetail = () => {
       {/* Main Content */}
       <div className="container" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
         {/* Description Section */}
-        <div className="destination-detail-overview-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '3rem', marginBottom: '3rem' }}>
+        <div className="destination-detail-overview-grid">
           <div>
             <h2 style={{
-              fontSize: '2.5rem',
-              fontFamily: 'Georgia, serif',
-              fontWeight: '400',
-              lineHeight: '1.3',
-              marginBottom: '2rem',
-              color: '#333'
+              fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)',
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontWeight: '600',
+              lineHeight: '1.25',
+              marginBottom: '1.5rem',
+              color: '#123B32'
             }}>
               {destData.description.title}
             </h2>
@@ -147,7 +150,7 @@ const NearbyDestinationDetail = () => {
               <p key={index} style={{
                 fontSize: '16px',
                 lineHeight: '1.8',
-                color: '#4F5051',
+                color: '#52625E',
                 marginBottom: '1.5rem'
               }}>
                 {paragraph}
@@ -158,57 +161,37 @@ const NearbyDestinationDetail = () => {
           {/* Right Sidebar */}
           <div>
             {/* Contact Card */}
-            <div style={{
-              background: 'white',
-              border: '1px solid #e0e0e0',
-              borderRadius: '8px',
-              padding: '2rem',
-              marginBottom: '2rem'
-            }}>
+            <div className="dest-sidebar-card">
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginBottom: '1rem',
-                cursor: 'pointer'
+                gap: '0.75rem'
               }}>
-                <h3 style={{
-                  fontSize: '1.5rem',
-                  fontFamily: 'Georgia, serif',
-                  margin: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
-                }}>
-                  <span>📞</span> Contact
+                <h3 className="dest-sidebar-heading">
+                  <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest">
+                    <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span>Contact</span>
                 </h3>
-                <span style={{ color: '#FF9D00', fontSize: '1.5rem' }}>›</span>
+                <Link to="/contact" aria-label="Go to Contact page" style={{ color: '#1F6B68', display: 'inline-flex', alignItems: 'center' }}>
+                  <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
             {/* View On Map */}
-            <div style={{
-              background: 'white',
-              border: '1px solid #e0e0e0',
-              borderRadius: '8px',
-              padding: '2rem',
-              marginBottom: '2rem'
-            }}>
-              <h3 style={{
-                fontSize: '1.5rem',
-                fontFamily: 'Georgia, serif',
-                marginBottom: '1.5rem',
-                color: '#333',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}>
-                <span>📍</span> View On Map
+            <div className="dest-sidebar-card">
+              <h3 className="dest-sidebar-heading" style={{ marginBottom: '1.25rem' }}>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--teal">
+                  <MapPin size={18} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span>View On Map</span>
               </h3>
               <div style={{
                 width: '100%',
                 height: '220px',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 overflow: 'hidden',
                 cursor: 'pointer'
               }}>
@@ -234,19 +217,16 @@ const NearbyDestinationDetail = () => {
                   <div style={{
                     width: '100%',
                     height: '100%',
-                    background: '#f5f5f5',
+                    background: '#F7F5EF',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.5rem',
-                    color: '#999',
+                    color: '#52625E',
                     fontSize: '14px'
                   }}>
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF9D00" strokeWidth="1.5">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
+                    <MapPin size={32} strokeWidth={1.6} color="#1F6B68" aria-hidden="true" />
                     <span>Map location unavailable</span>
                   </div>
                 )}
@@ -254,104 +234,57 @@ const NearbyDestinationDetail = () => {
             </div>
 
             {/* Emergency Contacts */}
-            <div style={{
-              background: '#f8f9fa',
-              border: '1px solid #e0e0e0',
-              borderRadius: '12px',
-              padding: '1.5rem',
-              marginBottom: '2rem'
-            }}>
-              <h3 style={{
-                fontSize: '1.5rem',
-                fontFamily: 'Georgia, serif',
-                marginBottom: '1rem',
-                color: '#333',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}>
-                <span>🆘</span> Emergency Contacts
+            <div className="dest-emergency-card">
+              <h3 className="dest-sidebar-heading" style={{ marginBottom: '0.4rem' }}>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
+                  <Siren size={18} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span>Emergency Contacts</span>
               </h3>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '1rem' }}>
+              <p style={{ fontSize: '14px', color: '#52625E', marginBottom: '1rem' }}>
                 24/7 Helpline Numbers
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  background: 'white',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid #e0e0e0'
-                }}>
-                  <span style={{ fontSize: '1.3rem' }}>🚔</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ fontSize: '12px', color: '#999', margin: 0, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Police</p>
-                    <p style={{ fontSize: '1.1rem', color: '#333', margin: 0, fontWeight: '600' }}>100, 112</p>
+              <div className="dest-emergency-list">
+                <div className="dest-emergency-row">
+                  <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
+                    <Siren size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <div className="dest-emergency-row-info">
+                    <p className="dest-emergency-row-label">Police</p>
+                    <p className="dest-emergency-row-number">100, 112</p>
                   </div>
-                  <a href="tel:100" style={{
-                    padding: '0.4rem 0.75rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '6px',
-                    textDecoration: 'none',
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    whiteSpace: 'nowrap'
-                  }}>Call Now</a>
+                  <a href="tel:100" className="dest-emergency-call-btn">
+                    <Phone size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>Call Now</span>
+                  </a>
                 </div>
-                
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  background: 'white',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid #e0e0e0'
-                }}>
-                  <span style={{ fontSize: '1.3rem' }}>🚒</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ fontSize: '12px', color: '#999', margin: 0, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Fire</p>
-                    <p style={{ fontSize: '1.1rem', color: '#333', margin: 0, fontWeight: '600' }}>101</p>
+
+                <div className="dest-emergency-row">
+                  <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
+                    <Flame size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <div className="dest-emergency-row-info">
+                    <p className="dest-emergency-row-label">Fire</p>
+                    <p className="dest-emergency-row-number">101</p>
                   </div>
-                  <a href="tel:101" style={{
-                    padding: '0.4rem 0.75rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '6px',
-                    textDecoration: 'none',
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    whiteSpace: 'nowrap'
-                  }}>Call Now</a>
+                  <a href="tel:101" className="dest-emergency-call-btn">
+                    <Phone size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>Call Now</span>
+                  </a>
                 </div>
-                
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  background: 'white',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '8px',
-                  border: '1px solid #e0e0e0'
-                }}>
-                  <span style={{ fontSize: '1.3rem' }}>🚑</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ fontSize: '12px', color: '#999', margin: 0, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Ambulance</p>
-                    <p style={{ fontSize: '1.1rem', color: '#333', margin: 0, fontWeight: '600' }}>102, 108</p>
+
+                <div className="dest-emergency-row">
+                  <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
+                    <Ambulance size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <div className="dest-emergency-row-info">
+                    <p className="dest-emergency-row-label">Ambulance</p>
+                    <p className="dest-emergency-row-number">102, 108</p>
                   </div>
-                  <a href="tel:102" style={{
-                    padding: '0.4rem 0.75rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '6px',
-                    textDecoration: 'none',
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    whiteSpace: 'nowrap'
-                  }}>Call Now</a>
+                  <a href="tel:102" className="dest-emergency-call-btn">
+                    <Phone size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>Call Now</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -381,22 +314,18 @@ const NearbyDestinationDetail = () => {
           }}>
             How To Reach
           </h2>
-          <div className="destination-detail-travel-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '2rem'
-          }}>
-            <div style={{ background: '#f8f9fa', borderRadius: '12px', padding: '1.5rem' }}>
+          <div className="destination-detail-travel-grid">
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1rem',
-                marginBottom: '1rem'
+                gap: '0.75rem',
+                marginBottom: '0.85rem'
               }}>
-                <span style={{ fontSize: '2rem' }}>🚌</span>
-                <h3 style={{ fontSize: '1.5rem', fontFamily: 'Georgia, serif', margin: 0 }}>{destData.howToReach.byBus?.title || 'By Bus'}</h3>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Bus size={18} strokeWidth={1.9} aria-hidden="true" /></span>
+                <h3 style={{ fontSize: '1.3rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byBus?.title || 'By Bus'}</h3>
               </div>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '1.25rem', lineHeight: '1.5' }}>
+              <p style={{ fontSize: '14px', color: '#52625E', marginBottom: '1.25rem', lineHeight: '1.55' }}>
                 {destData.howToReach.byBus?.description || ''}
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -409,20 +338,15 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#1F6B68',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
+                  <MapPin size={14} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
                 <a
@@ -434,34 +358,30 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#FF9D00',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#123B32',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   Book Now
                 </a>
               </div>
             </div>
-            <div style={{ background: '#f8f9fa', borderRadius: '12px', padding: '1.5rem' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1rem',
-                marginBottom: '1rem'
+                gap: '0.75rem',
+                marginBottom: '0.85rem'
               }}>
-                <span style={{ fontSize: '2rem' }}>✈️</span>
-                <h3 style={{ fontSize: '1.5rem', fontFamily: 'Georgia, serif', margin: 0 }}>{destData.howToReach.byFlight?.title || 'By Flight'}</h3>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--teal"><Plane size={18} strokeWidth={1.9} aria-hidden="true" /></span>
+                <h3 style={{ fontSize: '1.3rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byFlight?.title || 'By Flight'}</h3>
               </div>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '1.25rem', lineHeight: '1.5' }}>
+              <p style={{ fontSize: '14px', color: '#52625E', marginBottom: '1.25rem', lineHeight: '1.55' }}>
                 {destData.howToReach.byFlight?.description || ''}
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -474,20 +394,15 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#1F6B68',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
+                  <MapPin size={14} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
                 <a
@@ -499,34 +414,30 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#FF9D00',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#123B32',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   Book Now
                 </a>
               </div>
             </div>
-            <div style={{ background: '#f8f9fa', borderRadius: '12px', padding: '1.5rem' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1rem',
-                marginBottom: '1rem'
+                gap: '0.75rem',
+                marginBottom: '0.85rem'
               }}>
-                <span style={{ fontSize: '2rem' }}>🚂</span>
-                <h3 style={{ fontSize: '1.5rem', fontFamily: 'Georgia, serif', margin: 0 }}>{destData.howToReach.byTrain?.title || 'By Train'}</h3>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--gold"><TrainFront size={18} strokeWidth={1.9} aria-hidden="true" /></span>
+                <h3 style={{ fontSize: '1.3rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byTrain?.title || 'By Train'}</h3>
               </div>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '1.25rem', lineHeight: '1.5' }}>
+              <p style={{ fontSize: '14px', color: '#52625E', marginBottom: '1.25rem', lineHeight: '1.55' }}>
                 {destData.howToReach.byTrain?.description || ''}
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -539,20 +450,15 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#1a6b7a',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#1F6B68',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
+                  <MapPin size={14} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
                 <a
@@ -564,19 +470,15 @@ const NearbyDestinationDetail = () => {
                     alignItems: 'center',
                     gap: '0.4rem',
                     padding: '0.5rem 1rem',
-                    background: '#FF9D00',
-                    color: 'white',
-                    borderRadius: '8px',
+                    background: '#123B32',
+                    color: '#F7F5EF',
+                    borderRadius: '999px',
                     textDecoration: 'none',
                     fontSize: '13px',
-                    fontWeight: '500',
-                    border: 'none',
-                    cursor: 'pointer'
+                    fontWeight: '600'
                   }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   Book Now
                 </a>
               </div>
@@ -587,15 +489,9 @@ const NearbyDestinationDetail = () => {
         {/* Photo Gallery Section - Main Destination */}
         {dest.gallery && dest.gallery.length > 0 && (
           <div style={{ marginBottom: '4rem' }}>
-            <h2 style={{
-              fontSize: '2.5rem',
-              fontFamily: 'Georgia, serif',
-              fontWeight: '400',
-              marginBottom: '0.5rem',
-              color: '#333',
-              textAlign: 'center'
-            }}>
-              📷 Photo Gallery
+            <h2 className="dest-section-heading">
+              <Camera size={26} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" />
+              <span>Photo Gallery</span>
             </h2>
             <p style={{
               textAlign: 'center',
@@ -624,7 +520,7 @@ const NearbyDestinationDetail = () => {
               const dots = document.querySelectorAll(`#gallery-dots-${dest.id} .gallery-dot`);
               const activeIndex = Math.round(scrollPercent * (dots.length - 1));
               dots.forEach((dot, i) => {
-                dot.style.background = i === activeIndex ? '#FF9D00' : '#ddd';
+                dot.style.background = i === activeIndex ? '#123B32' : '#ddd';
                 dot.style.transform = i === activeIndex ? 'scale(1.3)' : 'scale(1)';
               });
             }}
@@ -730,55 +626,15 @@ const NearbyDestinationDetail = () => {
           }}>
             Looking for nearby destinations? Check-out these!
           </p>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '2rem'
-          }}>
+          <div className="pt-photo-grid">
             {destData.nearbyDestinations.map((nearbyDest, index) => (
-              <Link
+              <PhotoFeatureCard
                 key={index}
                 to={getNearbyDestinationPath(nearbyDest)}
-                style={{
-                  textDecoration: 'none',
-                  color: 'inherit'
-                }}
-              >
-                <div style={{
-                  position: 'relative',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  height: '300px',
-                  cursor: 'pointer'
-                }}>
-                  <img
-                    src={nearbyDest.image}
-                    alt={nearbyDest.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover'
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: '2rem',
-                    background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)',
-                    color: 'white'
-                  }}>
-                    <h3 style={{
-                      fontFamily: 'Georgia, serif',
-                      fontSize: '1.5rem',
-                      margin: 0
-                    }}>
-                      {nearbyDest.title}
-                    </h3>
-                  </div>
-                </div>
-              </Link>
+                image={nearbyDest.image}
+                title={nearbyDest.title}
+                description={nearbyDest.description || 'Explore this nearby spot'}
+              />
             ))}
           </div>
         </div>
@@ -823,7 +679,7 @@ const NearbyDestinationDetail = () => {
               const dots = document.querySelectorAll(`#nearby-gallery-dots-${nearbyIndex} .gallery-dot`);
               const activeIndex = Math.round(scrollPercent * (dots.length - 1));
               dots.forEach((dot, i) => {
-                dot.style.background = i === activeIndex ? '#FF9D00' : '#ddd';
+                dot.style.background = i === activeIndex ? '#123B32' : '#ddd';
                 dot.style.transform = i === activeIndex ? 'scale(1.3)' : 'scale(1)';
               });
             }}
@@ -943,9 +799,9 @@ const NearbyDestinationDetail = () => {
                 key={index}
                 style={{
                   padding: '0.75rem 1.5rem',
-                  border: '1px solid #FF9D00',
+                  border: '1px solid #1F6B68',
                   background: 'white',
-                  color: '#FF9D00',
+                  color: '#123B32',
                   borderRadius: '25px',
                   cursor: 'pointer',
                   fontSize: '14px',
@@ -958,49 +814,15 @@ const NearbyDestinationDetail = () => {
           </div>
 
           {/* Hospitality Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '2rem'
-          }}>
+          <div className="pt-photo-grid">
             {destData.hospitalityServices.items.map((item, index) => (
-              <div
+              <PhotoFeatureCard
                 key={index}
-                style={{
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  height: '250px',
-                  position: 'relative',
-                  cursor: 'default'
-                }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover'
-                  }}
-                />
-                <div style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  padding: '1.5rem',
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)',
-                  color: 'white'
-                }}>
-                  <h3 style={{
-                    fontFamily: 'Georgia, serif',
-                    fontSize: '1.25rem',
-                    margin: 0
-                  }}>
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
+                image={item.image}
+                title={item.title}
+                description={item.description || `Accredited hospitality option near ${dest.heading}`}
+                showExplore={false}
+              />
             ))}
           </div>
         </div>
@@ -1015,8 +837,8 @@ const NearbyDestinationDetail = () => {
         height: '50px',
         borderRadius: '50%',
         background: 'white',
-        border: '2px solid #FF9D00',
-        color: '#FF9D00',
+        border: '2px solid #123B32',
+        color: '#123B32',
         fontSize: '1.5rem',
         cursor: 'pointer',
         boxShadow: '0 2px 8px rgba(0,0,0,0.2)',

@@ -10,7 +10,7 @@ const categories = [
     icon: '🛕',
     color: '#FF6B35',
     bgColor: '#FFF5EB',
-    description: 'Explore the ancient temples of East Godavari, where centuries-old architecture meets spiritual serenity.',
+    description: 'Explore the ancient temples of Polavaram, where centuries-old architecture meets spiritual serenity.',
     link: '/spirituality/temples'
   },
   {
@@ -19,7 +19,7 @@ const categories = [
     icon: '⛪',
     color: '#4A90D9',
     bgColor: '#EBF5FF',
-    description: 'Discover the beautiful churches of East Godavari, where stunning architecture and peaceful sanctuaries offer solace to the soul.',
+    description: 'Discover the beautiful churches of Polavaram, where stunning architecture and peaceful sanctuaries offer solace to the soul.',
     link: '/spirituality/churches'
   },
   {
@@ -28,7 +28,7 @@ const categories = [
     icon: '🕌',
     color: '#2E8B57',
     bgColor: '#F0FFF4',
-    description: 'Experience the peaceful ambiance of East Godavari\'s mosques, where Islamic architecture and spiritual devotion create an atmosphere of serenity.',
+    description: 'Experience the peaceful ambiance of Polavaram\'s mosques, where Islamic architecture and spiritual devotion create an atmosphere of serenity.',
     link: '/spirituality/masjids'
   }
 ];
@@ -61,8 +61,8 @@ const Spirituality = () => {
   return (
     <div className="spirituality-page">
       <Helmet>
-        <title>Spirituality in East Godavari - Temples, Churches & Mosques | East Godavari Tourism</title>
-        <meta name="description" content="Explore the spiritual heritage of East Godavari - ancient temples, serene churches, and peaceful mosques that reflect the region's diverse religious harmony." />
+        <title>Spirituality in Polavaram - Temples, Churches & Mosques | Polavaram Tourism</title>
+        <meta name="description" content="Explore the spiritual heritage of Polavaram - ancient temples, serene churches, and peaceful mosques that reflect the region's diverse religious harmony." />
       </Helmet>
 
       {/* Hero Section */}
@@ -87,7 +87,7 @@ const Spirituality = () => {
                 <h6 className="hero-category">Spiritual Journey</h6>
                 <h1 className="hero-title">
                   Discover the Divine
-                  <span className="hero-highlight"> Soul of East Godavari</span>
+                  <span className="hero-highlight"> Soul of Polavaram</span>
                 </h1>
                
               </div>

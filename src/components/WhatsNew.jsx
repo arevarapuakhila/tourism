@@ -1,34 +1,33 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowIcon, SectionHeader } from './HomeSectionHelpers';
-import { godavari_pushkaram, godavari_river } from '../data/content';
-import weedingdestination from '../assets/images/weedingdestination.jpg';
+import { godavari_river } from '../data/content';
 import polavaramDam from '../assets/images/polavaram-dam.jpg';
 
 const WhatsNew = () => {
   const [current, setCurrent] = useState(0);
-  const timerRef = useRef(null);
 
   const whatsNewItems = [
     {
-      heading: "Polavaram Irrigation Project",
-      description: "The Polavaram Project is a multi-purpose irrigation project on the Godavari River in the West Godavari district of Andhra Pradesh, India. It aims to provide water for irrigation, drinking, and hydroelectric power generation.",
+      heading: "Polavaram Project",
+      description: "Learn about the Polavaram Project and its setting along the Godavari River.",
       image: polavaramDam,
-      btnText: "More",
-      link: "https://www.east-godavariadventure.org/godavari-river-festival/"
+      btnText: "Learn More",
+      link: "/about"
     },
     {
-      heading: "Polavaram Travel Mart 2026",
-      description: "Register now to participate in Polavaram's biggest international travel trade event and connect with the global tourism community.",
+      heading: "Plan Your Visit",
+      description: "Check travel information and confirm current access conditions before visiting the project area.",
       image: godavari_river,
-      btnText: "Register Now",
-      link: "https://www.east-godavaritravelmart.org/ktm-2026-registrations-open-for-buyers-media/"
+      btnText: "Plan Trip",
+      link: "/plan-trip"
     },
     {
-      heading: "Destination Wedding",
-      description: "Whether it's sandy beaches, serene hills, or tranquil river islands, Polavaram offers a variety of perfect destination spots to provide the most memorable backdrop for your special day.",
-      image: weedingdestination,
-      btnText: "Explore",
-      link: "#"
+      heading: "Polavaram in Pictures",
+      description: "Browse photos and videos featuring Polavaram and the Godavari.",
+      image: polavaramDam,
+      btnText: "Explore Gallery",
+      link: "/photo-gallery"
     }
   ];
 
@@ -41,9 +40,6 @@ const WhatsNew = () => {
 
   const goToSlide = (index) => {
     setCurrent(index);
-    clearInterval(timerRef.current);
-    const timer = setInterval(() => setCurrent(prev => (prev + 1) % whatsNewItems.length), 12000);
-    timerRef.current = timer;
   };
 
   const item = whatsNewItems[current];
@@ -74,7 +70,7 @@ const WhatsNew = () => {
             <div className="whats-new-text">
               <h4>{item.heading}</h4>
               <p>{item.description}</p>
-              <a href={item.link} target="_blank" rel="noopener noreferrer" className="whats-new-btn">{item.btnText} <ArrowIcon color="#fff" /></a>
+              <Link to={item.link} className="whats-new-btn">{item.btnText} <ArrowIcon color="#fff" /></Link>
             </div>
           </div>
         </div>

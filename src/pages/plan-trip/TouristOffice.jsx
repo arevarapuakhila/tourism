@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Building2, ChevronLeft, Clock, Mail, MapPin, Phone, UserCheck } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const allDestinationData = {
@@ -38,11 +39,11 @@ const allDestinationData = {
 };
 
 const contactInfo = [
-  { icon: '📞', label: 'Phone Number', field: 'contact', color: '#00acc1' },
-  { icon: '📍', label: 'Address', field: 'address', color: '#4caf50' },
-  { icon: '✉️', label: 'Email ID', field: 'email', color: '#f44336' },
-  { icon: '👤', label: 'Officer In-Charge', field: 'officer', field2: 'designation', color: '#7b5ce6' },
-  { icon: '🕐', label: 'Operating Hours', field: 'hours', color: '#ff9800' }
+  { Icon: Phone, label: 'Phone Number', field: 'contact', bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)' },
+  { Icon: MapPin, label: 'Address', field: 'address', bg: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: 'rgba(18, 59, 50, 0.18)' },
+  { Icon: Mail, label: 'Email ID', field: 'email', bg: 'rgba(201, 79, 69, 0.1)', color: '#C94F45', border: 'rgba(201, 79, 69, 0.24)' },
+  { Icon: UserCheck, label: 'Officer In-Charge', field: 'officer', field2: 'designation', bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)' },
+  { Icon: Clock, label: 'Operating Hours', field: 'hours', bg: 'rgba(213, 168, 91, 0.16)', color: '#966B20', border: 'rgba(213, 168, 91, 0.36)' }
 ];
 
 const TouristOffice = () => {
@@ -70,18 +71,14 @@ const TouristOffice = () => {
   return (
     <div className="service-detail-page">
       <section className="service-detail-hero">
-        <div className="service-detail-particles">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="service-detail-particle" style={{
-              width: `${4 + Math.random() * 4}px`, height: `${4 + Math.random() * 4}px`,
-              left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`, animationDuration: `${6 + Math.random() * 4}s`
-            }} />
+        <div className="service-detail-particles" aria-hidden="true">
+          {[14, 32, 54, 72, 86].map((left, i) => (
+            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
-            <span>🏢</span>
+            <Building2 size={15} strokeWidth={2} aria-hidden="true" />
             <span>Tourist Information Center</span>
           </div>
           <h1>{data.name} - Tourist Office</h1>
@@ -91,7 +88,8 @@ const TouristOffice = () => {
 
       <div className="service-detail-content">
         <Link to="/all-tourist-offices" className="service-detail-back">
-          ‹ Back to All Offices
+          <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back to All Offices</span>
         </Link>
 
         <div className="service-detail-section-header">
@@ -100,27 +98,34 @@ const TouristOffice = () => {
         </div>
 
         <div className="service-detail-grid">
-          {contactInfo.map((info, index) => (
-            <div key={index} className="service-detail-card">
-              <div className="service-detail-card-icon" style={{ background: `${info.color}15`, color: info.color }}>
-                {info.icon}
+          {contactInfo.map((info, index) => {
+            const IconComp = info.Icon;
+            return (
+              <div key={index} className="service-detail-card">
+                <div
+                  className="service-detail-card-icon"
+                  style={{ background: info.bg, color: info.color, borderColor: info.border }}
+                >
+                  <IconComp size={21} strokeWidth={1.9} aria-hidden="true" />
+                </div>
+                <h3>{info.label}</h3>
+                <p>
+                  {office[info.field]}
+                  {info.field2 && (
+                    <span style={{ display: 'block', fontSize: '0.85rem', color: '#52625E', marginTop: '0.25rem' }}>
+                      {office[info.field2]}
+                    </span>
+                  )}
+                </p>
               </div>
-              <h3>{info.label}</h3>
-              <p>
-                {office[info.field]}
-                {info.field2 && (
-                  <span style={{ display: 'block', fontSize: '0.85rem', color: '#888', marginTop: '0.25rem' }}>
-                    {office[info.field2]}
-                  </span>
-                )}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="service-detail-bottom-back">
           <Link to="/all-tourist-offices" className="service-detail-btn">
-            ‹ Back to All Offices
+            <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Back to All Offices</span>
           </Link>
         </div>
       </div>

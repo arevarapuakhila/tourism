@@ -371,13 +371,9 @@
   line-height: 1.7;
 }
 
-/* ===== 5. MODERN SUBCATEGORY CARDS ===== */
+/* ===== 5. PHOTOGRAPHIC SUBCATEGORY CARDS GRID ===== */
 .experiences-page .subcategories {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
   margin-top: 2rem;
-  align-items: stretch;
 }
 
 .experiences-page .subcategory-card {
@@ -723,11 +719,6 @@
     font-size: 2.2rem;
   }
 
-  .experiences-page .subcategories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
   .experiences-page .featured-content h2 {
     font-size: 2.2rem;
   }
@@ -766,11 +757,6 @@
     font-size: 1.75rem;
   }
 
-  .experiences-page .subcategories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
   .experiences-page .experience-card {
     height: 360px;
     border-radius: 16px;
@@ -787,11 +773,5 @@
 
   .experiences-page .cta-actions {
     flex-direction: column;
-  }
-}
-
-@media (max-width: 768px) {
-  .experiences-page .subcategories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

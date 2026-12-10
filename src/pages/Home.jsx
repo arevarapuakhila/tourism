@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Volume2, VolumeX } from 'lucide-react';
 import WhatsNew from '../components/WhatsNew';
 import StunningWonders from '../components/StunningWonders';
-import CultureEastGodavari from '../components/CultureEastGodavari';
+import CulturePolavaram from '../components/CulturePolavaram';
 import MemoriesForALifetime from '../components/MemoriesForALifetime';
-import GatewayToEastGodavari from '../components/GatewayToEastGodavari';
+import GatewayToPolavaram from '../components/GatewayToPolavaram';
 import Events from '../components/Events';
 import PopularDestinations from '../components/PopularDestinations';
 import Spirituality from '../components/Spirituality';
@@ -94,7 +95,7 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
         onClick={toggleSound}
         aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
       >
-        <span aria-hidden="true">{isMuted ? '🔇' : '🔊'}</span>
+        {isMuted ? <VolumeX size={16} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={2} aria-hidden="true" />}
         <span>{isMuted ? 'Sound on' : 'Mute'}</span>
       </button>
       {status === 'loading' && (
@@ -108,21 +109,6 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
           Video unavailable
         </div>
       )}
-    </div>
-  );
-};
-const ScrollToTop = () => {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 300);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  return (
-    <div className={`scroll-to-top ${visible ? 'visible' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-      <svg className="progress-circle" viewBox="-1 -1 102 102" width="100%" height="100%">
-        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" fill="none" />
-      </svg>
     </div>
   );
 };
@@ -159,7 +145,7 @@ const Home = () => {
       <Helmet>
         <title>Welcome to Polavaram - Official Website of Department of Tourism, Government of Andhra Pradesh</title>
         <meta name="description" content="Polavaram Tourism official website provides text, photos, video, on travel destinations, hotels, accommodation, culture, heritage, art forms and people of God's own Country" />
-        <meta property="og:title" content="Welcome to Polavaram Tourism - Official Website of Department of Tourism, Government of Polavaram" />
+        <meta property="og:title" content="Welcome to Polavaram Tourism - Official Website of Department of Tourism, Government of Andhra Pradesh" />
       </Helmet>
       <HomeVideoBackdrop
         status={videoStatus}
@@ -169,15 +155,14 @@ const Home = () => {
       <Hero />
       <div className="home-scroll-section"><WhatsNew /></div>
       <div className="home-scroll-section"><StunningWonders /></div>
-      <div className="home-scroll-section"><CultureEastGodavari /></div>
+      <div className="home-scroll-section"><CulturePolavaram /></div>
       <div className="home-scroll-section"><MemoriesForALifetime /></div>
-      <div className="home-scroll-section"><GatewayToEastGodavari /></div>
+      <div className="home-scroll-section"><GatewayToPolavaram /></div>
       <div className="home-scroll-section"><Events /></div>
       <div className="home-scroll-section"><PopularDestinations /></div>
       <div className="home-scroll-section"><Spirituality /></div>
       <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery /></div>
       <div className="home-scroll-section"><VideoGallery /></div>
-      <ScrollToTop />
     </div>
   );
 };

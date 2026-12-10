@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
 
 const FarmVisitDetail = () => {
-  const { experienceId } = useParams();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [activeVideo, setActiveVideo] = useState(null);
@@ -44,12 +43,12 @@ const FarmVisitDetail = () => {
 
   // Farming villages data
   const farmingVillages = [
-    { name: 'Ramanayuni', district: 'East Godavari', mainCrop: 'Rice', area: '450 hectares', farmers: 120 },
-    { name: 'Korumam', district: 'East Godavari', mainCrop: 'Coconut', area: '320 hectares', farmers: 85 },
-    { name: 'Kakinada', district: 'East Godavari', mainCrop: 'Vegetables', area: '280 hectares', farmers: 95 },
-    { name: 'Kadiyam', district: 'East Godavari', mainCrop: 'Flowers', area: '190 hectares', farmers: 150 },
-    { name: 'Rajahmundry', district: 'East Godavari', mainCrop: 'Pulses', area: '360 hectares', farmers: 110 },
-    { name: 'Peddapuram', district: 'East Godavari', mainCrop: 'Oil Seeds', area: '410 hectares', farmers: 130 }
+    { name: 'Ramanayuni', district: 'Polavaram', mainCrop: 'Rice', area: '450 hectares', farmers: 120 },
+    { name: 'Korumam', district: 'Polavaram', mainCrop: 'Coconut', area: '320 hectares', farmers: 85 },
+    { name: 'Kakinada', district: 'Polavaram', mainCrop: 'Vegetables', area: '280 hectares', farmers: 95 },
+    { name: 'Kadiyam', district: 'Polavaram', mainCrop: 'Flowers', area: '190 hectares', farmers: 150 },
+    { name: 'Rajahmundry', district: 'Polavaram', mainCrop: 'Pulses', area: '360 hectares', farmers: 110 },
+    { name: 'Peddapuram', district: 'Polavaram', mainCrop: 'Oil Seeds', area: '410 hectares', farmers: 130 }
   ];
 
   if (!farmVisit) {
@@ -201,12 +200,12 @@ const FarmVisitDetail = () => {
               marginBottom: '2rem',
               textAlign: 'justify'
             }}>
-              Experience the authentic rural lifestyle of East Godavari through our immersive farm visit program. 
+              Experience the authentic rural lifestyle of Polavaram through our immersive farm visit program.
               Spend a day with local farmers and learn about sustainable agricultural practices that have been passed 
               down through generations. Get your hands dirty while participating in daily farming activities like 
               planting, harvesting, and caring for livestock. Enjoy fresh, organic meals prepared from farm-fresh 
               ingredients. This unique experience connects you with the land and the people who cultivate it, 
-              offering a genuine glimpse into the heart of East Godavari's agricultural heritage.
+              offering a genuine glimpse into the heart of Polavaram's agricultural heritage.
             </p>
 
             {farmVisit.location && (
@@ -274,7 +273,7 @@ const FarmVisitDetail = () => {
               🌾 Farming Villages
             </h2>
             <p style={{ fontSize: '16px', color: '#666' }}>
-              Explore the agricultural heartland of East Godavari
+              Explore the agricultural heartland of Polavaram
             </p>
           </div>
 
@@ -359,7 +358,7 @@ const FarmVisitDetail = () => {
               📍 Farm Locations
             </h2>
             <p style={{ fontSize: '16px', color: '#666' }}>
-              Explore farming villages across East Godavari
+              Explore farming villages across Polavaram
             </p>
           </div>
 
@@ -430,7 +429,7 @@ const FarmVisitDetail = () => {
                 >
                   <img 
                     src={imgUrl} 
-                    alt={`Farm Visit - Photo ${index + 1}`} 
+                    alt={`Farm Visit ${index + 1}`}
                     style={{ 
                       width: '100%', 
                       height: '100%', 

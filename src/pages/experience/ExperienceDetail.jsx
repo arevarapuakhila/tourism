@@ -10,7 +10,7 @@ const whereToExperience = {
     ['Amalapuram and Konaseema', 'Temple festivals and village celebrations are good places to experience living folk traditions and crafts.']
   ],
   cuisine: [
-    ['Kakinada', 'Explore seafood restaurants, evening snack streets, and local markets for coastal East Godavari flavours.'],
+    ['Kakinada', 'Explore seafood restaurants, evening snack streets, and local markets for coastal Polavaram flavours.'],
     ['Rajamahendravaram', 'Try traditional Andhra meals, sweets, and snacks around the main markets and riverfront areas.'],
     ['Amalapuram and Konaseema', 'Look for home-style food, coconut-based dishes, rice meals, and seasonal local specialities.']
   ],
@@ -27,7 +27,7 @@ const whereToExperience = {
   events: [
     ['Rajamahendravaram and Godavari ghats', 'Experience river festivals, Pushkaralu, Deepotsavam, and public cultural celebrations.'],
     ['Konaseema villages', 'Join seasonal Sankranti, Kanuma, coconut, and harvest traditions with local community guidance.'],
-    ['East Godavari temple towns', 'Visit Annavaram, Draksharamam, Ainavilli, Pithapuram, Samarlakota, Antarvedi, and Muramalla during their festival calendars.']
+    ['Polavaram temple towns', 'Visit Annavaram, Draksharamam, Ainavilli, Pithapuram, Samarlakota, Antarvedi, and Muramalla during their festival calendars.']
   ]
 };
 
@@ -54,7 +54,7 @@ const ExperienceDetail = () => {
       ],
       bestTime: 'October to March',
       duration: '2-3 hours',
-      location: 'Rajahmundry, East Godavari',
+      location: 'Rajahmundry, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1594751566205-61a0a3b2c6d4?w=800',
         'https://images.unsplash.com/photo-1518495978162-3e7a0b20f52b?w=800',
@@ -64,12 +64,12 @@ const ExperienceDetail = () => {
     'artforms-1': {
       title: 'Folk Dance Traditions',
       fullDescription: [
-        'East Godavari is home to diverse folk dance traditions that reflect the region\'s rich cultural tapestry. These dances are performed during festivals, harvest seasons, and community celebrations.',
+        'Polavaram is home to diverse folk dance traditions that reflect the region\'s rich cultural tapestry. These dances are performed during festivals, harvest seasons, and community celebrations.',
         'Each folk dance tells a unique story - from the energetic Jatara dance to the graceful Perini Shivatandavam. The performances feature traditional costumes, rhythmic beats, and synchronized movements that captivate audiences.'
       ],
       bestTime: 'November to February',
       duration: '1-2 hours',
-      location: 'Kakinada, East Godavari',
+      location: 'Kakinada, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1578922746465-d99e9f4aa655?w=800',
         'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
@@ -79,12 +79,12 @@ const ExperienceDetail = () => {
     'artforms-2': {
       title: 'Classical Music',
       fullDescription: [
-        'Experience the soul-stirring melodies of Carnatic classical music, a tradition that has flourished in East Godavari for centuries. The region has produced legendary musicians who have contributed to India\'s musical heritage.',
+        'Experience the soul-stirring melodies of Carnatic classical music, a tradition that has flourished in Polavaram for centuries. The region has produced legendary musicians who have contributed to India\'s musical heritage.',
         'From intricate ragas to devotional compositions, the musical performances showcase the depth and diversity of South Indian classical tradition. Many venues offer intimate acoustic settings for an immersive experience.'
       ],
       bestTime: 'December to May',
       duration: '2-3 hours',
-      location: 'Amalapuram, East Godavari',
+      location: 'Amalapuram, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
         'https://images.unsplash.com/photo-1519046904884-53103b34b689?w=800',
@@ -94,12 +94,12 @@ const ExperienceDetail = () => {
     'artforms-3': {
       title: 'Puppet Shows',
       fullDescription: [
-        'Puppet shows in East Godavari are a captivating art form that uses beautifully crafted puppets to narrate stories from epics like Ramayana and Mahabharata. The artisans create intricate puppets from wood and cloth.',
+        'Puppet shows in Polavaram are a captivating art form that uses beautifully crafted puppets to narrate stories from epics like Ramayana and Mahabharata. The artisans create intricate puppets from wood and cloth.',
         'The performances are accompanied by traditional music and are often interactive, engaging audiences of all ages. This ancient storytelling medium preserves cultural traditions and entertains with its unique charm.'
       ],
       bestTime: 'October to March',
       duration: '1-1.5 hours',
-      location: 'Yanam, East Godavari',
+      location: 'Yanam, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1549366021-9f761d450616?w=800',
         'https://images.unsplash.com/photo-1575550959106-43697dc5c2f3?w=800',
@@ -109,12 +109,12 @@ const ExperienceDetail = () => {
     'artforms-4': {
       title: 'Traditional Crafts',
       fullDescription: [
-        'East Godavari\'s traditional crafts reflect the artistic skills passed down through generations. From intricate wood carvings to delicate handloom textiles, each craft tells a story of cultural heritage.',
+        'Polavaram\'s traditional crafts reflect the artistic skills passed down through generations. From intricate wood carvings to delicate handloom textiles, each craft tells a story of cultural heritage.',
         'Artisan workshops offer hands-on experiences where visitors can learn traditional techniques and create their own souvenirs. The crafts make for perfect mementos of your cultural journey.'
       ],
       bestTime: 'All year round',
       duration: '2-4 hours',
-      location: 'Korumam, East Godavari',
+      location: 'Korumam, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1578655544558-ba6fbfd9b3d9?w=800',
         'https://images.unsplash.com/photo-1520013415900-f2453a6e6b88?w=800',
@@ -124,12 +124,12 @@ const ExperienceDetail = () => {
     'cuisine-0': {
       title: 'Seafood Delicacies',
       fullDescription: [
-        'East Godavari\'s coastal location ensures the freshest seafood, prepared using traditional recipes passed down through generations. From spicy fish curry to delicate prawn fry, each dish is a flavor explosion.',
+        'Polavaram\'s coastal location ensures the freshest seafood, prepared using traditional recipes passed down through generations. From spicy fish curry to delicate prawn fry, each dish is a flavor explosion.',
         'The cuisine combines local spices, coconut, and traditional cooking methods to create dishes that are both authentic and unforgettable. Many restaurants offer beachside dining for the complete coastal experience.'
       ],
       bestTime: 'All year round',
       duration: '1-2 hours',
-      location: 'Peddapuram, East Godavari',
+      location: 'Peddapuram, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1559825481-12a05cc00344?w=800',
         'https://images.unsplash.com/photo-1504006833117-8886a355efbf?w=800',
@@ -139,12 +139,12 @@ const ExperienceDetail = () => {
     'cuisine-1': {
       title: 'Traditional Rice Dishes',
       fullDescription: [
-        'Rice is the staple of East Godavari cuisine, and the region takes pride in its variety of rice dishes. From aromatic biryanis to flavorful pulaos, each dish is prepared with locally grown rice.',
+        'Rice is the staple of Polavaram cuisine, and the region takes pride in its variety of rice dishes. From aromatic biryanis to flavorful pulaos, each dish is prepared with locally grown rice.',
         'The secret lies in the perfect blend of spices, slow cooking techniques, and the quality of rice itself. These dishes are often accompanied by traditional pickles and papadams for a complete meal.'
       ],
       bestTime: 'All year round',
       duration: '1 hour',
-      location: 'Rajahmundry, East Godavari',
+      location: 'Rajahmundry, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1517384087698-da6db378eb1a?w=800',
         'https://images.unsplash.com/photo-1494783367193-149034c05e8f?w=800',
@@ -154,12 +154,12 @@ const ExperienceDetail = () => {
     'cuisine-2': {
       title: 'Local Snacks',
       fullDescription: [
-        'East Godavari\'s street food culture offers a delightful array of snacks that are both tasty and affordable. From crispy vada to spicy mirchi bajji, each snack is a burst of local flavors.',
+        'Polavaram\'s street food culture offers a delightful array of snacks that are both tasty and affordable. From crispy vada to spicy mirchi bajji, each snack is a burst of local flavors.',
         'These savory treats are perfect accompaniments to evening tea and are available at local markets and street corners. The recipes vary by region, offering unique taste experiences throughout the district.'
       ],
       bestTime: 'Evening hours',
       duration: '30 minutes',
-      location: 'Kakinada, East Godavari',
+      location: 'Kakinada, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800',
         'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800',
@@ -169,12 +169,12 @@ const ExperienceDetail = () => {
     'cuisine-3': {
       title: 'Traditional Sweets',
       fullDescription: [
-        'The sweet delicacies of East Godavari are renowned for their rich flavors and traditional preparation methods. From jaggery-based sweets to coconut delights, each dessert is a celebration of local ingredients.',
+        'The sweet delicacies of Polavaram are renowned for their rich flavors and traditional preparation methods. From jaggery-based sweets to coconut delights, each dessert is a celebration of local ingredients.',
         'These sweets are an integral part of festivals and celebrations, often prepared fresh in traditional sweet shops. The recipes have been preserved and passed down through generations of sweet makers.'
       ],
       bestTime: 'All year round',
       duration: '30 minutes',
-      location: 'Amalapuram, East Godavari',
+      location: 'Amalapuram, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1558961366-fa8fdf85db65?w=800',
         'https://images.unsplash.com/photo-1587736836465-1f8b3a5e2e2a?w=800',
@@ -184,12 +184,12 @@ const ExperienceDetail = () => {
     'cuisine-4': {
       title: 'Spice Blends',
       fullDescription: [
-        'East Godavari\'s spice markets offer an aromatic journey through traditional masalas and blends. The region\'s climate is perfect for growing a variety of spices that form the backbone of local cuisine.',
+        'Polavaram\'s spice markets offer an aromatic journey through traditional masalas and blends. The region\'s climate is perfect for growing a variety of spices that form the backbone of local cuisine.',
         'From fiery red chilies to aromatic cardamom, each spice blend is carefully crafted to enhance the flavors of traditional dishes. Visitors can tour spice gardens and learn about the cultivation process.'
       ],
       bestTime: 'October to March',
       duration: '1-2 hours',
-      location: 'Kadiyam, East Godavari',
+      location: 'Kadiyam, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1596040037271-6049900005eb?w=800',
         'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800',
@@ -199,12 +199,12 @@ const ExperienceDetail = () => {
     'cuisine-5': {
       title: 'Coconut Cuisine',
       fullDescription: [
-        'Coconut is an integral part of East Godavari\'s culinary tradition, used in everything from curries to sweets. The region\'s abundant coconut groves ensure fresh produce for traditional cooking.',
+        'Coconut is an integral part of Polavaram\'s culinary tradition, used in everything from curries to sweets. The region\'s abundant coconut groves ensure fresh produce for traditional cooking.',
         'Dishes range from coconut chutney and podi to elaborate curries where coconut milk forms the base. The versatility of coconut in local cuisine is truly remarkable and offers a unique gastronomic experience.'
       ],
       bestTime: 'All year round',
       duration: '1-2 hours',
-      location: 'Yanam, East Godavari',
+      location: 'Yanam, Polavaram',
       gallery: [
         'https://images.unsplash.com/photo-1565299624946-b9871cb9d620?w=800',
         'https://images.unsplash.com/photo-1558961366-fa8fdf85db65?w=800',
@@ -266,7 +266,7 @@ const ExperienceDetail = () => {
               About the Location
             </h3>
             <p style={{ fontSize: '14px', color: '#666', marginBottom: '1rem', lineHeight: '1.6' }}>
-              {details.location} is a beautiful destination in East Godavari, known for its rich cultural heritage and natural beauty. 
+              {details.location} is a beautiful destination in Polavaram, known for its rich cultural heritage and natural beauty.
               The area offers a perfect blend of tradition and modernity, making it a must-visit for cultural enthusiasts.
             </p>
             <p style={{ fontSize: '14px', color: '#666', marginBottom: '1rem', lineHeight: '1.6' }}>
@@ -278,7 +278,7 @@ const ExperienceDetail = () => {
               The cuisine is equally captivating with its unique blend of spices and traditional cooking methods passed down through generations.
             </p>
             <p style={{ fontSize: '14px', color: '#666', marginBottom: '0', lineHeight: '1.6' }}>
-              Visitors can experience the authentic local culture, traditional arts, and warm hospitality that East Godavari is famous for. 
+              Visitors can experience the authentic local culture, traditional arts, and warm hospitality that Polavaram is famous for.
               The scenic landscapes and historical significance make every moment memorable.
             </p>
           </div>
@@ -311,7 +311,7 @@ const ExperienceDetail = () => {
           <div className="experience-where-heading">
             <span className="experience-section-kicker">Plan your visit</span>
             <h2 id="where-to-experience-heading">Where to experience this</h2>
-            <p>Discover {details.title.toLowerCase()} through these East Godavari locations and local cultural settings.</p>
+            <p>Discover {details.title.toLowerCase()} through these Polavaram locations and local cultural settings.</p>
           </div>
           <div className="experience-where-grid">
             {experiencePlaces.map(([place, description]) => (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { hospitalityServices } from '../../data/content';
+import { Check, ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 
 const ServiceDetail = () => {
   const { id } = useParams();
@@ -212,9 +213,9 @@ const ServiceDetail = () => {
                   alignItems:'center',
                   gap:'0.5rem'
                 }}>
-                  <span>📞</span> Contact
+                  <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Phone size={17} strokeWidth={1.9} aria-hidden="true" /></span><span>Contact</span>
                 </h3>
-                <span style={{color:'#FF9D00',fontSize:'1.5rem'}}>›</span>
+                <ChevronRight size={20} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
               </div>
             </div>
 
@@ -243,10 +244,7 @@ const ServiceDetail = () => {
                 justifyContent:'center',
                 position:'relative'
               }}>
-                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#FF9D00" strokeWidth="1">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
+                <MapPin size={52} strokeWidth={1.4} color="#1F6B68" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -265,7 +263,7 @@ const ServiceDetail = () => {
           </h2>
           <div style={{
             display:'grid',
-            gridTemplateColumns:'repeat(2, 1fr)',
+            gridTemplateColumns:'repeat(auto-fit, minmax(260px, 1fr))',
             gap:'1.5rem'
           }}>
             {service.features.map((feature, index) => (
@@ -277,7 +275,7 @@ const ServiceDetail = () => {
                 background:'#f9f9f9',
                 borderRadius:'8px'
               }}>
-                <span style={{color:'#FF9D00',fontSize:'1.5rem'}}>✓</span>
+                <Check size={18} strokeWidth={2.2} color="#1F6B68" aria-hidden="true" />
                 <p style={{fontSize:'16px',color:'#333',margin:0}}>{feature}</p>
               </div>
             ))}
@@ -298,7 +296,7 @@ const ServiceDetail = () => {
           </h2>
           <div style={{
             display:'grid',
-            gridTemplateColumns:'repeat(3, 1fr)',
+            gridTemplateColumns:'repeat(auto-fit, minmax(240px, 1fr))',
             gap:'2rem'
           }}>
             {service.gallery.map((image, index) => (
@@ -332,7 +330,7 @@ const ServiceDetail = () => {
           </h2>
           <div style={{
             display:'grid',
-            gridTemplateColumns:'repeat(2, 1fr)',
+            gridTemplateColumns:'repeat(auto-fit, minmax(260px, 1fr))',
             gap:'2rem',
             maxWidth:'800px',
             margin:'0 auto'
@@ -344,7 +342,7 @@ const ServiceDetail = () => {
               padding:'2rem',
               textAlign:'center'
             }}>
-              <div style={{fontSize:'2rem',marginBottom:'1rem'}}>📞</div>
+              <div className="pt-icon-box pt-icon-box--forest" style={{ margin: "0 auto 1rem" }}><Phone size={22} strokeWidth={1.9} aria-hidden="true" /></div>
               <h3 style={{fontFamily:'Georgia, serif',fontSize:'1.25rem',marginBottom:'0.5rem'}}>Call Us</h3>
               <p style={{fontSize:'16px',color:'#666'}}>{service.quickInfo.contact}</p>
             </div>
@@ -355,7 +353,7 @@ const ServiceDetail = () => {
               padding:'2rem',
               textAlign:'center'
             }}>
-              <div style={{fontSize:'2rem',marginBottom:'1rem'}}>✉️</div>
+              <div className="pt-icon-box pt-icon-box--teal" style={{ margin: "0 auto 1rem" }}><Mail size={22} strokeWidth={1.9} aria-hidden="true" /></div>
               <h3 style={{fontFamily:'Georgia, serif',fontSize:'1.25rem',marginBottom:'0.5rem'}}>Email Us</h3>
               <p style={{fontSize:'16px',color:'#666'}}>{service.quickInfo.email}</p>
             </div>

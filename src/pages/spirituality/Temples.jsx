@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import exploreKotipalliTemple from '../../assets/images/explore-kotipalli-temple.jpg';
 import exploreRamanayuniTemple from '../../assets/images/explore-ramanayuni-temple.jpg';
 import exploreKorukondaTemple from '../../assets/images/explore-korukonda-temple.jpg';
@@ -56,44 +56,31 @@ const Temples = () => {
   return (
     <div className="spirituality-page">
       <Helmet>
-        <title>Temples in East Godavari | East Godavari Tourism</title>
-        <meta name="description" content="Explore the ancient temples of East Godavari - Kotipalli, Ramanayuni, Korukonda, Kakinada Ramalayam and more." />
+        <title>Temples in Polavaram | Polavaram Tourism</title>
+        <meta name="description" content="Explore the ancient temples of Polavaram - Kotipalli, Ramanayuni, Korukonda, Kakinada Ramalayam and more." />
       </Helmet>
 
       {/* Hero Section */}
      
 
       {/* Cards Section - Matching Experiences Page Style */}
-      <section className="spirituality-items-section" style={{ background: '#FFF5EB' }}>
+      <section className="spirituality-items-section" style={{ background: '#F7F5EF' }}>
         <div className="container">
           <div className="spirituality-items-header fade-in">
             <h2>Explore Temples</h2>
-            <p>Discover the divine temples that showcase the rich spiritual heritage of East Godavari</p>
+            <p>Discover the divine temples that showcase the rich spiritual heritage of Polavaram</p>
           </div>
-          <div className="spirituality-items-grid">
+          <div className="spirituality-items-grid pt-photo-grid">
             {templeItems.map((item, i) => (
-              <Link
+              <PhotoFeatureCard
                 key={i}
                 to={item.link}
-                className="spirituality-subcategory-card fade-in"
-                style={{ animationDelay: `${i * 0.1}s` }}
-              >
-                <div className="spirituality-card-image-wrapper">
-                  <img src={item.image} alt={item.title} loading="lazy" />
-                  <div className="spirituality-card-image-overlay"></div>
-                  <span className="spirituality-card-badge" style={{ color: '#FF6B35' }}>Temple</span>
-                </div>
-                <div className="spirituality-subcategory-card-content">
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
-                </div>
-                <div className="spirituality-card-explore-btn">
-                  <span>Explore</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </Link>
+                image={item.image}
+                title={item.title}
+                description={item.description}
+                className="fade-in"
+                style={{ animationDelay: `${i * 0.08}s` }}
+              />
             ))}
           </div>
         </div>

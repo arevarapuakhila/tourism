@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowIcon, SectionHeader } from './HomeSectionHelpers';
 import { jack_fruit } from '../data/content';
 
-const GatewayToEastGodavari = () => (
+const GatewayToPolavaram = () => (
   <section className="section">
     <div className="container">
       <div className="gateway-section">
@@ -25,4 +25,4 @@ const GatewayToEastGodavari = () => (
   </section>
 );
 
-export default GatewayToEastGodavari;
+export default GatewayToPolavaram;

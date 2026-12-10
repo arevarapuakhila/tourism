@@ -1,5 +1,57 @@
 import React, { useEffect } from 'react';
+import {
+  Ambulance,
+  Building2,
+  Clock,
+  Flame,
+  Info,
+  Mail,
+  MapPin,
+  Phone,
+  Siren
+} from 'lucide-react';
 import './Contact.css';
+
+const emergencyServices = [
+  {
+    id: 'police',
+    title: 'Police Service',
+    description: '24/7 law enforcement & visitor safety response',
+    icon: Siren,
+    tone: 'emergency',
+    numbers: [
+      { label: '100', tel: '100' },
+      { label: '112', tel: '112' }
+    ]
+  },
+  {
+    id: 'ambulance',
+    title: 'Ambulance',
+    description: 'Rapid medical & trauma emergency dispatch',
+    icon: Ambulance,
+    tone: 'emergency',
+    numbers: [
+      { label: '102', tel: '102' },
+      { label: '108', tel: '108' }
+    ]
+  },
+  {
+    id: 'fire',
+    title: 'Fire Service',
+    description: 'Fire & rescue emergency support',
+    icon: Flame,
+    tone: 'emergency',
+    numbers: [{ label: '101', tel: '101' }]
+  },
+  {
+    id: 'helpline',
+    title: 'Tourist Helpline',
+    description: 'Official visitor assistance & travel guidance',
+    icon: Info,
+    tone: 'helpline',
+    numbers: [{ label: '1313', tel: '1313' }]
+  }
+];
 
 const Contact = () => {
   useEffect(() => {
@@ -8,116 +60,127 @@ const Contact = () => {
 
   return (
     <div className="contact-page">
-      {/* Hero Section */}
-      <section className="contact-hero">
-        <div className="contact-hero-decoration" style={{ width: '600px', height: '600px', top: '-10%', left: '-5%' }}></div>
-        <div className="contact-hero-decoration" style={{ width: '400px', height: '400px', bottom: '-5%', right: '-5%' }}></div>
+      <div className="contact-container">
+        {/* Concise Government Page Header */}
+        <header className="contact-page-header">
+          <span className="contact-eyebrow">Department of Tourism · Government of Andhra Pradesh</span>
+          <h1>Emergency &amp; Contact Services</h1>
+          <p>
+            Access verified emergency response helplines across Polavaram District or reach the Department of Polavaram Tourism for official travel assistance.
+          </p>
+        </header>
 
-        <div className="contact-hero-particles">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="contact-hero-particle" style={{
-              left: `${10 + Math.random() * 80}%`,
-              top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              width: `${3 + Math.random() * 5}px`,
-              height: `${3 + Math.random() * 5}px`,
-            }} />
-          ))}
-        </div>
-
-        <div className="contact-hero-content">
-          <div className="contact-hero-badge">
-            <span>📞</span>
-            <span>Polavaram Tourism</span>
-          </div>
-          <h1>Get In Touch</h1>
-          <p>We're here to assist you with any questions or concerns about your East Godavari tourism experience</p>
-        </div>
-      </section>
-
-      <div className="container">
         {/* Emergency Contacts Section */}
-        <section className="contact-section">
+        <section className="contact-section" aria-labelledby="emergency-contacts-heading">
           <div className="section-header-modern">
             <div className="section-badge">Immediate Assistance</div>
-            <h2>Emergency Contacts</h2>
-            <p>Get in touch with the Department of Tourism, East Godavari</p>
+            <h2 id="emergency-contacts-heading">Emergency Contacts</h2>
+            <p>Tap any verified helpline number below to connect directly</p>
           </div>
 
           <div className="emergency-cards-container">
-            <div className="emergency-card">
-              <div className="emergency-card-icon">🚨</div>
-              <h3>Police Service</h3>
-              <p>Emergency Response</p>
-              <div className="emergency-card-numbers">
-                <a href="tel:100">100</a>
-                <a href="tel:112">112</a>
-              </div>
-            </div>
-
-            <div className="emergency-card">
-              <div className="emergency-card-icon">🚑</div>
-              <h3>Ambulance</h3>
-              <p>Medical Emergency</p>
-              <div className="emergency-card-numbers">
-                <a href="tel:102">102</a>
-                <a href="tel:108">108</a>
-              </div>
-            </div>
-
-            <div className="emergency-card">
-              <div className="emergency-card-icon">🚒</div>
-              <h3>Fire Service</h3>
-              <p>Fire Emergency</p>
-              <div className="emergency-card-numbers">
-                <a href="tel:101">101</a>
-              </div>
-            </div>
-
-            <div className="emergency-card">
-              <div className="emergency-card-icon">ℹ️</div>
-              <h3>Tourist Helpline</h3>
-              <p>Tourist Assistance</p>
-              <div className="emergency-card-numbers">
-                <a href="tel:1313">1313</a>
-              </div>
-            </div>
+            {emergencyServices.map((service) => {
+              const IconComponent = service.icon;
+              return (
+                <article
+                  key={service.id}
+                  className={`emergency-card ${service.tone === 'helpline' ? 'emergency-card--helpline' : ''}`}
+                >
+                  <div className="emergency-card-top">
+                    <span className="emergency-card-icon" aria-hidden="true">
+                      <IconComponent size={20} strokeWidth={1.75} />
+                    </span>
+                    <span className="emergency-card-tag">
+                      {service.tone === 'helpline' ? '24/7 Helpline' : 'Emergency'}
+                    </span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <div className="emergency-card-numbers">
+                    {service.numbers.map((item) => (
+                      <a
+                        key={item.tel}
+                        href={`tel:${item.tel}`}
+                        aria-label={`Call ${service.title} on ${item.label}`}
+                      >
+                        <Phone size={14} strokeWidth={2} aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        {/* Department Info Section */}
-        <section className="contact-section">
+        {/* Department Info / About Us Section */}
+        <section className="contact-section contact-section--about" aria-labelledby="department-about-heading">
           <div className="section-header-modern">
             <div className="section-badge">About Us</div>
-            <h2>Department of East Godavari Tourism</h2>
+            <h2 id="department-about-heading">Department of Polavaram Tourism</h2>
             <p>Your gateway to exploring the Land of Riches</p>
           </div>
 
           <div className="contact-grid">
-            <div className="contact-info-card">
-              <div className="card-icon-wrapper"></div>
-              <h3>Head Office</h3>
-              <p>
-                <strong>Department of Tourism</strong><br />
-                Government of Polavaram<br />
-                Tourism Bhavan, Kakinada<br />
-                Polavaram District, Andhra Pradesh
-              </p>
-            </div>
+            <article className="contact-info-card">
+              <div className="contact-card-heading">
+                <Building2 size={20} strokeWidth={1.75} aria-hidden="true" />
+                <h3>Head Office</h3>
+              </div>
+              <div className="contact-info-list">
+                <div className="contact-info-row">
+                  <MapPin size={17} strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <strong>Department of Tourism</strong>
+                    <br />
+                    Government of Andhra Pradesh
+                    <br />
+                    Tourism Bhavan, Kakinada
+                    <br />
+                    Polavaram District, Andhra Pradesh
+                  </div>
+                </div>
+              </div>
+            </article>
 
-            <div className="contact-info-card">
-              <div className="card-icon-wrapper">📞</div>
-              <h3>Contact Information</h3>
-              <p>
-                <strong>Phone:</strong> <a href="tel:+919988776600">+91 99887 76600</a><br />
-                <strong>Email:</strong> <a href="mailto:info@polavaramtourism.com">info@polavaramtourism.com</a><br />
-                <strong>Helpline:</strong> <a href="tel:1313">1313</a> (Toll Free)<br />
-                <strong>Working Hours:</strong> 9:00 AM - 5:30 PM (Mon-Sat)
-              </p>
-            </div>
+            <article className="contact-info-card">
+              <div className="contact-card-heading contact-card-heading--teal">
+                <Phone size={20} strokeWidth={1.75} aria-hidden="true" />
+                <h3>Contact Information</h3>
+              </div>
+              <div className="contact-info-list">
+                <div className="contact-info-row">
+                  <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <strong>Phone:</strong>{' '}
+                    <a href="tel:+919988776600">+91 99887 76600</a>
+                  </div>
+                </div>
+                <div className="contact-info-row">
+                  <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <strong>Email:</strong>{' '}
+                    <a href="mailto:info@polavaramtourism.com">info@polavaramtourism.com</a>
+                  </div>
+                </div>
+                <div className="contact-info-row">
+                  <Info size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <strong>Helpline:</strong>{' '}
+                    <a href="tel:1313">1313</a> (Toll Free)
+                  </div>
+                </div>
+                <div className="contact-info-row">
+                  <Clock size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <strong>Working Hours:</strong> 9:00 AM - 5:30 PM (Mon-Sat)
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
-
       </div>
     </div>
   );

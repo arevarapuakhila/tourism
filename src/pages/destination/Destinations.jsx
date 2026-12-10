@@ -1,13 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import { destinations } from '../../data/content';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 
 const Destinations = () => {
   const [searchParams] = useSearchParams();
   const [categoryFromUrl] = useState(searchParams.get('category'));
   const [activeFilter, setActiveFilter] = useState(categoryFromUrl || 'all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [clickedDestination, setClickedDestination] = useState(null);
   const destinationGridRef = useRef(null);
   const categoryMenuRef = useRef(null);
 
@@ -20,7 +21,7 @@ const Destinations = () => {
 
   useEffect(() => {
     const activeButton = categoryMenuRef.current?.querySelector('.destination-category-menu-button.active');
-    activeButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    activeButton?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }, [activeFilter]);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ const Destinations = () => {
 
     cards.forEach(card => observer.observe(card));
     return () => observer.disconnect();
-  }, [activeFilter]);
+  }, [activeFilter, searchQuery]);
 
   const categories = [
     { id: 'all', label: 'All Destinations' },
@@ -70,10 +71,11 @@ const Destinations = () => {
   return (
     <div className="page-container destinations-menu-page">
       {/* Main Content */}
-      <div className="container" style={{ paddingTop: '3rem' }}>
+      <div className="container" style={{ paddingTop: '2.25rem' }}>
         <div className="destination-menu-section">
           <div className="destination-search-wrap">
           <label className="sr-only" htmlFor="destination-search">Search destinations</label>
+          <Search size={17} strokeWidth={2} className="destination-search-icon" aria-hidden="true" />
           <input
             id="destination-search"
             className="destination-search-input"
@@ -117,160 +119,21 @@ const Destinations = () => {
         </div>
 
         {/* Image Cards Grid */}
-        <div ref={destinationGridRef} className="destination-menu-grid" style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-          gap: '2rem',
-          marginBottom: '3rem'
-        }}>
+        <div
+          ref={destinationGridRef}
+          className="destination-menu-grid pt-photo-grid"
+          style={{ marginBottom: '3rem' }}
+        >
           {filteredCategoryImages.map((image, index) => (
-            <Link
+            <PhotoFeatureCard
               key={image.id}
               to={`/destination-page/${image.id}`}
-              className="destination-menu-card-link"
-            >
-              <div
-                className="destination-card-load destination-menu-card"
-                style={{
-                  animationDelay: `${Math.min(index, 8) * 70}ms`,
-                  borderRadius: '20px',
-                  overflow: 'hidden',
-                  background: 'white',
-                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)',
-                  transition: 'all 0.5s cubic-bezier(0.23, 1, 0.32, 1)',
-                  cursor: 'pointer',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  border: '1px solid rgba(0, 0, 0, 0.04)',
-                  position: 'relative'
-                }}
-                onClick={() => setClickedDestination(null)}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-10px) scale(1.01)';
-                  e.currentTarget.style.boxShadow = '0 24px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06)';
-                  const title = e.currentTarget.querySelector('h3');
-                  const button = e.currentTarget.querySelector('.explore-btn');
-                  if (title) {
-                    title.style.background = 'linear-gradient(135deg, #FF9D00 0%, #FF6B35 100%)';
-                    title.style.webkitBackgroundClip = 'text';
-                    title.style.webkitTextFillColor = 'transparent';
-                    title.style.backgroundClip = 'text';
-                  }
-                  if (button) {
-                    button.style.background = 'linear-gradient(135deg, #FF9D00 0%, #FF6B35 100%)';
-                    button.style.color = '#ffffff';
-                  }
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)';
-                  const title = e.currentTarget.querySelector('h3');
-                  const button = e.currentTarget.querySelector('.explore-btn');
-                  if (title) {
-                    title.style.background = 'transparent';
-                    title.style.webkitTextFillColor = '#1a1a2e';
-                  }
-                  if (button) {
-                    button.style.background = '#f8f9fc';
-                    button.style.color = '#1a1a2e';
-                  }
-                }}
-              >
-                {/* Image Section */}
-                <div style={{
-                  position: 'relative',
-                  width: '100%',
-                  aspectRatio: '4 / 3',
-                  overflow: 'hidden'
-                }}>
-                  <img
-                    src={image.image}
-                    alt={image.heading}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      display: 'block',
-                      transition: 'transform 0.7s cubic-bezier(0.23, 1, 0.32, 1)'
-                    }}
-                    onMouseOver={(e) => {
-                      e.target.style.transform = 'scale(1.1)';
-                    }}
-                    onMouseOut={(e) => {
-                      e.target.style.transform = 'scale(1)';
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 40%)',
-                    opacity: 0,
-                    transition: 'opacity 0.5s ease'
-                  }}></div>
-                </div>
-
-                {/* Content Section */}
-                <div style={{
-                  padding: '1.5rem 1.5rem 0',
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  position: 'relative',
-                  background: 'white'
-                }}>
-                  {/* Title */}
-                  <h3 
-                    style={{
-                      fontSize: '1.2rem',
-                      fontWeight: '700',
-                      color: '#1a1a2e',
-                      marginBottom: '0.5rem',
-                      fontFamily: 'Georgia, serif',
-                      lineHeight: '1.3',
-                      transition: 'all 0.3s ease'
-                    }}
-                  >
-                    {image.heading}
-                  </h3>
-
-                  {/* Description */}
-                  <p style={{
-                    fontSize: '0.88rem',
-                    color: '#6b7280',
-                    margin: 0,
-                    lineHeight: '1.6',
-                    flex: 1
-                  }}>
-                    {image.description}
-                  </p>
-                </div>
-
-                {/* Explore Button */}
-                <div 
-                  className="explore-btn"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '1rem 2.5rem',
-                    background: '#f8f9fc',
-                    fontSize: '1rem',
-                    fontWeight: '600',
-                    color: 'black',
-                    height: '50px',
-                    border: 'none',
-                    transition: 'all 0.3s ease',
-                    marginTop: 'auto',
-                    borderRadius: '100px',
-                    letterSpacing: '0.5px'
-                  }}
-                >
-                  <span>Explore</span>
-                  <span style={{ fontSize: '18px' }}>→</span>
-                </div>
-              </div>
-            </Link>
+              image={image.image}
+              title={image.heading}
+              description={image.description}
+              className="destination-card-load destination-menu-card"
+              style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
+            />
           ))}
         </div>
 
@@ -278,17 +141,19 @@ const Destinations = () => {
         {filteredCategoryImages.length === 0 && (
           <div style={{
             textAlign: 'center',
-            padding: '4rem 2rem',
-            background: 'white',
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+            padding: '3.5rem 2rem',
+            background: '#FFFFFF',
+            borderRadius: '14px',
+            border: '1px solid rgba(217, 199, 163, 0.7)',
+            boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)'
           }}>
             <p style={{
-              fontSize: '1.2rem',
-              color: '#666',
+              fontSize: '1.1rem',
+              color: '#123B32',
+              fontWeight: 500,
               margin: 0
             }}>
-              No images found in this category.
+              No destinations match your filter or search criteria.
             </p>
           </div>
         )}

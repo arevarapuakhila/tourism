@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { SectionHeader } from './HomeSectionHelpers';
 import { photoGallery } from '../data/content';
 
@@ -48,10 +49,10 @@ const PhotoGallery = () => {
               ))}
             </div>
             <button type="button" className="gallery-slide-control gallery-slide-previous" onClick={showPrevious} aria-label="Previous photo">
-              <span aria-hidden="true">‹</span>
+              <ChevronLeft size={20} strokeWidth={2.2} aria-hidden="true" />
             </button>
             <button type="button" className="gallery-slide-control gallery-slide-next" onClick={showNext} aria-label="Next photo">
-              <span aria-hidden="true">›</span>
+              <ChevronRight size={20} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
           <div className="gallery-slide-indicators" role="group" aria-label="Choose a photo">
@@ -71,8 +72,10 @@ const PhotoGallery = () => {
             className="gallery-autoplay-toggle"
             onClick={() => setIsAutoplayPaused(paused => !paused)}
             aria-pressed={isAutoplayPaused}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
           >
-            {isAutoplayPaused ? 'Play slides' : 'Pause slides'}
+            {isAutoplayPaused ? <Play size={14} strokeWidth={2.2} aria-hidden="true" /> : <Pause size={14} strokeWidth={2.2} aria-hidden="true" />}
+            <span>{isAutoplayPaused ? 'Play slides' : 'Pause slides'}</span>
           </button>
         </div>
       </div>

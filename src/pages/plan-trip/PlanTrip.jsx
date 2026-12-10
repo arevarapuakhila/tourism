@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import { additionalDestinations } from '../../data/additionalDestinations';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
 import { destinations, events } from '../../data/content';
@@ -233,16 +234,12 @@ const PlanTrip = () => {
   ].filter((place) => place.name);
 
   const DestinationCard = ({ place }) => (
-  <Link className="destination-card" to={place.path}>
-    <div className="destination-card-image-wrapper">
-      <img src={place.image} alt={place.name} loading="lazy" />
-    </div>
-    <div className="destination-card-content">
-      <h4>{place.name}</h4>
-      <p>{categoryLabels[place.category] || place.category}</p>
-      <span className="destination-card-explore">Explore <span aria-hidden="true">→</span></span>
-    </div>
-  </Link>
+    <PhotoFeatureCard
+      to={place.path}
+      image={place.image}
+      title={place.name}
+      description={categoryLabels[place.category] || place.category}
+    />
   );
 
   const HospitalityCard = ({ item, mapSearchQuery }) => (
@@ -268,7 +265,7 @@ const PlanTrip = () => {
           <span>Your trip, thoughtfully planned</span>
         </div>
         <h1>Plan Your Journey</h1>
-        <p>Build a practical East Godavari itinerary around your route, time and budget.</p>
+        <p>Build a practical Polavaram itinerary around your route, time and budget.</p>
       </div>
     </section>
 
@@ -303,7 +300,7 @@ const PlanTrip = () => {
                 }}
                 required
               >
-                <option value="">Choose a place in East Godavari</option>
+                <option value="">Choose a place in Polavaram</option>
                 {destinationOptions.map((destination) => (
                   <option key={destination.key} value={destination.key}>{destination.name}</option>
                 ))}

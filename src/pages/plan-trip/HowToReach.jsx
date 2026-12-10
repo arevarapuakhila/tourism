@@ -45,13 +45,6 @@ const transportOptions = [
   }
 ];
 
-const ArrowIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="5" y1="12" x2="19" y2="12"></line>
-    <polyline points="12 5 19 12 12 19"></polyline>
-  </svg>
-);
-
 const HowToReach = () => {
   return (
     <div style={{ 
@@ -83,7 +76,7 @@ const HowToReach = () => {
             maxWidth: '550px',
             margin: '0 auto'
           }}>
-            Transportation guide for East Godavari
+            Transportation guide for Polavaram
           </p>
         </div>
       </div>
@@ -109,7 +102,7 @@ const HowToReach = () => {
           </Link>
         </div>
 
-        {/* East Godavari District Section */}
+        {/* Polavaram District Section */}
         <div style={{ marginBottom: '2.5rem', maxWidth: '900px', marginLeft: 0 }}>
           <h2 style={{
             fontSize: '1.8rem',
@@ -119,7 +112,7 @@ const HowToReach = () => {
             color: '#1a6b7a',
             textAlign: 'left'
           }}>
-            Discover East Godavari District
+            Discover Polavaram District
           </h2>
           <p style={{
             fontSize: '0.95rem',
@@ -127,7 +120,7 @@ const HowToReach = () => {
             lineHeight: '1.7',
             textAlign: 'left'
           }}>
-            East Godavari District, nestled in the fertile delta of the Godavari River, is a treasure trove of natural beauty and cultural heritage. The district boasts of expansive paddy fields that create a picturesque landscape, pristine coconut groves, and beautiful riverine ecosystems. Kakinada, the major port city, offers stunning beaches while Rajahmundry serves as the cultural heart with its historic temples and the famous Godavari River bridge. The region is known for its traditional crafts, especially the intricate Kondapalli toys and handloom textiles. Agriculture thrives here with paddy, coconut, and sugarcane as major crops, making it the rice bowl of Andhra Pradesh. The Coconut Research Institute at Kadiyam adds scientific importance to the district. Local cuisine features distinctive dishes like Pesarattu, Gongura Pachadi, and fresh seafood delicacies. The people are known for their warm hospitality and vibrant festivals celebrated with great fervor throughout the year.
+            Polavaram District, nestled in the fertile delta of the Godavari River, is a treasure trove of natural beauty and cultural heritage. The district boasts of expansive paddy fields that create a picturesque landscape, pristine coconut groves, and beautiful riverine ecosystems. Kakinada, the major port city, offers stunning beaches while Rajahmundry serves as the cultural heart with its historic temples and the famous Godavari River bridge. The region is known for its traditional crafts, especially the intricate Kondapalli toys and handloom textiles. Agriculture thrives here with paddy, coconut, and sugarcane as major crops, making it the rice bowl of Andhra Pradesh. The Coconut Research Institute at Kadiyam adds scientific importance to the district. Local cuisine features distinctive dishes like Pesarattu, Gongura Pachadi, and fresh seafood delicacies. The people are known for their warm hospitality and vibrant festivals celebrated with great fervor throughout the year.
           </p>
         </div>
 
@@ -259,7 +252,7 @@ const HowToReach = () => {
             color: '#1a6b7a',
             textAlign: 'left'
           }}>
-            Watch: How to Reach East Godavari
+            Watch: How to Reach Polavaram
           </h2>
           <div style={{
             position: 'relative',
@@ -280,7 +273,7 @@ const HowToReach = () => {
                 border: 'none'
               }}
               allowFullScreen
-              title="How to Reach East Godavari"
+              title="How to Reach Polavaram"
             />
           </div>
         </div>

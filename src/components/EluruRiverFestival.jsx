@@ -6,7 +6,7 @@ const EluruRiverFestival = () => {
     title: "Godavari River Festival",
     subtitle: "Polavaram's Premier Whitewater Kayaking Event",
     date: "July 30 - August 2, 2026",
-    description: "The Godavari River Festival is East Godavari's premier whitewater kayaking event that brings together adventure enthusiasts from across the globe. Set against the backdrop of East Godavari's pristine rivers, this festival celebrates the thrill of whitewater kayaking while promoting eco-tourism and adventure sports in the state.",
+    description: "The Godavari River Festival is Polavaram's premier whitewater kayaking event that brings together adventure enthusiasts from across the globe. Set against the backdrop of Polavaram's pristine rivers, this festival celebrates the thrill of whitewater kayaking while promoting eco-tourism and adventure sports in the state.",
     location: "Eluru, Polavaram",
     imageUrl: "https://placehold.co/600x800/2196F3/FFFFFF?text=Godavari+River+Festival",
     highlights: [
@@ -24,7 +24,7 @@ const EluruRiverFestival = () => {
     organizer: "Polavaram Tourism Department",
     contactInfo: "+91-495-2320132",
     email: "info@polavaramtourism.org",
-    significance: "The Godavari River Festival is one of the most significant adventure sports events in South India. It showcases the potential of East Godavari's rivers for whitewater sports and promotes sustainable tourism. The festival has gained international recognition and attracts participants from over 20 countries.",
+    significance: "The Godavari River Festival is one of the most significant adventure sports events in South India. It showcases the potential of Polavaram's rivers for whitewater sports and promotes sustainable tourism. The festival has gained international recognition and attracts participants from over 20 countries.",
     activities: [
       "Whitewater kayaking competitions in different categories",
       "River rafting for beginners and experts",
@@ -149,7 +149,7 @@ const EluruRiverFestival = () => {
           <p>
             <strong>By Air:</strong> Calicut International Airport is approximately 30 km from the venue.<br />
             <strong>By Rail:</strong> Eluru Railway Station is well-connected to major cities.<br />
-            <strong>By Road:</strong> Well-connected by national highways from major cities in East Godavari, Karnataka, and Tamil Nadu.
+            <strong>By Road:</strong> Well-connected by national highways from major cities in Polavaram, Karnataka, and Tamil Nadu.
           </p>
         </div>
 
@@ -164,12 +164,12 @@ const EluruRiverFestival = () => {
             </div>
             <div className="event-card">
               <h4>Harvest Festival</h4>
-              <p>All over East Godavari</p>
+              <p>All over Polavaram</p>
               <span className="event-date">August 12, 2026</span>
             </div>
             <div className="event-card">
               <h4>Sankranti Festival</h4>
-              <p>East Godavari</p>
+              <p>Polavaram</p>
               <span className="event-date">August - September 2026</span>
             </div>
           </div>

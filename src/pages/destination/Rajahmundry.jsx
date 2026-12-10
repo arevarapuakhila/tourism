@@ -9,16 +9,16 @@ const Rajahmundry = () => {
       icon: '👤',
       description: 'Professional licensed tourist guides available for sightseeing and trekking',
       contact: '+91 4865 230 456',
-      email: 'guides.rajahmundry@east-godavaritourism.org',
+      email: 'guides.rajahmundry@polavaramtourism.org',
       timing: '8:00 AM - 6:00 PM'
     },
     {
       id: 2,
       title: 'Tourist Office',
       icon: '🏢',
-      description: 'Official East Godavari Tourism information center for Rajahmundry region',
+      description: 'Official Polavaram Tourism information center for Rajahmundry region',
       contact: '+91 4865 230 123',
-      email: 'info.rajahmundry@east-godavaritourism.org',
+      email: 'info.rajahmundry@polavaramtourism.org',
       timing: '9:00 AM - 5:00 PM'
     },
     {
@@ -27,7 +27,7 @@ const Rajahmundry = () => {
       icon: '👮',
       description: 'Tourist police station for assistance and security',
       contact: '100 / +91 4865 232 100',
-      email: 'police.rajahmundry@east-godavari.gov.in',
+      email: 'police.rajahmundry@polavaram.gov.in',
       timing: '24 Hours'
     },
     {
@@ -36,7 +36,7 @@ const Rajahmundry = () => {
       icon: '🏥',
       description: 'Government hospital and emergency medical services',
       contact: '108 / +91 4865 232 108',
-      email: 'health.rajahmundry@east-godavari.gov.in',
+      email: 'health.rajahmundry@polavaram.gov.in',
       timing: '24 Hours Emergency'
     }
   ];

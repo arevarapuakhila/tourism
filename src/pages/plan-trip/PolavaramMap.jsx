@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const EastGodavariMap = () => {
+const PolavaramMap = () => {
   return (
     <div style={{ 
       paddingTop: '120px', 
@@ -138,7 +138,7 @@ const EastGodavariMap = () => {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="East Godavari District Map"
+              title="Polavaram District Map"
             />
           </div>
 
@@ -195,4 +195,4 @@ const EastGodavariMap = () => {
   );
 };
 
-export default EastGodavariMap;
+export default PolavaramMap;

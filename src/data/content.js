@@ -19,14 +19,11 @@ import chavadikotaImage from "../assets/images/chavadikota.jpg";
 import manyamViewpointImage from "../assets/images/manyam-viewpoint.jpg";
 import seethapalliVaguImage from "../assets/images/seethapalli-vagu.jpg";
 import seliruLakeImage from "../assets/images/seliru-lake.jpg";
-import pattiseemaImage from "../assets/images/pattiseema.png";
-import exploreRampaWaterfallImage from "../assets/images/explore-rampa-waterfall.jpg";
 import explorePolluruWaterfallImage from "../assets/images/explore-polluru-waterfall.jpg";
 import valasaWaterfallsImage from "../assets/images/valasa-waterfalls.jpg";
 import rampaWaterfallsImage from "../assets/images/rampa-waterfalls.jpg";
 import rakotaWaterfallsImage from "../assets/images/rakota-waterfalls.jpg";
 import polavaramWaterfallsImage from "../assets/images/polavaram-waterfalls.jpg";
-import dumpavalasawaterfallsImage from "../assets/images/dumpavalasa-waterfalls.jpg"
 import godavari_pushkaram from "../assets/images/event-godavari-pushkaram.jpg";
 import godavari_river from "../assets/images/event-godavari-river.jpg";
 import kadiyam_flower_festival from "../assets/images/event-kadiyam-flower-festival.png";
@@ -54,7 +51,6 @@ import exploreCoringaWildlife from "../assets/images/explore-coringa-willdlife.j
 import explorePapiHill from "../assets/images/explore-papi-hill.jpg";
 import exploreMaridimilliHill from "../assets/images/explore-maredimilli-hill.jpg";
 import heritageCottonBridge from "../assets/images/heritage-cottonbridge.webp";
-import rajahmundry_image from "../assets/images/rajahmundry.jpg";
 import jack_fruit from "../assets/images/jack-fruit.jpg";
 import memories_village_life from "../assets/images/memories-village-life-experience.jpg";
 import memories_trekking from "../assets/images/memories-trekking.jpg";
@@ -969,7 +965,7 @@ export const events = [
   { id: "coconut-festival", heading: "Coconut Festival", description: "Konaseema", date: "September (dates vary)", calendarMonth: 8, image: eventPhotos.coconutTrees.url, imageAttribution: eventPhotos.coconutTrees.attribution, longDesc: "A celebration of the coconut-growing heritage, local products, and cultural identity of Konaseema.", highlights: ["Coconut products", "Local cultural celebrations"], location: "Konaseema" },
   { id: "godavari-pushkaralu-2027", heading: "Godavari Pushkaralu", description: "Rajamahendravaram", date: "2027", calendarMonth: null, calendarYear: 2027, image: godavari_pushkaralu, longDesc: "Godavari Pushkaralu, held at the Godavari ghats, is a major river pilgrimage and bathing festival.", highlights: ["Godavari river rituals", "Pilgrimage at the river ghats"], location: "Rajamahendravaram" },
   { id: "karthika-deepotsavam", heading: "Karthika Deepotsavam", description: "Draksharamam and Godavari ghats", date: "November", calendarMonth: 10, image: karthika_deepotsavam, longDesc: "Karthika Deepotsavam celebrations at Draksharamam and along the Godavari ghats.", highlights: ["Ceremonial lamps", "Worship at temples and river ghats"], location: "Draksharamam and Godavari ghats" },
-  { id: "sri-rama-navami", heading: "Sri Rama Navami Celebrations", description: "Various temples", date: "March–April", calendarMonth: 2, image: sri_rama_navami, longDesc: "Sri Rama Navami celebrations observed at temples across East Godavari.", highlights: ["Temple worship", "Rama Navami celebrations"], location: "Various temples" },
+  { id: "sri-rama-navami", heading: "Sri Rama Navami Celebrations", description: "Various temples", date: "March–April", calendarMonth: 2, image: sri_rama_navami, longDesc: "Sri Rama Navami celebrations observed at temples across Polavaram.", highlights: ["Temple worship", "Rama Navami celebrations"], location: "Various temples" },
   { id: "devi-navaratri-mahotsavam", heading: "Devi Navaratri Mahotsavam", description: "Rajamahendravaram", date: "September–October", calendarMonth: 8, image: devi_navaratri_mahotsavam, longDesc: "Devi Navaratri Mahotsavam celebrated in Rajamahendravaram.", highlights: ["Navaratri worship", "Festive ceremonies"], location: "Rajamahendravaram" },
   { id: "kanuma-celebrations", heading: "Kanuma Celebrations", description: "Konaseema villages", date: "January 16, 2026", calendarMonth: 0, calendarDay: 16, calendarYear: 2026, image: eventPhotos.kanuma.url, imageAttribution: eventPhotos.kanuma.attribution, longDesc: "Kanuma celebrations in the villages of Konaseema.", highlights: ["Village festivities", "Harvest traditions"], location: "Konaseema villages" },
   { id: "giripradakshinam", heading: "Giripradakshinam", description: "Annavaram", date: "Karthika Pournami (date varies)", calendarMonth: 10, image: eventPhotos.annavaramTemple.url, imageAttribution: eventPhotos.annavaramTemple.attribution, longDesc: "Giripradakshinam at Annavaram, observed on Karthika Pournami.", highlights: ["Sacred circumambulation", "Karthika Pournami observance"], location: "Annavaram" },
@@ -982,18 +978,18 @@ export const heroSlides = [
 
 export const whatsNew = [
   { heading: "Godavari River Festival 2026", description: "The 12th edition of the Godavari River Festival.", image: godavari_pushkaram, btnText: "More" },
-  { heading: "East Godavari Travel Mart 2026", description: "Register now to participate in East Godavari's biggest international travel trade event.", image: godavari_river, btnText: "Register Now" },
+  { heading: "Polavaram Travel Mart 2026", description: "Register now to participate in Polavaram's biggest international travel trade event.", image: godavari_river, btnText: "Register Now" },
   { heading: "Destination Wedding", description: "Whether it's sandy beaches, serene hills, or tranquil river islands.", image: peddapuram, btnText: "Explore" }
 ];
 
 export const ebrochures = [
-  { heading: "Amalapuram", description: "Discover Amalapuram, the enchanting land of paddy fields in East Godavari's Eastern Ghats.", image: brochure_amalapuram }
+  { heading: "Amalapuram", description: "Discover Amalapuram, the enchanting land of paddy fields in Polavaram's Eastern Ghats.", image: brochure_amalapuram }
 ];
 
 export const photoGallery = [
   { heading: "Peddapuram Beach", description: "The sandy shores and calm ambience of Peddapuram Beach make it an ideal getaway destination for families.", image: gallary_peddapuram_beach },
-  { heading: "Elephant Herd at Yanam Wildlife Sanctuary", description: "In the Yanam Wildlife Sanctuary in East Godavari district an elephant herd moves gracefully towards a serene lake.", image: gallary_elephant_herd },
-  { heading: "Kalaripayattu", description: "Kalaripayattu is an Indian martial art and fighting style that originated in modern-day East Godavari.", image: gallary_Kalaripayattu },
+  { heading: "Elephant Herd at Yanam Wildlife Sanctuary", description: "In the Yanam Wildlife Sanctuary in Polavaram district an elephant herd moves gracefully towards a serene lake.", image: gallary_elephant_herd },
+  { heading: "Kalaripayattu", description: "Kalaripayattu is an Indian martial art and fighting style that originated in modern-day Polavaram.", image: gallary_Kalaripayattu },
   { heading: "Godavari Bridges", description: "Historic rail and road bridges span the Godavari River at Rajamahendravaram.", image: exploreRajahmundryBridge },
   { heading: "Coringa Wildlife Sanctuary", description: "Explore the mangrove forests and rich wildlife of Coringa Wildlife Sanctuary.", image: exploreCoringaWildlife },
   { heading: "Papi Hills", description: "Discover the scenic hills, river islands, and lush landscapes along the Godavari.", image: explorePapiHill },
@@ -1003,65 +999,65 @@ export const photoGallery = [
 ];
 
 export const experiences = [
-  { heading: "Village Life Experience", image: memories_village_life, description: "Explore the charm of East Godavari's village life." },
+  { heading: "Village Life Experience", image: memories_village_life, description: "Explore the charm of Polavaram's village life." },
   { heading: "Trekking and Safaris", image: memories_trekking, description: "Embark on thrilling treks and wildlife safaris." },
   { heading: "Agri Tourism", image: memories_agri_tourism, description: "Experience farm life, paddy fields, and spice plantations." },
-  { heading: "Cuisine", image: memories_cuisine, description: "Savour the rich flavours of East Godavari's traditional cuisine." },
-  { heading: "Artforms", image: memories_artforms, description: "Witness the vibrant performing arts of East Godavari." },
-  { heading: "Monsoon", image: memories_monsoon, description: "Experience the magic of the monsoon in East Godavari." },
-  { heading: "River Cruise", image: memories_river_cruise, description: "Cruise through East Godavari's serene river islands." }
+  { heading: "Cuisine", image: memories_cuisine, description: "Savour the rich flavours of Polavaram's traditional cuisine." },
+  { heading: "Artforms", image: memories_artforms, description: "Witness the vibrant performing arts of Polavaram." },
+  { heading: "Monsoon", image: memories_monsoon, description: "Experience the magic of the monsoon in Polavaram." },
+  { heading: "River Cruise", image: memories_river_cruise, description: "Cruise through Polavaram's serene river islands." }
 ];
 
 export const experienceCategories = {
   'responsible-tourism': {
     title: 'Responsible Tourism',
-    description: 'Be a part of East Godavari\'s Responsible Tourism initiative.',
+    description: 'Be a part of Polavaram\'s Responsible Tourism initiative.',
     link: '#',
     items: [
-      { image: responsible_farm, title: 'Farm Visit', description: 'A day with farmers in the river islands', location: 'Ramanayuni, East Godavari' },
-      { image: responsible_pottery, title: 'Korumam - Find the Potter', description: 'A day with artisans in Korumam', location: 'Korumam, East Godavari' },
-      { image: responsible_coconut, title: 'Coconut Farm Experience', description: 'Learn sustainable coconut farming practices', location: 'Kakinada, East Godavari' },
-      { image: kadiam_nurseries, title: 'Kadiyam Nursery Tour', description: 'Explore the famous nursery gardens of Kadiyam', location: 'Kadiyam, East Godavari' },
-      { image: responsible_fishing, title: 'Fishing Experience', description: 'Traditional fishing with local fishermen on Godavari', location: 'Godavari River, East Godavari' },
-      { image: responsible_bamboo, title: 'Bamboo Craft Experience', description: 'Traditional bamboo crafting with local artisans', location: 'Rajahmundry, East Godavari' },
-      { image: responsible_dairy, title: 'Dairy Farm Visit', description: 'Experience organic dairy farming firsthand', location: 'Peddapuram, East Godavari' }
+      { image: responsible_farm, title: 'Farm Visit', description: 'A day with farmers in the river islands', location: 'Ramanayuni, Polavaram' },
+      { image: responsible_pottery, title: 'Korumam - Find the Potter', description: 'A day with artisans in Korumam', location: 'Korumam, Polavaram' },
+      { image: responsible_coconut, title: 'Coconut Farm Experience', description: 'Learn sustainable coconut farming practices', location: 'Kakinada, Polavaram' },
+      { image: kadiam_nurseries, title: 'Kadiyam Nursery Tour', description: 'Explore the famous nursery gardens of Kadiyam', location: 'Kadiyam, Polavaram' },
+      { image: responsible_fishing, title: 'Fishing Experience', description: 'Traditional fishing with local fishermen on Godavari', location: 'Godavari River, Polavaram' },
+      { image: responsible_bamboo, title: 'Bamboo Craft Experience', description: 'Traditional bamboo crafting with local artisans', location: 'Rajahmundry, Polavaram' },
+      { image: responsible_dairy, title: 'Dairy Farm Visit', description: 'Experience organic dairy farming firsthand', location: 'Peddapuram, Polavaram' }
     ]
   },
   'eco-tourism': {
     title: 'Eco Tourism Adventures',
-    description: 'Connect with nature through East Godavari\'s eco-tourism initiatives.',
+    description: 'Connect with nature through Polavaram\'s eco-tourism initiatives.',
     link: '#',
     linkText: 'Explore More',
     items: [
-      { image: eco_wildlife, title: 'Amalapuram Wildlife Safari', description: 'Jeep safari through the lush forests', location: 'Amalapuram, East Godavari' },
-      { image: eco_mangrove, title: 'Mangrove Boat Safari', description: 'Navigate through serene mangrove forests', location: 'Kakinada, East Godavari' },
-      { image: eco_bird, title: 'Bird Watching', description: 'Spot rare migratory and native bird species', location: 'Ramanayuni Bird Sanctuary, East Godavari' },
-      { image: eco_nature_trekking, title: 'Nature Trekking', description: 'Trek through scenic trails and dense forests', location: 'Papi Hills, East Godavari' },
-      { image: eco_mountain_biking, title: 'Mountain Biking', description: 'Adventure biking through hilly terrains', location: 'Rajahmundry, East Godavari' },
-      { image: eco_forest_camping, title: 'Forest Camping', description: 'Camp under the stars in pristine forests', location: 'Yanam Tiger Reserve, East Godavari' }
+      { image: eco_wildlife, title: 'Amalapuram Wildlife Safari', description: 'Jeep safari through the lush forests', location: 'Amalapuram, Polavaram' },
+      { image: eco_mangrove, title: 'Mangrove Boat Safari', description: 'Navigate through serene mangrove forests', location: 'Kakinada, Polavaram' },
+      { image: eco_bird, title: 'Bird Watching', description: 'Spot rare migratory and native bird species', location: 'Ramanayuni Bird Sanctuary, Polavaram' },
+      { image: eco_nature_trekking, title: 'Nature Trekking', description: 'Trek through scenic trails and dense forests', location: 'Papi Hills, Polavaram' },
+      { image: eco_mountain_biking, title: 'Mountain Biking', description: 'Adventure biking through hilly terrains', location: 'Rajahmundry, Polavaram' },
+      { image: eco_forest_camping, title: 'Forest Camping', description: 'Camp under the stars in pristine forests', location: 'Yanam Tiger Reserve, Polavaram' }
     ]
   },
   cuisine: {
     title: 'Cuisine of Polavaram',
-    description: 'Taste the traditional sweets, seafood, rice dishes, and coastal flavours of East Godavari.',
+    description: 'Taste the traditional sweets, seafood, rice dishes, and coastal flavours of Polavaram.',
     link: '#',
     linkText: 'Explore More',
     items: [
-      { image: cuisine_kakinada_kaja, title: 'Kakinada Kaja', description: 'Iconic layered sweet with a crisp texture and sugary centre.', location: 'Kakinada, East Godavari' },
-      { image: cuisine_pootharekulu, title: 'Atreyapuram Pootharekulu', description: 'Paper-thin rice sweet filled with ghee, jaggery or sugar, and dry fruits.', location: 'Atreyapuram, East Godavari' },
-      { image: cuisine_tapeswaram_kaja, title: 'Tapeswaram Madatha Kaja', description: 'Traditional multi-layered sweet known for its crisp, flaky texture.', location: 'Tapeswaram, East Godavari' },
-      { image: cuisine_godavari_fish_pulusu, title: 'Godavari Chepala Pulusu', description: 'Tangy fish curry prepared with tamarind and coastal spices.', location: 'Godavari delta, East Godavari' },
-      { image: cuisine_royyala_iguru, title: 'Royyala Iguru', description: 'Spicy prawn curry showcasing the coastal flavours of the Godavari region.', location: 'Kakinada and Konaseema, East Godavari' },
-      { image: cuisine_gongura_mamsam, title: 'Gongura Mamsam', description: 'Andhra-style mutton cooked with tangy gongura leaves.', location: 'Rajamahendravaram, East Godavari' },
-      { image: cuisine_pesarattu, title: 'Pesarattu', description: 'Green gram dosa traditionally served with ginger chutney.', location: 'Rajamahendravaram and Kakinada, East Godavari' },
-      { image: cuisine_bobbatlu, title: 'Bobbatlu', description: 'Sweet flatbread filled with jaggery and lentils.', location: 'East Godavari festival kitchens' },
-      { image: cuisine_pulasa_pulusu, title: 'Pulasa Pulusu', description: 'Prized seasonal Pulasa fish curry with a rich, spicy, tangy flavour.', location: 'Godavari delta, East Godavari' },
-      { image: cuisine_cheera_menu, title: 'Cheera Menu', description: 'Traditional Cheera fish prepared with local spices in regional curry styles.', location: 'Godavari coastal villages, East Godavari' }
+      { image: cuisine_kakinada_kaja, title: 'Kakinada Kaja', description: 'Iconic layered sweet with a crisp texture and sugary centre.', location: 'Kakinada, Polavaram' },
+      { image: cuisine_pootharekulu, title: 'Atreyapuram Pootharekulu', description: 'Paper-thin rice sweet filled with ghee, jaggery or sugar, and dry fruits.', location: 'Atreyapuram, Polavaram' },
+      { image: cuisine_tapeswaram_kaja, title: 'Tapeswaram Madatha Kaja', description: 'Traditional multi-layered sweet known for its crisp, flaky texture.', location: 'Tapeswaram, Polavaram' },
+      { image: cuisine_godavari_fish_pulusu, title: 'Godavari Chepala Pulusu', description: 'Tangy fish curry prepared with tamarind and coastal spices.', location: 'Godavari delta, Polavaram' },
+      { image: cuisine_royyala_iguru, title: 'Royyala Iguru', description: 'Spicy prawn curry showcasing the coastal flavours of the Godavari region.', location: 'Kakinada and Konaseema, Polavaram' },
+      { image: cuisine_gongura_mamsam, title: 'Gongura Mamsam', description: 'Andhra-style mutton cooked with tangy gongura leaves.', location: 'Rajamahendravaram, Polavaram' },
+      { image: cuisine_pesarattu, title: 'Pesarattu', description: 'Green gram dosa traditionally served with ginger chutney.', location: 'Rajamahendravaram and Kakinada, Polavaram' },
+      { image: cuisine_bobbatlu, title: 'Bobbatlu', description: 'Sweet flatbread filled with jaggery and lentils.', location: 'Polavaram festival kitchens' },
+      { image: cuisine_pulasa_pulusu, title: 'Pulasa Pulusu', description: 'Prized seasonal Pulasa fish curry with a rich, spicy, tangy flavour.', location: 'Godavari delta, Polavaram' },
+      { image: cuisine_cheera_menu, title: 'Cheera Menu', description: 'Traditional Cheera fish prepared with local spices in regional curry styles.', location: 'Godavari coastal villages, Polavaram' }
     ]
   },
   events: {
     title: 'Events & Festivals',
-    description: 'Experience the religious, cultural, river, harvest, and village festivals of East Godavari.',
+    description: 'Experience the religious, cultural, river, harvest, and village festivals of Polavaram.',
     link: '/events',
     linkText: 'View Event Details',
     items: events.map((event) => ({
@@ -1073,29 +1069,29 @@ export const experienceCategories = {
   },
   'artforms': {
     title: 'Art Forms',
-    description: 'Discover the rich cultural heritage and traditional art forms of East Godavari.',
+    description: 'Discover the rich cultural heritage and traditional art forms of Polavaram.',
     link: '#',
     linkText: 'Explore More',
     items: [
-      { image: art_kuchipudi, title: 'Kuchipudi Dance', description: 'Classical dance form with graceful movements', location: 'Rajahmundry, East Godavari' },
-      { image: art_folk_dance, title: 'Folk Dance Traditions', description: 'Vibrant traditional folk dance performances', location: 'Kakinada, East Godavari' },
-      { image: art_music, title: 'Classical Music', description: 'Traditional Carnatic music and folk songs', location: 'Amalapuram, East Godavari' },
-      { image: art_puppetry, title: 'Puppet Shows', description: 'Ancient art of shadow and string puppetry', location: 'Yanam, East Godavari' },
-      { image: art_crafts, title: 'Traditional Crafts', description: 'Handicrafts and artisan workshops', location: 'Korumam, East Godavari' }
+      { image: art_kuchipudi, title: 'Kuchipudi Dance', description: 'Classical dance form with graceful movements', location: 'Rajahmundry, Polavaram' },
+      { image: art_folk_dance, title: 'Folk Dance Traditions', description: 'Vibrant traditional folk dance performances', location: 'Kakinada, Polavaram' },
+      { image: art_music, title: 'Classical Music', description: 'Traditional Carnatic music and folk songs', location: 'Amalapuram, Polavaram' },
+      { image: art_puppetry, title: 'Puppet Shows', description: 'Ancient art of shadow and string puppetry', location: 'Yanam, Polavaram' },
+      { image: art_crafts, title: 'Traditional Crafts', description: 'Handicrafts and artisan workshops', location: 'Korumam, Polavaram' }
     ]
   },
 };
 
 export const latestNews = [
   { heading: "Tenders & Quotations", items: [
-    { text: "Riverled quotations are invited for the Curtain Work at East Godavari Guest House", link: "#" },
-    { text: "Tenders are invited for Upholstery works at East Godavari Guest House", link: "#" }
+    { text: "Riverled quotations are invited for the Curtain Work at Polavaram Guest House", link: "#" },
+    { text: "Tenders are invited for Upholstery works at Polavaram Guest House", link: "#" }
   ]}
 ];
 
 export const portfolios = [
   { heading: "BRDC", description: "Know the sustainable tourism initiatives at Korumam", image: "https://placehold.co/200x200/2E7D32/FFFFFF?text=BRDC", link: "#" },
-  { heading: "DTPC", description: "Discover the best of East Godavari through the DTPCs", image: "https://placehold.co/200x200/388E3C/FFFFFF?text=DTPC", link: "/dtpc" }
+  { heading: "DTPC", description: "Discover the best of Polavaram through the DTPCs", image: "https://placehold.co/200x200/388E3C/FFFFFF?text=DTPC", link: "/dtpc" }
 ];
 
 export const footerSections = [

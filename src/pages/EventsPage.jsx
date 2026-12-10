@@ -1,6 +1,6 @@
 import React from 'react';
 import { events } from '../data/content';
-import { Link } from 'react-router-dom';
+import PhotoFeatureCard from '../components/PhotoFeatureCard';
 import EventImageCredit from '../components/EventImageCredit';
 import './EventsPage.css';
 
@@ -23,25 +23,23 @@ const EventsPage = () => (
             </svg>
           </a>
         </div>
-        <div className="events-grid">
+        <div className="events-grid pt-photo-grid">
           {events.map((event) => (
-            <article key={event.id} className="event-card">
-              <img src={event.image} alt={event.heading} loading="lazy" />
-              <Link
+            <div key={event.id} className="event-card-shell">
+              <PhotoFeatureCard
                 to={`/events/${event.id}`}
-                className="event-card-link"
-                aria-label={`Explore ${event.heading}`}
+                image={event.image}
+                title={event.heading}
+                description={event.description}
+                className="event-card"
+              >
+                {event.date && <span className="event-date-badge">{event.date}</span>}
+              </PhotoFeatureCard>
+              <EventImageCredit
+                attribution={event.imageAttribution}
+                className="event-image-credit--card"
               />
-              <div className="event-card-overlay">
-                <span className="event-date-badge">{event.date}</span>
-                <h4>{event.heading}</h4>
-                {event.description && <p>{event.description}</p>}
-                <EventImageCredit
-                  attribution={event.imageAttribution}
-                  className="event-image-credit--card"
-                />
-              </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>

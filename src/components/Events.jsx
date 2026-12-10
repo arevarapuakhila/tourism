@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { SectionHeader } from './HomeSectionHelpers';
 import EventImageCredit from './EventImageCredit';
 import { events } from '../data/content';
@@ -112,7 +113,10 @@ const Events = () => {
                 </span>
                 <h3>{selectedEvent.heading}</h3>
                 {selectedEvent.description && <p>{selectedEvent.description}</p>}
-                <span className="home-event-feature-link">Explore event <span aria-hidden="true">→</span></span>
+                <span className="home-event-feature-link">
+                  <span>Explore event</span>
+                  <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </span>
               </Link>
             </article>
           )}

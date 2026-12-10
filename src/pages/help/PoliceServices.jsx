@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ChevronLeft, MapPin, Phone, ShieldAlert, Siren } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const PoliceServices = () => {
@@ -120,18 +121,14 @@ const PoliceServices = () => {
   return (
     <div className="service-detail-page" style={{ paddingTop: '0', minHeight: '100vh' }}>
       <section className="service-detail-hero">
-        <div className="service-detail-particles">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="service-detail-particle" style={{
-              width: `${4 + Math.random() * 4}px`, height: `${4 + Math.random() * 4}px`,
-              left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`, animationDuration: `${6 + Math.random() * 4}s`
-            }} />
+        <div className="service-detail-particles" aria-hidden="true">
+          {[14, 32, 54, 72, 86].map((left, i) => (
+            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
-            <span>👮</span>
+            <ShieldAlert size={15} strokeWidth={2} aria-hidden="true" />
             <span>Security Services</span>
           </div>
           <h1>{data.name} - Police Services</h1>
@@ -141,7 +138,8 @@ const PoliceServices = () => {
 
       <div className="service-detail-content">
         <Link to={`/services/${destinationId}`} className="service-detail-back">
-          ‹ Back to Services
+          <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back to Services</span>
         </Link>
 
         <div className="service-detail-section-header">
@@ -150,39 +148,46 @@ const PoliceServices = () => {
         </div>
 
         <div className="service-detail-grid">
-          {services.map((service, index) => (
-            <div key={service.id} className="service-detail-card" style={{ '--card-color': '#D32F2F' }}>
-              <div className="service-detail-card-icon" style={{ background: 'rgba(211, 47, 47, 0.12)', color: '#D32F2F' }}>
-                👮
+          {services.map((service) => (
+            <div key={service.id} className="service-detail-card" style={{ '--card-accent': '#C94F45' }}>
+              <div
+                className="service-detail-card-icon"
+                style={{ background: 'rgba(201, 79, 69, 0.1)', color: '#C94F45', borderColor: 'rgba(201, 79, 69, 0.24)' }}
+              >
+                <ShieldAlert size={22} strokeWidth={1.9} aria-hidden="true" />
               </div>
               <h3>{service.station}</h3>
               <p>{service.jurisdiction}</p>
-              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#6b7280' }}>
-                  <span>📞</span>
+              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                <div className="pt-meta-row">
+                  <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
                   <span>{service.phone}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#6b7280' }}>
-                  <span>📍</span>
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{service.address}</span>
+                <div className="pt-meta-row">
+                  <MapPin size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <span>{service.address}</span>
                 </div>
               </div>
-              <span style={{ display: 'inline-block', marginTop: '0.75rem', padding: '0.25rem 0.75rem', background: '#4CAF50', color: 'white', borderRadius: '12px', fontSize: '0.8rem', fontWeight: '600' }}>
+              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: '1px solid rgba(18, 59, 50, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
                 24/7 Available
               </span>
             </div>
           ))}
         </div>
 
-        <div style={{ background: '#FFF5F5', border: '2px solid #D32F2F', borderRadius: '16px', padding: '2rem', marginBottom: '3rem', textAlign: 'center' }}>
-          <h3 style={{ color: '#D32F2F', marginBottom: '1rem' }}>🚨 Emergency Contact</h3>
-          <p style={{ marginBottom: '1rem' }}>For immediate assistance, dial <strong style={{ color: '#D32F2F' }}>100</strong> or contact the nearest police station</p>
-          <p style={{ fontSize: '0.95rem', color: '#666' }}>Tourist Police Helpline: <strong style={{ color: '#D32F2F' }}>+91 8812 256 100</strong></p>
+        <div className="service-emergency-callout">
+          <h3>
+            <Siren size={20} strokeWidth={2} aria-hidden="true" />
+            <span>Emergency Contact</span>
+          </h3>
+          <p style={{ marginBottom: '0.75rem', color: '#172723' }}>For immediate assistance, dial <strong style={{ color: '#C94F45' }}>100</strong> or contact the nearest police station</p>
+          <p style={{ fontSize: '0.95rem', color: '#52625E', margin: 0 }}>Tourist Police Helpline: <strong style={{ color: '#C94F45' }}>+91 8812 256 100</strong></p>
         </div>
 
         <div className="service-detail-bottom-back">
           <Link to={`/services/${destinationId}`} className="service-detail-btn">
-            ‹ Back to Services
+            <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Back to Services</span>
           </Link>
         </div>
       </div>

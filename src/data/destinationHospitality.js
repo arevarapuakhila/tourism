@@ -24,8 +24,8 @@ const serviceSets = {
   amalapuram: {
     nearby: 'Amalapuram / Konaseema',
     items: [
-      { title: 'New Cotton Guest House', type: 'Guest house', image: roomImage, description: 'Government guest-house accommodation in Amalapuram.', source: 'https://eastgodavari.ap.gov.in/temples/amalapuram/' },
-      { title: 'Panchayatraj Guest House', type: 'Guest house', image: hotelImage, description: 'A listed guest-house option for visitors staying in Amalapuram.', source: 'https://eastgodavari.ap.gov.in/temples/amalapuram/' },
+      { title: 'New Cotton Guest House', type: 'Guest house', image: roomImage, description: 'Government guest-house accommodation in Amalapuram.', source: 'https://polavaram.ap.gov.in/temples/amalapuram/' },
+      { title: 'Panchayatraj Guest House', type: 'Guest house', image: hotelImage, description: 'A listed guest-house option for visitors staying in Amalapuram.', source: 'https://polavaram.ap.gov.in/temples/amalapuram/' },
       { title: 'Konaseema local dining', type: 'Restaurant area', image: foodImage, description: 'Amalapuram town is the practical dining base for Konaseema excursions.', source: 'https://konaseema.ap.gov.in/' }
     ]
   },
@@ -48,17 +48,17 @@ const serviceSets = {
   forest: {
     nearby: 'Maredumilli / Rampachodavaram',
     items: [
-      { title: 'Maredumilli Forest Rest House', type: 'Forest stay', image: roomImage, description: 'A forest-area stay option; confirm availability and access before travel.', source: 'https://eastgodavari.ap.gov.in/tourist-place/maredumilli/' },
-      { title: 'Forest-edge eco stays', type: 'Eco stay', image: resortImage, description: 'Local eco-tourism accommodation around Maredumilli and Rampachodavaram.', source: 'https://eastgodavari.ap.gov.in/eco-tourism/' },
-      { title: 'Agency-area local dining', type: 'Local food', image: foodImage, description: 'Simple local meals are available in Rampachodavaram; carry supplies for remote trails.', source: 'https://eastgodavari.ap.gov.in/eco-tourism/' }
+      { title: 'Maredumilli Forest Rest House', type: 'Forest stay', image: roomImage, description: 'A forest-area stay option; confirm availability and access before travel.', source: 'https://polavaram.ap.gov.in/tourist-place/maredumilli/' },
+      { title: 'Forest-edge eco stays', type: 'Eco stay', image: resortImage, description: 'Local eco-tourism accommodation around Maredumilli and Rampachodavaram.', source: 'https://polavaram.ap.gov.in/eco-tourism/' },
+      { title: 'Agency-area local dining', type: 'Local food', image: foodImage, description: 'Simple local meals are available in Rampachodavaram; carry supplies for remote trails.', source: 'https://polavaram.ap.gov.in/eco-tourism/' }
     ]
   },
   default: {
     nearby: 'nearest regional town',
     items: [
-      { title: 'Regional hotel options', type: 'Hotel', image: hotelImage, description: 'Use the nearest town as a base for this destination.', source: 'https://eastgodavari.ap.gov.in/tourism/' },
-      { title: 'Regional dining options', type: 'Restaurant', image: restaurantImage, description: 'Find local meals and refreshments in the nearest town.', source: 'https://eastgodavari.ap.gov.in/tourism/' },
-      { title: 'Local stay options', type: 'Guest house / lodge', image: roomImage, description: 'Check current availability locally before travelling to remote areas.', source: 'https://eastgodavari.ap.gov.in/tourism/' }
+      { title: 'Regional hotel options', type: 'Hotel', image: hotelImage, description: 'Use the nearest town as a base for this destination.', source: 'https://polavaram.ap.gov.in/tourism/' },
+      { title: 'Regional dining options', type: 'Restaurant', image: restaurantImage, description: 'Find local meals and refreshments in the nearest town.', source: 'https://polavaram.ap.gov.in/tourism/' },
+      { title: 'Local stay options', type: 'Guest house / lodge', image: roomImage, description: 'Check current availability locally before travelling to remote areas.', source: 'https://polavaram.ap.gov.in/tourism/' }
     ]
   }
 };
@@ -67,7 +67,7 @@ const getLocationKey = (location = '') => {
   const normalized = location.toLowerCase();
   if (normalized.includes('rajah') || normalized.includes('rajamahend') || normalized.includes('dowleswaram') || normalized.includes('korukonda') || normalized.includes('pattiseema') || normalized.includes('kovvur') || normalized.includes('kadiyam')) return 'rajahmundry';
   if (normalized.includes('kakinada') || normalized.includes('uppada') || normalized.includes('coringa') || normalized.includes('yanam') || normalized.includes('draksharamam') || normalized.includes('gollala') || normalized.includes('bikkavolu') || normalized.includes('samarlakota') || normalized.includes('muramalla')) return 'kakinada';
-  if (normalized.includes('amalapuram') || normalized.includes('konaseema') || normalized.includes('antarvedi') || normalized.includes('ainavilli') || normalized.includes('dindi') || normalized.includes('mummidivaram') || normalized.includes('atreyapuram') || normalized.includes('razole') || normalized.includes('uppalaguptam') || normalized.includes('eastgodavarib place') || normalized.includes('kothapeta') || normalized.includes('ambajipeta') || normalized.includes('adurru')) return 'amalapuram';
+  if (normalized.includes('amalapuram') || normalized.includes('konaseema') || normalized.includes('antarvedi') || normalized.includes('ainavilli') || normalized.includes('dindi') || normalized.includes('mummidivaram') || normalized.includes('atreyapuram') || normalized.includes('razole') || normalized.includes('uppalaguptam') || normalized.includes('polavaramb place') || normalized.includes('kothapeta') || normalized.includes('ambajipeta') || normalized.includes('adurru')) return 'amalapuram';
   if (normalized.includes('annavaram')) return 'annavaram';
   if (normalized.includes('pithapuram') || normalized.includes('peddapuram')) return 'pithapuram';
   if (normalized.includes('maredumilli') || normalized.includes('rampachodavaram') || normalized.includes('addateegala') || normalized.includes('seethapalli') || normalized.includes('sokuleru')) return 'forest';

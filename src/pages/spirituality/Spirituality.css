@@ -301,9 +301,6 @@
 }
 
 .spirituality-items-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
   align-items: stretch;
 }
 
@@ -443,9 +440,9 @@
 }
 
 .spirituality-subcategory-card:hover .spirituality-card-explore-btn {
-  background: linear-gradient(135deg, #FF6B35, #FFB347);
+  background: #123B32;
   color: #ffffff;
-  border-color: #FF6B35;
+  border-color: #123B32;
 }
 
 /* Back Link */
@@ -581,11 +578,7 @@
   .spirituality-items-header h2 {
     font-size: 2rem;
   }
-  
-  .spirituality-items-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  
+
   .banner-content h2 {
     font-size: 2rem;
   }

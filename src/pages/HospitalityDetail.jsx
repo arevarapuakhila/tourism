@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, MapPin } from 'lucide-react';
 import { getHospitalityServiceById } from '../data/destinationHospitality';
 
 const HospitalityDetail = () => {
@@ -21,7 +22,10 @@ const HospitalityDetail = () => {
   return (
     <div className="hospitality-detail-page">
       <div className="hospitality-detail-container">
-        <Link to="/destinations" className="hospitality-detail-back">← Back to destinations</Link>
+        <Link to="/destinations" className="hospitality-detail-back" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+          <span>Back to destinations</span>
+        </Link>
 
         <div className="hospitality-detail-card">
           <div className="hospitality-detail-image-wrap">
@@ -31,7 +35,10 @@ const HospitalityDetail = () => {
             <span className="destination-detail-hospitality-type">{service.type}</span>
             <h1>{service.title}</h1>
             <p>{service.description}</p>
-            <p className="hospitality-detail-location">📍 {service.location}</p>
+            <p className="hospitality-detail-location" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+              <MapPin size={16} strokeWidth={2} aria-hidden="true" />
+              <span>{service.location}</span>
+            </p>
             <div className="hospitality-detail-actions">
               <a href={mapUrl} target="_blank" rel="noreferrer" className="hospitality-map-button">Open in Google Maps</a>
               <a href={service.source} target="_blank" rel="noreferrer" className="hospitality-source-button">Official details</a>

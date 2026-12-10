@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { destinations } from '../../data/content';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import '../experience/ExperienceDetail.css';
-import explorePapiHill from '../../assets/images/dest_papi_hills.jpg';
-import exploreAmruthandhraWaterfall from '../../assets/images/dest_amruthadhara_waterfall.jpg';
+import './DestinationDetail.css';
+import { Bus, Camera, Car, Compass, Layers, MapPin, Plane, TrainFront, Video } from 'lucide-react';
 
 // Exact place searches prevent every unmatched destination from falling back to
 // one generic Rajamahendravaram coordinate. Additional destinations use their
@@ -47,7 +48,7 @@ const destinationDetails = Object.fromEntries(
 );
 
 const destinationContent = {
-  'papi-hills': { about: 'Papikondalu (Papi Hills) is a forested range where the Godavari runs through the Eastern Ghats. River cruises are a well-known way to experience the hills and gorge.', history: ['The supplied guide connects the region with the 1922 Rampa Rebellion and Alluri Sitarama Raju\'s resistance to British rule. It also recounts Ramayana associations as local religious lore. These historical and traditional accounts refer to the wider forest region, not to a dated event at one hill.'], source: 'https://eastgodavari.ap.gov.in/eco-tourism/' },
+  'papi-hills': { about: 'Papikondalu (Papi Hills) is a forested range where the Godavari runs through the Eastern Ghats. River cruises are a well-known way to experience the hills and gorge.', history: ['The supplied guide connects the region with the 1922 Rampa Rebellion and Alluri Sitarama Raju\'s resistance to British rule. It also recounts Ramayana associations as local religious lore. These historical and traditional accounts refer to the wider forest region, not to a dated event at one hill.'], source: 'https://polavaram.ap.gov.in/eco-tourism/' },
   'amruthadhara-waterfalls': { about: 'Amruthadhara Falls is a multi-tiered waterfall in the Maredumilli forest range, reached by a steep path through forest.', history: ['The supplied guide records a local belief that the water was sacred and sustained forest communities during dry periods. This is a cultural tradition; the guide does not provide a dated history of the waterfall as a built or formally established site.'] }
 };
 
@@ -159,16 +160,14 @@ const DestinationDetailPage = () => {
 
       {/* Main Content */}
       <div className="container" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
-        <div className="destination-detail-overview-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '3rem', marginBottom: '3rem' }}>
+        <div className="destination-detail-overview-grid">
           {/* Left: Wikipedia-style content + About Location */}
           <div>
             <h2 style={{ fontSize: '2.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', lineHeight: '1.3', marginBottom: '2rem', color: '#333' }}>
               {dest.title}
             </h2>
-            <h3 style={{ fontSize: '1.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', marginTop: '2rem', marginBottom: '1rem', color: '#333', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9D00" strokeWidth="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
+            <h3 style={{ fontSize: '1.35rem', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', marginTop: '1.5rem', marginBottom: '0.9rem', color: '#123B32', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <Layers size={19} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
               About the Location
             </h3>
             {aboutParagraphs.map((paragraph, index) => (
@@ -191,12 +190,9 @@ const DestinationDetailPage = () => {
           </div>
 
           {/* Right: Live Map - Clickable */}
-          <div style={{ background: 'white', border: '1px solid #e0e0e0', borderRadius: '8px', padding: '1rem' }}>
-            <h3 style={{ fontSize: '1.5rem', fontFamily: 'Georgia, serif', marginBottom: '1rem', color: '#333', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9D00" strokeWidth="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
+          <div className="dest-sidebar-card" style={{ padding: '1.25rem' }}>
+            <h3 className="dest-sidebar-heading" style={{ marginBottom: '1rem' }}>
+              <MapPin size={19} strokeWidth={1.9} color="#1F6B68" aria-hidden="true" />
               Location Map
             </h3>
             <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', width: '100%', height: '280px', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer' }}>
@@ -216,21 +212,18 @@ const DestinationDetailPage = () => {
 
         {/* How to Reach Section */}
         <div style={{ marginBottom: '4rem', paddingTop: '1rem' }}>
-          <h2 style={{ fontSize: '2.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', marginBottom: '2rem', color: '#333', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF9D00" strokeWidth="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" />
-            </svg>
+          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.5rem)', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', marginBottom: '2rem', color: '#123B32', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Compass size={26} strokeWidth={1.9} color="#1F6B68" aria-hidden="true" />
             How to Reach
           </h2>
-          <div className="destination-detail-travel-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
+          <div className="destination-detail-travel-grid">
             {/* Air */}
             <div style={{ background: '#f0f8ff', borderRadius: '16px', padding: '1.5rem', border: '1px solid #e0f0fe', transition: 'all 0.3s ease' }}
               onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 20px rgba(0,0,0,0.08)'; }}
               onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.8rem' }}>✈️</span>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--teal"><Plane size={18} strokeWidth={1.9} aria-hidden="true" /></span>
                 <h3 style={{ fontSize: '1.2rem', fontFamily: 'Georgia, serif', margin: 0, color: '#333' }}>By Air</h3>
               </div>
               <p style={{ fontSize: '13px', color: '#666', lineHeight: '1.5', marginBottom: '1rem' }}>Nearest airport: Rajahmundry Airport (RJY) - well connected to major cities.</p>
@@ -252,7 +245,7 @@ const DestinationDetailPage = () => {
               onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.8rem' }}>🚌</span>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Bus size={18} strokeWidth={1.9} aria-hidden="true" /></span>
                 <h3 style={{ fontSize: '1.2rem', fontFamily: 'Georgia, serif', margin: 0, color: '#333' }}>By Bus</h3>
               </div>
               <p style={{ fontSize: '13px', color: '#666', lineHeight: '1.5', marginBottom: '1rem' }}>Regular APSRTC/TSRTC buses from major cities. Private buses also available.</p>
@@ -274,7 +267,7 @@ const DestinationDetailPage = () => {
               onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.8rem' }}>🚂</span>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--gold"><TrainFront size={18} strokeWidth={1.9} aria-hidden="true" /></span>
                 <h3 style={{ fontSize: '1.2rem', fontFamily: 'Georgia, serif', margin: 0, color: '#333' }}>By Train</h3>
               </div>
               <p style={{ fontSize: '13px', color: '#666', lineHeight: '1.5', marginBottom: '1rem' }}>Well-connected via Rajahmundry & Kakinada railway stations. Express & superfast trains.</p>
@@ -296,7 +289,7 @@ const DestinationDetailPage = () => {
               onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '1.8rem' }}>🚕</span>
+                <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Car size={18} strokeWidth={1.9} aria-hidden="true" /></span>
                 <h3 style={{ fontSize: '1.2rem', fontFamily: 'Georgia, serif', margin: 0, color: '#333' }}>Local Transport</h3>
               </div>
               <p style={{ fontSize: '13px', color: '#666', lineHeight: '1.5', marginBottom: '1rem' }}>Auto-rickshaws, taxis, and local buses available within town for easy commute.</p>
@@ -317,7 +310,7 @@ const DestinationDetailPage = () => {
 
         {/* Photo Gallery */}
         <div style={{ marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: '2.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', marginBottom: '0.5rem', color: '#333', textAlign: 'center' }}>📷 Photo Gallery</h2>
+          <h2 className="dest-section-heading"><Camera size={26} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" /><span>Photo Gallery</span></h2>
           <p style={{ textAlign: 'center', fontSize: '16px', color: '#666', marginBottom: '2rem' }}>Explore the beauty of {dest.title} through our lens</p>
           
           {(() => {
@@ -352,7 +345,7 @@ const DestinationDetailPage = () => {
 
         {/* Video Gallery */}
         <div style={{ marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: '2.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', marginBottom: '0.5rem', color: '#333', textAlign: 'center' }}>🎥 Video Gallery</h2>
+          <h2 className="dest-section-heading"><Video size={26} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" /><span>Video Gallery</span></h2>
           <p style={{ textAlign: 'center', fontSize: '16px', color: '#666', marginBottom: '2rem' }}>Watch visual stories of {dest.title}</p>
           <div className="destination-video-card">
             <iframe
@@ -374,22 +367,17 @@ const DestinationDetailPage = () => {
           
           return nearbyPlaces.length > 0 ? (
             <div style={{ marginBottom: '4rem' }}>
-              <h2 style={{ fontSize: '2.5rem', fontFamily: 'Georgia, serif', fontWeight: '400', marginBottom: '0.5rem', color: '#333', textAlign: 'center' }}>📍 Nearby Destinations</h2>
+              <h2 className="dest-section-heading"><MapPin size={26} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" /><span>Nearby Destinations</span></h2>
               <p style={{ textAlign: 'center', fontSize: '16px', color: '#666', marginBottom: '2rem' }}>Explore more {dest.category} destinations nearby</p>
-              <div className="destination-page-nearby-grid">
+              <div className="destination-page-nearby-grid pt-photo-grid">
                 {nearbyPlaces.map((place) => (
-                  <Link key={place.id} to={`/destination-page/${place.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', height: '280px', cursor: 'pointer', transition: 'all 0.3s ease' }}
-                      onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(0,0,0,0.15)'; }}
-                      onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
-                    >
-                      <img src={place.image} alt={place.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2rem', background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)', color: 'white' }}>
-                        <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '1.3rem', margin: 0 }}>{place.title}</h3>
-                        <p style={{ fontSize: '0.8rem', margin: '0.3rem 0 0', opacity: 0.9 }}>{place.description}</p>
-                      </div>
-                    </div>
-                  </Link>
+                  <PhotoFeatureCard
+                    key={place.id}
+                    to={`/destination-page/${place.id}`}
+                    image={place.image}
+                    title={place.title}
+                    description={place.description}
+                  />
                 ))}
               </div>
             </div>
@@ -403,23 +391,23 @@ const DestinationDetailPage = () => {
             <h2 id="hospitality-title">Hospitality Services</h2>
             <p>Hotels, lodges, restaurants, and guest-house options near {dest.title} in {hospitality.nearby}.</p>
           </div>
-          <div className="destination-detail-hospitality-grid">
+          <div className="destination-detail-hospitality-grid pt-photo-grid">
             {hospitality.items.map((item) => (
-              <Link to={`/hospitality/${item.id}`} key={item.id} className="destination-detail-hospitality-card">
-                <img src={item.image} alt={`${item.title} near ${dest.title}`} loading="lazy" />
-                <div className="destination-detail-hospitality-card-body">
-                  <span className="destination-detail-hospitality-type">{item.type}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <a href={item.source} target="_blank" rel="noreferrer">View source</a>
-                </div>
-              </Link>
+              <PhotoFeatureCard
+                key={item.id}
+                to={`/hospitality/${item.id}`}
+                image={item.image}
+                title={item.title}
+                description={item.description}
+              >
+                <span className="destination-detail-hospitality-pill">{item.type}</span>
+              </PhotoFeatureCard>
             ))}
           </div>
         </section>
       </div>
 
-      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ position: 'fixed', bottom: '2rem', right: '2rem', width: '50px', height: '50px', borderRadius: '50%', background: 'white', border: '2px solid #FF9D00', color: '#FF9D00', fontSize: '1.5rem', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.2)', zIndex: 100 }}>↑</button>
+      {/* Global scroll-to-top button rendered in App.js */}
     </div>
   );
 };

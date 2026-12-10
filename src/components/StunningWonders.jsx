@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { SectionHeader } from './HomeSectionHelpers';
+import PhotoFeatureCard from './PhotoFeatureCard';
 import exploreRajahmundryBridge from '../assets/images/explore-rajahmundry-bridge.jpg';
 import explorePapiHill from '../assets/images/explore-papi-hill.jpg';
 import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.jpg';
@@ -40,30 +40,19 @@ const StunningWonders = () => (
       <div className="container-xl stunning-wonders-heading">
         <SectionHeader
           heading="Polavaram's Stunning Wonders"
-          description="Explore the river, hills, and forests that make East Godavari unforgettable."
+          description="Explore the river, hills, and forests that make Polavaram unforgettable."
         />
       </div>
-      <div className="stunning-wonders-grid">
+      <div className="stunning-wonders-grid pt-photo-grid">
         {wonders.map((item) => (
-          <Link
-            key={item.heading}
-            className="destination-card-link home-feature-card-link"
-            to={item.link}
-          >
-            <article className="destination-card">
-              <div className="destination-card__image">
-                <img src={item.image} alt={item.heading} loading="lazy" />
-              </div>
-              <div className="destination-card__content">
-                <h3>{item.heading}</h3>
-                <p>{item.description}</p>
-                <span className="destination-card__explore">
-                  <span>Explore</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </article>
-          </Link>
+          <div className="home-feature-card-link" key={item.heading}>
+            <PhotoFeatureCard
+              to={item.link}
+              image={item.image}
+              title={item.heading}
+              description={item.description}
+            />
+          </div>
         ))}
       </div>
     </div>

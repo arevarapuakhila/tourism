@@ -100,7 +100,7 @@ const EventDetail = () => {
             color:'#4F5051',
             marginBottom:'1.5rem'
           }}>
-            {event.longDesc || event.description || "Experience this unique cultural event in East Godavari."}
+            {event.longDesc || event.description || "Experience this unique cultural event in Polavaram."}
           </p>
         </div>
 
@@ -128,7 +128,7 @@ const EventDetail = () => {
                 <>
                   <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Traditional cultural experience</li>
                   <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Community participation</li>
-                  <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Authentic East Godavari heritage</li>
+                  <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Authentic Polavaram heritage</li>
                 </>
               )}
             </ul>

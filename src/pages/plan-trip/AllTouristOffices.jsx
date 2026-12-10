@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Building2, ChevronLeft, Clock, MapPin, Phone } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const allOffices = [
@@ -19,28 +20,25 @@ const AllTouristOffices = () => {
   return (
     <div className="service-detail-page">
       <section className="service-detail-hero">
-        <div className="service-detail-particles">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="service-detail-particle" style={{
-              width: `${4 + Math.random() * 4}px`, height: `${4 + Math.random() * 4}px`,
-              left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`, animationDuration: `${6 + Math.random() * 4}s`
-            }} />
+        <div className="service-detail-particles" aria-hidden="true">
+          {[14, 32, 54, 72, 86].map((left, i) => (
+            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
-            <span>🏢</span>
+            <Building2 size={15} strokeWidth={2} aria-hidden="true" />
             <span>Tourist Information Centers</span>
           </div>
           <h1>Tourist Information Centers</h1>
-          <p>Tourism assistance centers across East Godavari</p>
+          <p>Tourism assistance centers across Polavaram</p>
         </div>
       </section>
 
       <div className="service-detail-content">
         <Link to="/plan-trip" className="service-detail-back">
-          ‹ Back to Plan Trip
+          <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back to Plan Trip</span>
         </Link>
 
         <div className="service-detail-section-header">
@@ -52,18 +50,18 @@ const AllTouristOffices = () => {
           {allOffices.map((office, index) => (
             <Link key={index} to={`/services/${office.id}/tourist-office`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
               <div className="service-detail-card">
-                <div className="service-detail-card-icon" style={{ background: `${office.color}15`, color: office.color }}>
-                  📍
+                <div className="service-detail-card-icon">
+                  <MapPin size={21} strokeWidth={1.9} aria-hidden="true" />
                 </div>
                 <h3>{office.place} Tourist Office</h3>
                 <p>Tourist Information Center</p>
-                <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#888' }}>
-                    <span style={{ color: office.color }}>📞</span>
+                <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                  <div className="pt-meta-row">
+                    <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
                     <span>{office.contact}</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#888' }}>
-                    <span>🕐</span>
+                  <div className="pt-meta-row">
+                    <Clock size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
                     <span>{office.hours}</span>
                   </div>
                 </div>
@@ -74,7 +72,8 @@ const AllTouristOffices = () => {
 
         <div className="service-detail-bottom-back">
           <Link to="/plan-trip" className="service-detail-btn">
-            ‹ Back to Plan Trip
+            <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Back to Plan Trip</span>
           </Link>
         </div>
       </div>

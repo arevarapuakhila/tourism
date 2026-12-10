@@ -126,7 +126,7 @@ const LivingFacilities = () => {
             <span>Where to Stay</span>
           </div>
           <h1>Accommodations</h1>
-          <p>Discover the perfect accommodation for your East Godavari journey</p>
+          <p>Discover the perfect accommodation for your Polavaram journey</p>
         </div>
       </section>
 

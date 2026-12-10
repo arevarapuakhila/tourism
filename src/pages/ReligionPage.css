@@ -20,7 +20,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: url('https://www.east-godavaritourism.org/ktadmin/img/pages/share/east-godavaris-spiritual-journey-1747234812_083514bf5483a4c8735d.webp') center/cover no-repeat;
+  background: url('https://www.polavaramtourism.org/ktadmin/img/pages/share/polavarams-spiritual-journey-1747234812_083514bf5483a4c8735d.webp') center/cover no-repeat;
   opacity: 0.3;
   z-index: 0;
 }
@@ -177,32 +177,18 @@
 
 .explore-text {
   font-size: 0.875rem;
-  color: var(--kt-colors-orangePeel-900);
+  color: #D9C7A3;
   font-weight: 600;
 }
 
 /* Spiritual Journey Grid */
 .spiritual-journey-section {
   padding: 4rem 0;
-  background: var(--kt-colors-white);
+  background: #F7F5EF;
 }
 
 .spiritual-journey-grid {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 2rem;
-}
-
-@media (min-width: 48em) {
-  .spiritual-journey-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 62em) {
-  .spiritual-journey-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  margin-top: 1.5rem;
 }
 
 .religion-card {

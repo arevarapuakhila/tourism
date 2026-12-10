@@ -1,10 +1,11 @@
 import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
+import PhotoFeatureCard from './PhotoFeatureCard';
 import performingArtsImage from '../assets/images/culture-performing-arts.png';
 import handloomWeavingImage from '../assets/images/culture-handloom-weaving.png';
 import festivitiesImage from '../assets/images/culture-festivities.png';
 import prabhalaTeerthamImage from '../assets/images/culture-prabhala-teertham.png';
-import './CultureEastGodavari.css';
+import './CulturePolavaram.css';
 
 const cultureCards = [
   {
@@ -29,28 +30,26 @@ const cultureCards = [
   }
 ];
 
-const CultureEastGodavari = () => (
-  <section className="section culture-east-godavari-section">
+const CulturePolavaram = () => (
+  <section className="section culture-polavaram-section">
     <div className="container">
       <SectionHeader
         heading="Culture of Polavaram"
         description="Experience the traditions, artistry, and celebrations that make Polavaram unique."
       />
-      <div className="culture-east-godavari-grid">
+      <div className="culture-polavaram-grid pt-photo-grid">
         {cultureCards.map((card) => (
-          <article className="culture-east-godavari-card" key={card.title}>
-            <div className="culture-east-godavari-card-image">
-              <img src={card.image} alt={card.title} loading="lazy" />
-            </div>
-            <div className="culture-east-godavari-card-content">
-              <h3>{card.title}</h3>
-              <p>{card.description}</p>
-            </div>
-          </article>
+          <PhotoFeatureCard
+            key={card.title}
+            image={card.image}
+            title={card.title}
+            description={card.description}
+            showExplore={false}
+          />
         ))}
       </div>
     </div>
   </section>
 );
 
-export default CultureEastGodavari;
+export default CulturePolavaram;

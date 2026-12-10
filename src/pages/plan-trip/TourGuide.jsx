@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ChevronLeft, Clock, Phone, Star, UserCheck } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const TourGuide = () => {
@@ -152,29 +153,30 @@ const TourGuide = () => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
       stars.push(
-        <span key={i} style={{ color: i <= rating ? '#FFD700' : '#ddd', fontSize: '1rem' }}>
-          ★
-        </span>
+        <Star
+          key={i}
+          size={15}
+          strokeWidth={1.8}
+          fill={i <= rating ? '#D5A85B' : 'none'}
+          color={i <= rating ? '#D5A85B' : '#D9C7A3'}
+          aria-hidden="true"
+        />
       );
     }
-    return stars;
+    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} aria-label={`${rating} out of 5 stars`}>{stars}</span>;
   };
 
   return (
     <div className="service-detail-page" style={{ paddingTop: '0', minHeight: '100vh' }}>
       <section className="service-detail-hero">
-        <div className="service-detail-particles">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="service-detail-particle" style={{
-              width: `${4 + Math.random() * 4}px`, height: `${4 + Math.random() * 4}px`,
-              left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`, animationDuration: `${6 + Math.random() * 4}s`
-            }} />
+        <div className="service-detail-particles" aria-hidden="true">
+          {[14, 32, 54, 72, 86].map((left, i) => (
+            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
-            <span>👤</span>
+            <UserCheck size={15} strokeWidth={2} aria-hidden="true" />
             <span>Licensed Guides</span>
           </div>
           <h1>{destName} - Tour Guides</h1>
@@ -184,7 +186,8 @@ const TourGuide = () => {
 
       <div className="service-detail-content">
         <Link to="/all-tour-guides" className="service-detail-back">
-          ‹ Back to All Guides
+          <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back to All Guides</span>
         </Link>
 
         <div className="service-detail-section-header">
@@ -193,25 +196,28 @@ const TourGuide = () => {
         </div>
 
         <div className="service-detail-grid">
-          {guides.map((guide, index) => (
-            <div key={guide.id} className="service-detail-card" style={{ '--card-color': '#2E7D32' }}>
-              <div className="service-detail-card-icon" style={{ background: 'rgba(46, 125, 50, 0.12)', color: '#2E7D32' }}>
-                👤
+          {guides.map((guide) => (
+            <div key={guide.id} className="service-detail-card">
+              <div
+                className="service-detail-card-icon"
+                style={{ background: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', borderColor: 'rgba(31, 107, 104, 0.22)' }}
+              >
+                <UserCheck size={22} strokeWidth={1.9} aria-hidden="true" />
               </div>
 
               <h3 className="service-detail-card-title">{guide.name}</h3>
 
-              <p className="service-detail-card-description">
+              <p className="service-detail-card-description" style={{ marginBottom: '0.85rem' }}>
                 Specialty: {guide.specialty}
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: '#6b7280' }}>
-                  <span>📞</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.9rem' }}>
+                <div className="pt-meta-row">
+                  <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
                   <span>{guide.phone}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: '#6b7280' }}>
-                  <span>🕐</span>
+                <div className="pt-meta-row">
+                  <Clock size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
                   <span>{guide.experience} experience</span>
                 </div>
               </div>
@@ -221,6 +227,7 @@ const TourGuide = () => {
               </div>
 
               <a href={`tel:${guide.phone}`} className="service-card-btn" style={{ textDecoration: 'none' }}>
+                <Phone size={14} strokeWidth={2} aria-hidden="true" />
                 <span>Call Now</span>
               </a>
             </div>
@@ -229,7 +236,8 @@ const TourGuide = () => {
 
         <div className="service-detail-bottom-back">
           <Link to="/all-tour-guides" className="service-detail-btn">
-            ‹ Back to All Guides
+            <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Back to All Guides</span>
           </Link>
         </div>
       </div>

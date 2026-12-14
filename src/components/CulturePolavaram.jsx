@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
 import PhotoFeatureCard from './PhotoFeatureCard';
+import cultureBackdropImage from '../assets/images/culture-polavaram-bg.jpg';
 import performingArtsImage from '../assets/images/culture-performing-arts.png';
 import handloomWeavingImage from '../assets/images/culture-handloom-weaving.png';
 import festivitiesImage from '../assets/images/culture-festivities.png';
@@ -31,12 +32,24 @@ const cultureCards = [
 ];
 
 const CulturePolavaram = () => (
-  <section className="section culture-polavaram-section">
-    <div className="container">
-      <SectionHeader
-        heading="Culture of Polavaram"
-        description="Experience the traditions, artistry, and celebrations that make Polavaram unique."
-      />
+  <section
+    className="section culture-polavaram-section"
+    style={{
+      backgroundColor: '#FCECDF',
+      backgroundImage: `url(${cultureBackdropImage})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center bottom',
+      backgroundRepeat: 'no-repeat'
+    }}
+  >
+    <div className="culture-polavaram-veil" aria-hidden="true" />
+    <div className="container culture-polavaram-inner">
+      <div className="culture-polavaram-header">
+        <SectionHeader
+          heading="Culture of Polavaram"
+          description="Experience the traditions, artistry, and celebrations that make Polavaram unique."
+        />
+      </div>
       <div className="culture-polavaram-grid pt-photo-grid">
         {cultureCards.map((card) => (
           <PhotoFeatureCard

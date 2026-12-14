@@ -74,7 +74,7 @@ const PhotoGallery = () => {
             className="gallery-autoplay-toggle"
             onClick={() => setIsAutoplayPaused(paused => !paused)}
             aria-pressed={isAutoplayPaused}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
+            style={{ display: 'flex', width: 'fit-content', alignItems: 'center', gap: '0.45rem' }}
           >
             {isAutoplayPaused ? <Play size={14} strokeWidth={2.2} aria-hidden="true" /> : <Pause size={14} strokeWidth={2.2} aria-hidden="true" />}
             <span>{isAutoplayPaused ? 'Play slides' : 'Pause slides'}</span>

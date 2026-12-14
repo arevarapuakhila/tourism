@@ -155,9 +155,36 @@
 }
 
 .destinations-menu-page .pt-photo-card {
+  position: relative;
   border-radius: 14px;
   border: 1px solid rgba(217, 199, 163, 0.45);
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.destinations-menu-page .pt-photo-card::after {
+  position: absolute;
+  top: -35%;
+  left: -65%;
+  z-index: 2;
+  width: 48%;
+  height: 170%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) rotate(24deg);
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
 }
 
 .destinations-menu-page .pt-photo-card-link:hover .pt-photo-card,
@@ -166,10 +193,57 @@
   box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
 }
 
+.destinations-menu-page .pt-photo-card-link:hover .pt-photo-card::after,
+.destinations-menu-page .pt-photo-card-link:focus-visible .pt-photo-card::after {
+  opacity: 1;
+  transform: translateX(330%) rotate(24deg);
+}
+
 .destinations-menu-page .pt-photo-card-link:focus-visible {
   outline: 3px solid #214E8A;
   outline-offset: 3px;
   border-radius: 14px;
+}
+
+.destinations-menu-page .destinations-gallery-slide {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.destinations-menu-page .destinations-gallery-slide::before {
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  z-index: 1;
+  width: 48%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  transition:
+    left 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
+}
+
+.destinations-menu-page .destinations-gallery-slide:hover::before,
+.destinations-menu-page .destinations-gallery-slide:focus-visible::before {
+  left: 115%;
+  opacity: 1;
+}
+
+.destinations-menu-page .destinations-gallery-window {
+  transition: box-shadow 350ms ease, border-color 350ms ease;
+}
+
+.destinations-menu-page .destinations-gallery-slider:hover .destinations-gallery-window,
+.destinations-menu-page .destinations-gallery-slider:focus-within .destinations-gallery-window {
+  border-color: rgba(242, 181, 63, 0.9);
+  box-shadow: 0 26px 58px rgba(15, 35, 64, 0.25);
 }
 
 /* Empty State */
@@ -242,5 +316,11 @@
   .destinations-menu-page .destination-menu-card.is-visible {
     opacity: 1;
     animation: none;
+  }
+
+  .destinations-menu-page .pt-photo-card::after,
+  .destinations-menu-page .destinations-gallery-slide::before,
+  .destinations-menu-page .destinations-gallery-window {
+    transition: none;
   }
 }

@@ -112,4 +112,112 @@ describe('Home hero video view', () => {
       'https://www.youtube.com/watch?v=mGWv6dpM7Xc'
     );
   });
+
+  test('renders balanced 4-card Home Spirituality section with floral backdrop', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const spiritualitySection = container.querySelector('.home-spirituality-section');
+    const spiritualityGrid = container.querySelector('.spirituality-cards-grid');
+    expect(spiritualitySection).toBeInTheDocument();
+    expect(spiritualitySection.style.backgroundImage).toBeTruthy();
+    expect(container.querySelector('.home-spirituality-veil')).toBeInTheDocument();
+    expect(spiritualityGrid).toBeInTheDocument();
+    expect(spiritualityGrid.querySelectorAll('.home-feature-card-link')).toHaveLength(4);
+    expect(screen.getByText('Mahakaleshwar Temple')).toBeInTheDocument();
+    expect(screen.getByText('Ramanayuni Temple')).toBeInTheDocument();
+    expect(screen.getByText('Korukonda Temple')).toBeInTheDocument();
+    expect(screen.getByText('Mamidada Ramalayam')).toBeInTheDocument();
+    expect(screen.queryByText('Vinayaka Temple')).not.toBeInTheDocument();
+  });
+
+  test('renders Memories for a Lifetime ambient showcase carousel and navigates slides cleanly', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const track = container.querySelector('.memories-showcase-track');
+    const slides = container.querySelectorAll('.memories-showcase-slide');
+    const ambientLayers = container.querySelectorAll('.memories-ambient-layer');
+
+    expect(track).toBeInTheDocument();
+    expect(slides).toHaveLength(7);
+    expect(ambientLayers).toHaveLength(7);
+    expect(slides[0]).toHaveAttribute('href', '/experiences');
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'false');
+    expect(ambientLayers[0]).toHaveClass('is-active');
+
+    const nextBtn = screen.getByRole('button', { name: /Next experiences/i });
+    const prevBtn = screen.getByRole('button', { name: /Previous experiences/i });
+
+    fireEvent.click(nextBtn);
+    expect(track).toHaveStyle('transform: translateX(-100%)');
+    expect(slides[1]).toHaveAttribute('aria-hidden', 'false');
+    expect(ambientLayers[1]).toHaveClass('is-active');
+
+    fireEvent.click(prevBtn);
+    expect(track).toHaveStyle('transform: translateX(-0%)');
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: /Show River Cruise/i }));
+    expect(track).toHaveStyle('transform: translateX(-600%)');
+    expect(slides[6]).toHaveAttribute('href', '/experiences');
+    expect(ambientLayers[6]).toHaveClass('is-active');
+  });
+
+  test('renders interactive asymmetric 3-card Popular Destinations stage and View All Destinations link', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const stage = container.querySelector('.popular-destinations-stage');
+    expect(stage).toBeInTheDocument();
+    expect(container.querySelectorAll('.pd-stage-side')).toHaveLength(2);
+
+    const heroCard = container.querySelector('.pd-stage-hero');
+    expect(heroCard).toHaveAttribute('href', '/destination/papi-hills');
+
+    const viewAll = screen.getByRole('link', { name: /View All Destinations/i });
+    expect(viewAll).toHaveAttribute('href', '/destinations');
+
+    fireEvent.click(screen.getByRole('button', { name: /Next popular destination/i }));
+    expect(container.querySelector('.pd-stage-hero')).toHaveAttribute('href', '/destination/amruthadhara-waterfalls');
+
+    fireEvent.click(screen.getByRole('button', { name: /Previous popular destination/i }));
+    expect(container.querySelector('.pd-stage-hero')).toHaveAttribute('href', '/destination/papi-hills');
+  });
+
+  test('renders Culture of Polavaram section with framed cultural backdrop and 4 balanced cards', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const cultureSection = container.querySelector('.culture-polavaram-section');
+    const cultureGrid = container.querySelector('.culture-polavaram-grid');
+    expect(cultureSection).toBeInTheDocument();
+    expect(cultureSection.style.backgroundImage).toBeTruthy();
+    expect(container.querySelector('.culture-polavaram-veil')).toBeInTheDocument();
+    expect(cultureGrid.querySelectorAll('.pt-photo-card')).toHaveLength(4);
+    expect(screen.getByText('Classical Dance & Music')).toBeInTheDocument();
+    expect(screen.getByText('Handloom Weaving')).toBeInTheDocument();
+    expect(screen.getByText('Festivals & Traditions')).toBeInTheDocument();
+    expect(screen.getByText('Prabhala Teertham')).toBeInTheDocument();
+  });
 });

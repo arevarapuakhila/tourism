@@ -6,17 +6,12 @@ import { buildYouTubeEmbedUrl } from '../utils/youtube';
 const VIDEO_GALLERY_YOUTUBE_ID = 'mGWv6dpM7Xc';
 
 const VideoGallery = () => (
-  <section className="home-video-gallery-section" style={{ padding: '0', maxWidth: '100%', overflow: 'hidden', background: '#FFFFFF' }}>
-    <div style={{ width: '100%', padding: '1.25rem 1rem 0', maxWidth: '1200px', margin: '0 auto' }}>
-      <div style={{ marginBottom: '1.25rem' }}>
+  <section className="video-gallery-section" style={{ maxWidth: '100%', overflow: 'hidden' }}>
+    <div className="video-gallery-container" style={{ width: '100%', padding: '2rem 1rem 0', maxWidth: '1200px', margin: '0 auto' }}>
+      <div style={{ marginBottom: '2rem' }}>
         <SectionHeader heading="Video Gallery" description="Take a virtual expedition through our video gallery" />
       </div>
-      <div className="home-video-gallery" style={{
-        width: '100vw',
-        position: 'relative',
-        background: '#000',
-        marginLeft: 'calc(-50vw + 50%)'
-      }}>
+      <div className="home-video-gallery">
         <div className="home-video-gallery-frame" style={{
           position: 'relative',
           width: '100%',
@@ -41,11 +36,10 @@ const VideoGallery = () => (
           ></iframe>
         </div>
       </div>
-      <div style={{
+      <div className="video-gallery-details" style={{
         maxWidth: '1200px',
         margin: '0 auto',
-        padding: '2rem 1.5rem',
-        background: '#ffffff'
+        padding: '2rem 1.5rem'
       }}>
         <h4 style={{
           fontFamily: 'Georgia, serif',

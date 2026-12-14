@@ -1,7 +1,12 @@
 .plan-trip-page {
+  --plan-heading: #111111;
+  --plan-body: #444444;
+  --plan-accent: #214E8A;
+  --plan-accent-dark: #163663;
+  --plan-warm-accent: #E69B38;
   min-height: 100vh;
   padding-bottom: 4rem;
-  background: #f5f7fb;
+  background: #FFFFFF;
 }
 
 .plan-trip-hero {
@@ -12,9 +17,9 @@
   overflow: hidden;
   padding: 3rem 1.5rem;
   background:
-    radial-gradient(circle at 18% 82%, rgba(255, 157, 0, 0.2), transparent 30%),
-    radial-gradient(circle at 85% 12%, rgba(52, 141, 130, 0.22), transparent 35%),
-    linear-gradient(125deg, #102c37 0%, #163b49 52%, #1c514d 100%);
+    radial-gradient(circle at 68% 42%, rgba(217, 132, 62, 0.16) 0%, transparent 52%),
+    linear-gradient(135deg, #11152D 0%, #1C1A39 52%, #2B203F 100%);
+  border-bottom: 0;
 }
 
 .plan-trip-hero::after {
@@ -40,17 +45,17 @@
   gap: 0.55rem;
   margin-bottom: 1.1rem;
   padding: 0.55rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F3F4F6;
   font-size: 0.84rem;
   font-weight: 650;
 }
 
 .plan-trip-hero h1 {
   margin: 0 0 0.8rem;
-  color: #fff;
+  color: #F59E2D;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 1.1;
@@ -59,7 +64,7 @@
 .plan-trip-hero p {
   max-width: 580px;
   margin: 0 auto;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(229, 231, 235, 0.9);
   font-size: 1.05rem;
   line-height: 1.7;
 }
@@ -83,7 +88,20 @@
 }
 
 .trip-planner-form-section {
+  position: relative;
+  overflow: hidden;
   padding: clamp(1.25rem, 4vw, 2.5rem);
+  border-color: rgba(33, 78, 138, 0.16);
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+  box-shadow: 0 16px 40px rgba(17, 21, 45, 0.08);
+}
+
+.trip-planner-form-section::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #E69B38 0%, #F59E2D 35%, #214E8A 100%);
+  content: '';
 }
 
 .trip-planner-intro {
@@ -93,7 +111,14 @@
 }
 
 .trip-planner-eyebrow {
-  color: #bd6b14;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(230, 155, 56, 0.32);
+  border-radius: 999px;
+  background: rgba(230, 155, 56, 0.08);
+  color: var(--plan-warm-accent);
   font-size: 0.76rem;
   font-weight: 750;
   letter-spacing: 0.12em;
@@ -103,7 +128,7 @@
 .trip-planner-intro h2,
 .trip-plan-summary h2 {
   margin: 0.45rem 0 0.65rem;
-  color: #182b36;
+  color: var(--plan-heading);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.7rem, 3vw, 2.2rem);
 }
@@ -111,7 +136,7 @@
 .trip-planner-intro p,
 .trip-plan-section-heading p {
   margin: 0;
-  color: #667580;
+  color: var(--plan-body);
   line-height: 1.65;
 }
 
@@ -133,7 +158,7 @@
   flex-direction: column;
   gap: 0.5rem;
   grid-column: span 2;
-  color: #263b47;
+  color: var(--plan-heading);
   font-size: 0.9rem;
   font-weight: 650;
 }
@@ -151,14 +176,14 @@
   border: 1px solid #d5dee4;
   border-radius: 9px;
   background: #fff;
-  color: #243744;
+  color: var(--plan-heading);
   font: inherit;
 }
 
 .trip-planner-field input:focus,
 .trip-planner-field select:focus {
-  border-color: #278579;
-  outline: 3px solid rgba(39, 133, 121, 0.15);
+  border-color: var(--plan-accent);
+  outline: 3px solid rgba(33, 78, 138, 0.15);
 }
 
 .trip-planner-submit,
@@ -171,7 +196,7 @@
   padding: 0.75rem 1.25rem;
   border: 0;
   border-radius: 9px;
-  background: #1b716c;
+  background: var(--plan-accent);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -188,7 +213,7 @@
 .trip-planner-submit:hover,
 .trip-route-link:hover {
   transform: translateY(-1px);
-  background: #145a56;
+  background: var(--plan-accent-dark);
   color: #fff;
 }
 
@@ -212,12 +237,12 @@
 }
 
 .trip-plan-summary h2 span {
-  color: #278579;
+  color: var(--plan-accent);
 }
 
 .trip-plan-summary p {
   margin: 0;
-  color: #667580;
+  color: var(--plan-body);
 }
 
 .trip-route-link {
@@ -242,8 +267,8 @@
   flex: 0 0 42px;
   place-items: center;
   border-radius: 12px;
-  background: #e8f4f1;
-  color: #1b716c;
+  background: rgba(33, 78, 138, 0.08);
+  color: var(--plan-accent);
   font-size: 1.2rem;
   font-weight: 800;
 }
@@ -252,7 +277,7 @@
 .trip-highlight-card h3,
 .trip-guide-panel h3 {
   margin: 0 0 0.25rem;
-  color: #1b303b;
+  color: var(--plan-heading);
   font-size: 1.15rem;
 }
 
@@ -270,19 +295,19 @@
 }
 
 .trip-budget-total > span {
-  color: #52656e;
+  color: var(--plan-body);
   font-size: 0.9rem;
   font-weight: 650;
 }
 
 .trip-budget-total strong {
-  color: #145e58;
+  color: var(--plan-accent);
   font-size: clamp(1.45rem, 3vw, 1.9rem);
 }
 
 .trip-budget-total small,
 .trip-estimate-note {
-  color: #667580;
+  color: var(--plan-body);
   font-size: 0.83rem;
   line-height: 1.55;
 }
@@ -298,12 +323,12 @@
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid #edf0f2;
-  color: #52616a;
+  color: var(--plan-body);
   font-size: 0.92rem;
 }
 
 .trip-budget-line strong {
-  color: #293d47;
+  color: var(--plan-heading);
   text-align: right;
 }
 
@@ -335,13 +360,13 @@
 .trip-highlight-card strong {
   display: block;
   margin: 0.4rem 0;
-  color: #1b716c;
+  color: var(--plan-accent);
   overflow-wrap: anywhere;
 }
 
 .trip-highlight-card p {
   margin: 0;
-  color: #667580;
+  color: var(--plan-body);
   font-size: 0.85rem;
   line-height: 1.55;
 }
@@ -362,14 +387,14 @@
 
 .trip-day-number {
   align-self: start;
-  color: #1b716c;
+  color: var(--plan-accent);
   font-size: 0.9rem;
   font-weight: 750;
 }
 
 .trip-itinerary-day h4 {
   margin: 0 0 0.5rem;
-  color: #243944;
+  color: var(--plan-heading);
 }
 
 .trip-itinerary-day ul {
@@ -382,14 +407,14 @@
 
 .trip-itinerary-day li,
 .trip-itinerary-day p {
-  color: #61717b;
+  color: var(--plan-body);
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
 .trip-itinerary-day a,
 .trip-empty-note a {
-  color: #176f69;
+  color: var(--plan-accent);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -409,8 +434,8 @@
 .trip-cluster-tags span {
   padding: 0.42rem 0.7rem;
   border-radius: 999px;
-  background: #edf5f4;
-  color: #24645f;
+  background: rgba(33, 78, 138, 0.08);
+  color: var(--plan-accent);
   font-size: 0.82rem;
   font-weight: 650;
 }
@@ -430,14 +455,14 @@
   padding: 0.85rem;
   border: 1px solid #e9eef0;
   border-radius: 11px;
-  color: #243944;
+  color: var(--plan-heading);
   text-decoration: none;
   transition: border-color 150ms ease, background 150ms ease;
 }
 
 .trip-place-item:hover {
-  border-color: #a7cfca;
-  background: #f7fbfa;
+  border-color: rgba(33, 78, 138, 0.35);
+  background: #F8FAFC;
 }
 
 .trip-place-item > span:first-child {
@@ -455,25 +480,25 @@
 }
 
 .trip-place-item small {
-  color: #6b7a82;
+  color: var(--plan-body);
 }
 
 .trip-place-arrow {
   margin-left: auto;
-  color: #1b716c;
+  color: var(--plan-accent);
 }
 
 .trip-local-character {
   margin: 1rem 0 0;
   padding-top: 0.85rem;
   border-top: 1px solid #edf0f2;
-  color: #52616a;
+  color: var(--plan-body);
   line-height: 1.6;
 }
 
 .trip-empty-note {
   margin: 0;
-  color: #667580;
+  color: var(--plan-body);
   line-height: 1.6;
 }
 
@@ -483,23 +508,23 @@
   padding: 1rem;
   border: 1px solid #e9eef0;
   border-radius: 11px;
-  color: #253944;
+  color: var(--plan-heading);
   text-decoration: none;
 }
 
 .trip-info-card:hover {
-  border-color: #a7cfca;
-  background: #f7fbfa;
+  border-color: rgba(33, 78, 138, 0.35);
+  background: #F8FAFC;
 }
 
 .trip-info-card-kicker {
-  color: #1b716c;
+  color: var(--plan-accent);
   font-size: 0.82rem;
   font-weight: 700;
 }
 
 .trip-info-card > span:last-child {
-  color: #6b7a82;
+  color: var(--plan-body);
   font-size: 0.88rem;
 }
 
@@ -511,7 +536,7 @@
 
 .trip-hospitality-grid h4 {
   margin: 0 0 0.75rem;
-  color: #263b47;
+  color: var(--plan-heading);
   font-size: 1rem;
 }
 
@@ -565,19 +590,19 @@
 .hospitality-card-content h4 {
   margin: 0 0 0.2rem;
   font-size: 1rem;
-  color: #1a2a33;
+  color: var(--plan-heading);
 }
 
 .hospitality-card-content p {
   margin: 0;
   font-size: 0.85rem;
-  color: #6a7c88;
+  color: var(--plan-body);
   flex-grow: 1;
 }
 
 .hospitality-card-content small {
   font-size: 0.8rem;
-  color: #8898a3;
+  color: var(--plan-body);
   margin-top: 0.4rem;
 }
 
@@ -586,7 +611,7 @@
   align-items: center;
   gap: 0.4rem;
   margin-top: 0.6rem;
-  color: #1b716c;
+  color: var(--plan-accent);
   font-weight: 600;
   font-size: 0.8rem;
 }
@@ -638,23 +663,23 @@
   padding: 0.85rem;
   border: 1px solid #e9eef0;
   border-radius: 10px;
-  color: #293d47;
+  color: var(--plan-heading);
   text-decoration: none;
 }
 
 .trip-hospitality-item:hover {
-  border-color: #a7cfca;
-  background: #f7fbfa;
+  border-color: rgba(33, 78, 138, 0.35);
+  background: #F8FAFC;
 }
 
 .trip-hospitality-item span {
-  color: #1b716c;
+  color: var(--plan-accent);
   font-size: 0.82rem;
   font-weight: 650;
 }
 
 .trip-hospitality-item small {
-  color: #667580;
+  color: var(--plan-body);
   line-height: 1.5;
 }
 
@@ -676,13 +701,13 @@
 
 .trip-guide-panel p {
   margin: 0;
-  color: #667580;
+  color: var(--plan-body);
   font-size: 0.9rem;
   line-height: 1.55;
 }
 
 .trip-guide-panel > a {
-  color: #176f69;
+  color: var(--plan-accent);
   font-weight: 750;
   text-decoration: none;
 }

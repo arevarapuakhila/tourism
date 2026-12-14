@@ -7,7 +7,7 @@ const allOffices = [
   { id: 'munnar', place: 'Rajahmundry', address: 'Tourist Complex, Main Road, Rajahmundry - 533101, Near Bus Stand', contact: '+91 99887 76601', officer: 'P. Satyanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#00acc1' },
   { id: 'thekkady', place: 'Kakinada', address: 'Tourist Information Center, Kakinada Beach Road, Kakinada - 533001', contact: '+91 99887 76602', officer: 'V. Ramarao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff9800' },
   { id: 'wayanad', place: 'Amalapuram', address: 'Tourist Office, Market Road, Amalapuram - 533201', contact: '+91 99887 76603', officer: 'T. Subba Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#9c27b0' },
-  { id: 'kumarakom', place: 'Ramanayuni', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', contact: '+91 99887 76604', officer: 'M. Suryanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#4caf50' },
+  { id: 'kumarakom', place: 'Ramanayuni', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', contact: '+91 99887 76604', officer: 'M. Suryanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#214E8A' },
   { id: 'kovalam', place: 'Peddapuram', address: 'Tourist Office, Peddapuram Bus Stand Road, Peddapuram - 533437', contact: '+91 99887 76605', officer: 'L. Narasimha', hours: '9:00 AM - 6:00 PM (Daily)', color: '#2196f3' },
   { id: 'bekal', place: 'Korumam Fort', address: 'Tourist Information Center, Korumam Fort Road, Korumam - 533222', contact: '+91 99887 76606', officer: 'B. Krishna Murthy', hours: '9:00 AM - 6:00 PM (Daily)', color: '#f44336' },
   { id: 'athirappilly', place: 'Pithampur', address: 'Tourist Office, Pithampur Town Center, Pithampur - 533250', contact: '+91 99887 76607', officer: 'K. Gopala Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff5722' },
@@ -57,11 +57,11 @@ const AllTouristOffices = () => {
                 <p>Tourist Information Center</p>
                 <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                   <div className="pt-meta-row">
-                    <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                    <Phone size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                     <span>{office.contact}</span>
                   </div>
                   <div className="pt-meta-row">
-                    <Clock size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                    <Clock size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                     <span>{office.hours}</span>
                   </div>
                 </div>

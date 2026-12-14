@@ -149,10 +149,10 @@ const HealthServices = () => {
 
         <div className="service-detail-grid">
           {healthServices.map((service) => (
-            <div key={service.id} className="service-detail-card" style={{ '--card-accent': '#1F6B68' }}>
+            <div key={service.id} className="service-detail-card" style={{ '--card-accent': '#214E8A' }}>
               <div
                 className="service-detail-card-icon"
-                style={{ background: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', borderColor: 'rgba(31, 107, 104, 0.22)' }}
+                style={{ background: 'rgba(33, 78, 138, 0.08)', color: '#111111', borderColor: 'rgba(33, 78, 138, 0.22)' }}
               >
                 <HeartPulse size={22} strokeWidth={1.9} aria-hidden="true" />
               </div>
@@ -160,7 +160,7 @@ const HealthServices = () => {
               <p>{service.type}</p>
               <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 <div className="pt-meta-row">
-                  <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <Phone size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{service.phone}</span>
                 </div>
                 <div className="pt-meta-row">
@@ -168,20 +168,20 @@ const HealthServices = () => {
                   <span>{service.ambulanceNumber}</span>
                 </div>
               </div>
-              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: '1px solid rgba(18, 59, 50, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
+              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: '1px solid rgba(33, 78, 138, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
                 24/7 Available
               </span>
             </div>
           ))}
         </div>
 
-        <div className="service-emergency-callout" style={{ borderLeftColor: '#1F6B68', borderColor: 'rgba(31, 107, 104, 0.28)' }}>
-          <h3 style={{ color: '#123B32' }}>
+        <div className="service-emergency-callout" style={{ borderLeftColor: '#214E8A', borderColor: 'rgba(33, 78, 138, 0.28)' }}>
+          <h3 style={{ color: '#111111' }}>
             <Ambulance size={20} strokeWidth={2} color="#C94F45" aria-hidden="true" />
             <span>Emergency Medical Contact</span>
           </h3>
-          <p style={{ marginBottom: '0.75rem', color: '#172723' }}>For medical emergency, dial <strong style={{ color: '#C94F45' }}>108</strong> or contact the nearest hospital</p>
-          <p style={{ fontSize: '0.95rem', color: '#52625E', margin: 0 }}>Tourist Health Helpline: <strong style={{ color: '#1F6B68' }}>+91 8812 257 100</strong></p>
+          <p style={{ marginBottom: '0.75rem', color: '#111111' }}>For medical emergency, dial <strong style={{ color: '#C94F45' }}>108</strong> or contact the nearest hospital</p>
+          <p style={{ fontSize: '0.95rem', color: '#444444', margin: 0 }}>Tourist Health Helpline: <strong style={{ color: '#111111' }}>+91 8812 257 100</strong></p>
         </div>
 
         <div className="service-detail-bottom-back">

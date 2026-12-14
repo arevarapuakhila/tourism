@@ -135,7 +135,7 @@ const AllTourGuides = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
                   {destination.guides.slice(0, 2).map((guide, idx) => (
                     <div key={idx} className="pt-meta-row">
-                      <UserCheck size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                      <UserCheck size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                       <span>{guide.name}</span>
                     </div>
                   ))}

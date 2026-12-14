@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { SectionHeader } from './HomeSectionHelpers';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import EventImageCredit from './EventImageCredit';
 import { events } from '../data/content';
 
@@ -12,6 +11,7 @@ const Events = () => {
   const [isPaused, setIsPaused] = useState(() => (
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ));
+  const datesRailRef = useRef(null);
   const currentYear = new Date().getFullYear();
   const currentMonth = new Date().getMonth();
   const datedEvents = events
@@ -43,52 +43,100 @@ const Events = () => {
     return () => window.clearInterval(intervalId);
   }, [isPaused, datedEvents.length]);
 
+  useEffect(() => {
+    const rail = datesRailRef.current;
+    if (!rail || typeof rail.scrollTo !== 'function') return;
+    const activeButton = rail.children[activeEvent];
+    if (!activeButton) return;
+    const targetLeft = activeButton.offsetLeft - (rail.clientWidth - activeButton.clientWidth) / 2;
+    rail.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth'
+    });
+  }, [activeEvent]);
+
+  const scrollDatesRail = (direction) => {
+    const rail = datesRailRef.current;
+    if (!rail || typeof rail.scrollBy !== 'function') return;
+    const step = Math.max(240, Math.round(rail.clientWidth * 0.65));
+    rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
   const selectedEvent = datedEvents[activeEvent];
 
   return (
-    <section className="section">
+    <section className="section home-events-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
-          <SectionHeader
-            heading={`${currentYear}–${currentYear + 1} Event Calendar`}
-            description="Explore the festivals and celebrations taking place throughout the year."
-          />
+          <div className="home-events-header section-header">
+            <h2>Event Calendar</h2>
+            <p className="home-events-year">{`${currentYear}–${currentYear + 1}`}</p>
+            <p className="home-events-subtitle">
+              Explore the festivals and celebrations taking place throughout the year.
+            </p>
+          </div>
         </div>
         <div className="home-events-timeline" aria-label={`${currentYear} event calendar`}>
-          <div className="home-events-dates" role="group" aria-label="Select an event date">
-            {datedEvents.map((event, index) => (
-              <button
-                key={event.id}
-                type="button"
-                className={`home-event-date${activeEvent === index ? ' active' : ''}`}
-                onClick={() => setActiveEvent(index)}
-                aria-label={`${event.date}${event.displayYear && !event.date.includes(String(event.displayYear)) ? ` ${event.displayYear}` : ''}: ${event.heading}`}
-                aria-pressed={activeEvent === index}
-              >
-                <span className="home-event-weekday">{event.calendarDay && event.calendarDate
-                  ? event.calendarDate.toLocaleDateString(undefined, { weekday: 'short' })
-                  : event.allYear ? 'All year' : event.calendarYear || 'Date varies'}
-                </span>
-                <span className="home-event-date-circle">
-                  {event.calendarDay && event.calendarDate ? (
-                    <>
-                      <span>{event.calendarDay}</span>
-                      <span>{monthLabels[event.calendarMonth]}</span>
-                    </>
-                  ) : event.calendarMonth !== null ? (
-                    <>
-                      <span>{monthLabels[event.calendarMonth]}</span>
-                      <span>{event.calendarYear || 'Varies'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>{event.allYear ? 'All' : event.calendarYear || 'Date'}</span>
-                      <span>{event.allYear || event.calendarYear ? 'Year' : 'varies'}</span>
-                    </>
-                  )}
-                </span>
-              </button>
-            ))}
+          <div className="home-events-rail-wrap">
+            <button
+              type="button"
+              className="home-events-scroll-btn"
+              onClick={() => scrollDatesRail(-1)}
+              aria-label="Scroll earlier event dates"
+            >
+              <ChevronLeft size={18} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+
+            <div
+              ref={datesRailRef}
+              className="home-events-dates"
+              role="group"
+              aria-label="Select an event date"
+            >
+              {datedEvents.map((event, index) => (
+                <button
+                  key={event.id}
+                  type="button"
+                  className={`home-event-date${activeEvent === index ? ' active' : ''}`}
+                  onClick={() => setActiveEvent(index)}
+                  aria-label={`${event.date}${event.displayYear && !event.date.includes(String(event.displayYear)) ? ` ${event.displayYear}` : ''}: ${event.heading}`}
+                  aria-pressed={activeEvent === index}
+                >
+                  <span className="home-event-weekday">
+                    {event.calendarDay && event.calendarDate
+                      ? event.calendarDate.toLocaleDateString(undefined, { weekday: 'short' })
+                      : event.allYear ? 'All year' : event.calendarYear || 'Date varies'}
+                  </span>
+                  <span className="home-event-date-circle">
+                    {event.calendarDay && event.calendarDate ? (
+                      <>
+                        <span>{event.calendarDay}</span>
+                        <span>{monthLabels[event.calendarMonth]}</span>
+                      </>
+                    ) : event.calendarMonth !== null ? (
+                      <>
+                        <span>{monthLabels[event.calendarMonth]}</span>
+                        <span>{event.calendarYear || 'Varies'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{event.allYear ? 'All' : event.calendarYear || 'Date'}</span>
+                        <span>{event.allYear || event.calendarYear ? 'Year' : 'varies'}</span>
+                      </>
+                    )}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="home-events-scroll-btn"
+              onClick={() => scrollDatesRail(1)}
+              aria-label="Scroll upcoming event dates"
+            >
+              <ChevronRight size={18} strokeWidth={2.2} aria-hidden="true" />
+            </button>
           </div>
 
           {selectedEvent && (

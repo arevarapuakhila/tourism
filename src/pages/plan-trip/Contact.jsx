@@ -60,16 +60,21 @@ const Contact = () => {
 
   return (
     <div className="contact-page">
-      <div className="contact-container">
-        {/* Concise Government Page Header */}
-        <header className="contact-page-header">
-          <span className="contact-eyebrow">Department of Tourism · Government of Andhra Pradesh</span>
+      {/* Full-Width Government Page Header */}
+      <header className="contact-page-header">
+        <div className="contact-page-header-inner">
+          <span className="contact-eyebrow">
+            <Phone size={13} strokeWidth={2.2} aria-hidden="true" />
+            <span>Department of Tourism · Government of Andhra Pradesh</span>
+          </span>
           <h1>Emergency &amp; Contact Services</h1>
           <p>
             Access verified emergency response helplines across Polavaram District or reach the Department of Polavaram Tourism for official travel assistance.
           </p>
-        </header>
+        </div>
+      </header>
 
+      <div className="contact-container">
         {/* Emergency Contacts Section */}
         <section className="contact-section" aria-labelledby="emergency-contacts-heading">
           <div className="section-header-modern">

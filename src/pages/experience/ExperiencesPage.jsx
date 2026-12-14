@@ -34,6 +34,14 @@ const ExperiencesPage = () => {
 
   // Initialize intersection observer for scroll animations
   useEffect(() => {
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const showAll = () => fadeElements.forEach((el) => el.classList.add('visible'));
+
+    if (!('IntersectionObserver' in window)) {
+      showAll();
+      return undefined;
+    }
+
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -48,15 +56,16 @@ const ExperiencesPage = () => {
       }
     );
 
-    // Observe all fade-in elements
-    const fadeElements = document.querySelectorAll('.fade-in');
     fadeElements.forEach((el) => {
       if (observerRef.current) {
         observerRef.current.observe(el);
       }
     });
 
+    const fallbackTimer = setTimeout(showAll, 500);
+
     return () => {
+      clearTimeout(fallbackTimer);
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
@@ -66,11 +75,21 @@ const ExperiencesPage = () => {
   // Track video load
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      const handleLoad = () => setVideoLoaded(true);
-      video.addEventListener('loadeddata', handleLoad);
-      return () => video.removeEventListener('loadeddata', handleLoad);
+    if (!video) return undefined;
+
+    if (video.readyState >= 2) {
+      setVideoLoaded(true);
     }
+
+    const handleLoad = () => setVideoLoaded(true);
+    video.addEventListener('loadeddata', handleLoad);
+    video.addEventListener('canplay', handleLoad);
+    video.addEventListener('error', handleLoad);
+    return () => {
+      video.removeEventListener('loadeddata', handleLoad);
+      video.removeEventListener('canplay', handleLoad);
+      video.removeEventListener('error', handleLoad);
+    };
   }, []);
 
   // Auto-scroll to category section when category changes or page loads

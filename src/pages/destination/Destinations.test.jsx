@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Destinations from './Destinations';
@@ -45,7 +45,7 @@ test('Destinations page filters by every category and search query, and navigate
   expect(destinationsNavLink).not.toBeNull();
   expect(destinationsNavLink).toHaveTextContent('Destinations');
 
-  // Test every category filter button
+  // Test every category filter button returns real matching destinations
   expectedCategories.forEach(({ id, label }) => {
     const button = screen.getByRole('button', { name: label });
     fireEvent.click(button);
@@ -56,6 +56,7 @@ test('Destinations page filters by every category and search query, and navigate
       ? destinations.length
       : destinations.filter((item) => item.category === id).length;
 
+    expect(expectedCount).toBeGreaterThan(0);
     const cards = document.querySelectorAll('.destination-menu-card');
     expect(cards.length).toBe(expectedCount);
   });
@@ -72,15 +73,56 @@ test('Destinations page filters by every category and search query, and navigate
   const restoredCards = document.querySelectorAll('.destination-menu-card.is-visible');
   expect(restoredCards.length).toBe(destinations.length);
 
-  // No-results state
+  // No-results state and Reset filters action
   fireEvent.change(searchInput, { target: { value: 'zzznomatchzzz' } });
   expect(screen.getByText(/No destinations match your filter or search criteria\./i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+  expect(document.querySelectorAll('.destination-menu-card').length).toBe(destinations.length);
 
-  // Clear and verify card navigation
-  fireEvent.change(searchInput, { target: { value: '' } });
+  // Verify card navigation and clean photo presentation (no corner pill badges)
+  expect(document.querySelectorAll('.destination-card-badge').length).toBe(0);
   const firstCardLink = document.querySelector('.destination-menu-grid .pt-photo-card-link');
   expect(firstCardLink).not.toBeNull();
   const targetHref = firstCardLink.getAttribute('href');
   fireEvent.click(firstCardLink);
   expect(screen.getByTestId('current-path')).toHaveTextContent(targetHref);
+});
+
+test('Featured Destinations PhotoGallery slider supports arrows, keyboard, dots, autoplay toggle, and destination navigation', () => {
+  renderDestinationsPage();
+
+  const slider = screen.getByRole('region', { name: /Featured Destinations gallery/i });
+  const getActiveSlideTitle = () => document.querySelector('.destinations-gallery-slide[aria-hidden="false"] h2')?.textContent;
+
+  expect(getActiveSlideTitle()).toBe('Papi Hills (Papikondalu)');
+
+  // Next arrow advances to the second featured destination
+  fireEvent.click(screen.getByRole('button', { name: /Next destination/i }));
+  expect(getActiveSlideTitle()).toBe('Amruthadhara Waterfalls');
+
+  // Previous arrow goes back
+  fireEvent.click(screen.getByRole('button', { name: /Previous destination/i }));
+  expect(getActiveSlideTitle()).toBe('Papi Hills (Papikondalu)');
+
+  // Keyboard navigation
+  fireEvent.keyDown(slider, { key: 'ArrowRight' });
+  expect(getActiveSlideTitle()).toBe('Amruthadhara Waterfalls');
+  fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+  expect(getActiveSlideTitle()).toBe('Papi Hills (Papikondalu)');
+
+  // Indicator dot selection
+  fireEvent.click(screen.getByRole('button', { name: /Show Gudisa Hill Station/i }));
+  expect(getActiveSlideTitle()).toBe('Gudisa Hill Station');
+
+  // Pause / Play slides toggle
+  const autoplayBtn = screen.getByRole('button', { name: /Pause slides|Play slides/i });
+  const initialPressed = autoplayBtn.getAttribute('aria-pressed');
+  fireEvent.click(autoplayBtn);
+  expect(autoplayBtn.getAttribute('aria-pressed')).not.toBe(initialPressed);
+
+  // Clicking the active slide link navigates to /destination-page/gudisa-hill-station
+  const activeSlideLink = within(slider).getByRole('link', { name: /Gudisa Hill Station/i });
+  expect(activeSlideLink).toHaveAttribute('href', '/destination-page/gudisa-hill-station');
+  fireEvent.click(activeSlideLink);
+  expect(screen.getByTestId('current-path')).toHaveTextContent('/destination-page/gudisa-hill-station');
 });

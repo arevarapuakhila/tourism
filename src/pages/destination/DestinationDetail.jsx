@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Ambulance, ArrowRight, Bus, Camera, Car, ChevronRight, Flame, MapPin, Phone, Plane, Siren, TrainFront } from 'lucide-react';
 import { destinations } from '../../data/content';
@@ -16,14 +16,37 @@ const getNearbyDestinationPath = (nearbyDest) => {
   return nearbyDest.link || '#';
 };
 
+const QUICK_INFO_FIELDS = [
+  { key: 'bestTimeToVisit', label: 'Best Time' },
+  { key: 'duration', label: 'Duration' },
+  { key: 'altitude', label: 'Altitude' },
+  { key: 'temperature', label: 'Temperature' },
+  { key: 'timings', label: 'Timings' },
+  { key: 'entryFee', label: 'Entry Fee' }
+];
+
 const DestinationDetail = () => {
   const { id } = useParams();
-  const dest = destinations.find(d => d.id === id);
+  const dest = destinations.find((d) => d.id === id);
   const [activeTab, setActiveTab] = useState('hotel');
+  const [lightboxImage, setLightboxImage] = useState(null);
+
+  useEffect(() => {
+    setLightboxImage(null);
+  }, [id]);
+
+  useEffect(() => {
+    if (!lightboxImage) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setLightboxImage(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxImage]);
 
   if (!dest) {
     return (
-      <div className="page-container" style={{ paddingTop: '120px', textAlign: 'center' }}>
+      <div className="page-container" style={{ paddingTop: '2rem', paddingBottom: '3rem', textAlign: 'center' }}>
         <h2>Destination not found</h2>
         <Link to="/destinations">Back to Destinations</Link>
       </div>
@@ -43,39 +66,94 @@ const DestinationDetail = () => {
     topLinks: dest.topLinks || []
   };
 
+  const quickInfoEntries = QUICK_INFO_FIELDS.filter(({ key }) => Boolean(destData.quickInfo[key]));
+  const galleryImages = (dest.gallery && dest.gallery.length > 0 ? dest.gallery : [dest.image]).filter(Boolean);
+  const previewPhotos = galleryImages.slice(0, 3);
+  const showLongDesc = Boolean(
+    dest.longDesc &&
+    !destData.description.content.some((p) => p.trim() === dest.longDesc.trim())
+  );
+
   return (
     <div className="destination-page">
       {/* ===== HERO IMAGE BANNER ===== */}
-      <div style={{ position: 'relative', width: '100%', height: '400px', overflow: 'hidden' }}>
-        <img 
-          src={dest.image} 
-          alt={dest.heading} 
+      <div style={{ position: 'relative', width: '100%', height: '380px', overflow: 'hidden' }}>
+        <img
+          src={dest.image}
+          alt={dest.heading}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%)' }}></div>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0.68) 100%)' }} />
+        <div style={{ position: 'absolute', left: '50%', bottom: '2rem', transform: 'translateX(-50%)', textAlign: 'center', color: '#FFFFFF', width: 'min(92%, 820px)', zIndex: 2 }}>
+          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(1.85rem, 3.8vw, 3rem)', margin: '0 0 0.35rem', textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>
+            {dest.heading}
+          </h1>
+          <p style={{ margin: 0, fontSize: '0.98rem', color: 'rgba(247, 245, 239, 0.92)' }}>{dest.description}</p>
+        </div>
       </div>
 
-
       {/* Top Navigation Links */}
-      <div style={{ background: '#F7F5EF', padding: '1rem 0', borderBottom: '1px solid rgba(217, 199, 163, 0.65)' }}>
+      <div style={{ background: '#F7F5EF', padding: '0.85rem 0', borderBottom: '1px solid rgba(217, 199, 163, 0.65)' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
           {destData.topLinks.map((link, index) => (
-            <a key={index} href={link.link} style={{ color: '#123B32', textDecoration: 'none', fontSize: '14px', fontWeight: '600', padding: '0.45rem 0.9rem' }}>{link.title}</a>
+            <a key={index} href={link.link} style={{ color: '#111111', textDecoration: 'none', fontSize: '14px', fontWeight: '600', padding: '0.4rem 0.85rem' }}>{link.title}</a>
           ))}
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="container" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
-        {/* Description Section */}
+      <div className="container" style={{ paddingTop: '2rem', paddingBottom: '2.5rem' }}>
+        {/* Balanced Overview Grid */}
         <div className="destination-detail-overview-grid">
           <div>
-            <h2 style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', lineHeight: '1.25', marginBottom: '1.5rem', color: '#123B32' }}>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', lineHeight: '1.25', marginBottom: '1.15rem', color: '#111111' }}>
               {destData.description.title}
             </h2>
             {destData.description.content.map((paragraph, index) => (
-              <p key={index} style={{ fontSize: '16px', lineHeight: '1.8', color: '#52625E', marginBottom: '1.5rem' }}>{paragraph}</p>
+              <p key={index} style={{ fontSize: '16px', lineHeight: '1.75', color: '#444444', marginBottom: '1rem' }}>{paragraph}</p>
             ))}
+            {showLongDesc && (
+              <p style={{ fontSize: '15.5px', lineHeight: '1.75', color: '#444444', marginBottom: '1rem' }}>{dest.longDesc}</p>
+            )}
+
+            {/* Quick Info Card */}
+            {quickInfoEntries.length > 0 && (
+              <div className="dest-quick-info-card">
+                <h3 className="dest-quick-info-title">Visitor Quick Information</h3>
+                <div className="dest-quick-info-grid">
+                  {quickInfoEntries.map(({ key, label }) => (
+                    <div key={key} className="dest-quick-info-item">
+                      <span className="dest-quick-info-label">{label}</span>
+                      <span className="dest-quick-info-value">{destData.quickInfo[key]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Preview Photos under heading (clickable to open) */}
+            {previewPhotos.length > 0 && (
+              <div className="dest-overview-photos" aria-label={`Highlight photos of ${dest.heading}`}>
+                {previewPhotos.map((imgUrl, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    className="dest-overview-photo-btn"
+                    onClick={() => setLightboxImage(imgUrl)}
+                    aria-label={`Open ${dest.heading} highlight photo ${index + 1}`}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${dest.heading} highlight ${index + 1}`}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = dest.image;
+                      }}
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right Sidebar */}
@@ -89,7 +167,7 @@ const DestinationDetail = () => {
                   </span>
                   <span>Contact</span>
                 </h3>
-                <Link to="/contact" aria-label="Go to Contact page" style={{ color: '#1F6B68', display: 'inline-flex', alignItems: 'center' }}>
+                <Link to="/contact" aria-label="Go to Contact page" style={{ color: '#111111', display: 'inline-flex', alignItems: 'center' }}>
                   <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
@@ -97,7 +175,7 @@ const DestinationDetail = () => {
 
             {/* View On Map */}
             <div className="dest-sidebar-card">
-              <h3 className="dest-sidebar-heading" style={{ marginBottom: '1.25rem' }}>
+              <h3 className="dest-sidebar-heading" style={{ marginBottom: '1rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--teal">
                   <MapPin size={18} strokeWidth={1.9} aria-hidden="true" />
                 </span>
@@ -109,8 +187,8 @@ const DestinationDetail = () => {
                     <iframe src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${dest.coordinates.lat},${dest.coordinates.lng}&center=${dest.coordinates.lat},${dest.coordinates.lng}&zoom=14`} width="100%" height="100%" style={{ border: 'none', pointerEvents: 'none' }} allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Map of ${dest.heading}`} />
                   </a>
                 ) : (
-                  <div style={{ width: '100%', height: '100%', background: '#F7F5EF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: '#52625E', fontSize: '14px' }}>
-                    <MapPin size={32} strokeWidth={1.6} color="#1F6B68" aria-hidden="true" />
+                  <div style={{ width: '100%', height: '100%', background: '#F7F5EF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: '#444444', fontSize: '14px' }}>
+                    <MapPin size={32} strokeWidth={1.6} color="#111111" aria-hidden="true" />
                     <span>Map location unavailable</span>
                   </div>
                 )}
@@ -118,14 +196,14 @@ const DestinationDetail = () => {
             </div>
 
             {/* Emergency Contacts */}
-            <div className="dest-emergency-card">
+            <div className="dest-emergency-card" style={{ marginBottom: 0 }}>
               <h3 className="dest-sidebar-heading" style={{ marginBottom: '0.4rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
                   <Siren size={18} strokeWidth={1.9} aria-hidden="true" />
                 </span>
                 <span>Emergency Contacts</span>
               </h3>
-              <p style={{ fontSize: '14px', color: '#52625E', marginBottom: '1rem' }}>24/7 Helpline Numbers</p>
+              <p style={{ fontSize: '14px', color: '#444444', marginBottom: '1rem' }}>24/7 Helpline Numbers</p>
               <div className="dest-emergency-list">
                 <div className="dest-emergency-row">
                   <span className="pt-icon-box pt-icon-box--sm pt-icon-box--coral">
@@ -171,28 +249,23 @@ const DestinationDetail = () => {
           </div>
         </div>
 
-        {/* Additional Description */}
-        <div style={{ marginBottom: '4rem' }}>
-          <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#4F5051', marginBottom: '1.5rem' }}>{dest.longDesc}</p>
-        </div>
-
         {/* How to Reach Section */}
-        <div id="howtoreach" style={{ marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.5rem)', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', marginBottom: '2rem', color: '#123B32' }}>How To Reach</h2>
+        <div id="howtoreach" style={{ marginBottom: '2.75rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', fontFamily: "'Playfair Display', Georgia, serif", fontWeight: '600', marginBottom: '1.5rem', color: '#111111' }}>How To Reach</h2>
           <div className="destination-detail-travel-grid">
             {/* By Bus */}
-            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Bus size={18} strokeWidth={1.9} aria-hidden="true" /></span>
-                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byBus?.title || 'By Bus'}</h3>
+                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#111111' }}>{destData.howToReach.byBus?.title || 'By Bus'}</h3>
               </div>
-              <p style={{ fontSize: '13px', color: '#52625E', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byBus?.description || 'Regular APSRTC/TSRTC buses available.'}</p>
+              <p style={{ fontSize: '13px', color: '#444444', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byBus?.description || 'Regular APSRTC/TSRTC buses available.'}</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#1F6B68', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#214E8A', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <MapPin size={12} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
-                <a href="https://www.apsrtc.ap.gov.in" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#123B32', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href="https://www.apsrtc.ap.gov.in" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#163663', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                   Book
                 </a>
@@ -200,18 +273,18 @@ const DestinationDetail = () => {
             </div>
 
             {/* By Flight */}
-            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--teal"><Plane size={18} strokeWidth={1.9} aria-hidden="true" /></span>
-                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byFlight?.title || 'By Flight'}</h3>
+                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#111111' }}>{destData.howToReach.byFlight?.title || 'By Flight'}</h3>
               </div>
-              <p style={{ fontSize: '13px', color: '#52625E', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byFlight?.description || 'Nearest: Rajahmundry Airport (RJY).'}</p>
+              <p style={{ fontSize: '13px', color: '#444444', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byFlight?.description || 'Nearest: Rajahmundry Airport (RJY).'}</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#1F6B68', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#214E8A', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <MapPin size={12} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
-                <a href="https://www.makemytrip.com/flights" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#123B32', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href="https://www.makemytrip.com/flights" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#163663', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                   Book
                 </a>
@@ -219,18 +292,18 @@ const DestinationDetail = () => {
             </div>
 
             {/* By Train */}
-            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--gold"><TrainFront size={18} strokeWidth={1.9} aria-hidden="true" /></span>
-                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>{destData.howToReach.byTrain?.title || 'By Train'}</h3>
+                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#111111' }}>{destData.howToReach.byTrain?.title || 'By Train'}</h3>
               </div>
-              <p style={{ fontSize: '13px', color: '#52625E', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byTrain?.description || 'Well-connected via major railway stations.'}</p>
+              <p style={{ fontSize: '13px', color: '#444444', lineHeight: '1.55', marginBottom: '1rem' }}>{destData.howToReach.byTrain?.description || 'Well-connected via major railway stations.'}</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#1F6B68', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#214E8A', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <MapPin size={12} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
-                <a href="https://www.irctc.co.in" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#123B32', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href="https://www.irctc.co.in" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#163663', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                   Book
                 </a>
@@ -238,18 +311,18 @@ const DestinationDetail = () => {
             </div>
 
             {/* Local Transport */}
-            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(18, 59, 50, 0.05)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', border: '1px solid rgba(217, 199, 163, 0.55)', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Car size={18} strokeWidth={1.9} aria-hidden="true" /></span>
-                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#123B32' }}>Local Transport</h3>
+                <h3 style={{ fontSize: '1.2rem', fontFamily: "'Playfair Display', Georgia, serif", margin: 0, color: '#111111' }}>Local Transport</h3>
               </div>
-              <p style={{ fontSize: '13px', color: '#52625E', lineHeight: '1.55', marginBottom: '1rem' }}>Auto-rickshaws, taxis & local buses available within town for easy commute.</p>
+              <p style={{ fontSize: '13px', color: '#444444', lineHeight: '1.55', marginBottom: '1rem' }}>Auto-rickshaws, taxis & local buses available within town for easy commute.</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#1F6B68', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href={dest.coordinates ? `https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}` : '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#214E8A', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <MapPin size={12} strokeWidth={2} aria-hidden="true" />
                   Map
                 </a>
-                <a href="https://www.olacabs.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#123B32', color: '#F7F5EF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
+                <a href="https://www.olacabs.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', background: '#163663', color: '#FFFFFF', borderRadius: '999px', textDecoration: 'none', fontSize: '12px', fontWeight: '600' }}>
                   <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                   Book
                 </a>
@@ -259,105 +332,103 @@ const DestinationDetail = () => {
         </div>
 
         {/* Photo Gallery Section - Main Destination */}
-        {dest.gallery && dest.gallery.length > 0 && (
-          <div style={{ marginBottom: '4rem' }}>
+        {galleryImages.length > 0 && (
+          <div style={{ marginBottom: '2.75rem' }}>
             <h2 className="dest-section-heading">
-              <Camera size={26} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" />
+              <Camera size={26} strokeWidth={1.8} color="#111111" aria-hidden="true" />
               <span>Photo Gallery</span>
             </h2>
-            <p style={{ textAlign: 'center', fontSize: '16px', color: '#666', marginBottom: '2rem' }}>Explore the beauty of {dest.heading} through our lens</p>
-            <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch', paddingBottom: '1rem', scrollbarWidth: 'none', msOverflowStyle: 'none' }} className="photo-gallery-scroll" id={`gallery-scroll-${dest.id}`} onScroll={(e) => {
+            <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.5rem' }}>Explore the beauty of {dest.heading} through our lens</p>
+            <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch', paddingBottom: '0.75rem', scrollbarWidth: 'none', msOverflowStyle: 'none' }} className="photo-gallery-scroll" id={`gallery-scroll-${dest.id}`} onScroll={(e) => {
               const scroll = e.currentTarget;
               const maxScroll = scroll.scrollWidth - scroll.clientWidth;
+              if (maxScroll <= 0) return;
               const scrollPercent = scroll.scrollLeft / maxScroll;
               const dots = document.querySelectorAll(`#gallery-dots-${dest.id} .gallery-dot`);
               const activeIndex = Math.round(scrollPercent * (dots.length - 1));
-              dots.forEach((dot, i) => { dot.style.background = i === activeIndex ? '#123B32' : '#ddd'; dot.style.transform = i === activeIndex ? 'scale(1.3)' : 'scale(1)'; });
+              dots.forEach((dot, i) => { dot.style.background = i === activeIndex ? '#214E8A' : '#D9C7A3'; dot.style.transform = i === activeIndex ? 'scale(1.3)' : 'scale(1)'; });
             }}>
-              {dest.gallery.map((imgUrl, index) => (
-                <div key={index} style={{ flex: '0 0 auto', width: '320px', height: '240px', borderRadius: '12px', overflow: 'hidden', scrollSnapAlign: 'start', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', transition: 'transform 0.3s ease', cursor: 'pointer', position: 'relative' }} onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; }} onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}>
-                  <img src={imgUrl} alt={`${dest.heading} ${index + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.5), transparent)', color: 'white', fontSize: '12px', textAlign: 'right', paddingRight: '1rem' }}>{index + 1}/{dest.gallery.length}</div>
-                </div>
+              {galleryImages.map((imgUrl, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`Open ${dest.heading} photo ${index + 1}`}
+                  onClick={() => setLightboxImage(imgUrl)}
+                  style={{ flex: '0 0 auto', width: '320px', height: '240px', padding: 0, border: '1px solid rgba(217, 199, 163, 0.55)', borderRadius: '12px', overflow: 'hidden', scrollSnapAlign: 'start', boxShadow: '0 4px 12px rgba(15, 23, 42, 0.1)', transition: 'transform 0.3s ease', cursor: 'zoom-in', position: 'relative', background: '#163663' }}
+                  onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`${dest.heading} ${index + 1}`}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = dest.image;
+                    }}
+                  />
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.5rem', background: 'linear-gradient(to top, rgba(15,23,42,0.72), transparent)', color: 'white', fontSize: '12px', textAlign: 'right', paddingRight: '1rem' }}>{index + 1}/{galleryImages.length}</div>
+                </button>
               ))}
             </div>
-            <div id={`gallery-dots-${dest.id}`} style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '1rem' }}>
-              {dest.gallery.map((_, index) => (
-                <div key={index} className="gallery-dot" style={{ width: '10px', height: '10px', borderRadius: '50%', background: index === 0 ? '#123B32' : '#ddd', cursor: 'pointer', transition: 'all 0.3s ease', transform: index === 0 ? 'scale(1.3)' : 'scale(1)' }} onClick={() => { const scroll = document.getElementById(`gallery-scroll-${dest.id}`); if (scroll) { const itemWidth = 320 + 16; scroll.scrollTo({ left: index * itemWidth, behavior: 'smooth' }); } }} />
+            <div id={`gallery-dots-${dest.id}`} style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '0.85rem' }}>
+              {galleryImages.map((_, index) => (
+                <div key={index} className="gallery-dot" style={{ width: '10px', height: '10px', borderRadius: '50%', background: index === 0 ? '#214E8A' : '#D9C7A3', cursor: 'pointer', transition: 'all 0.3s ease', transform: index === 0 ? 'scale(1.3)' : 'scale(1)' }} onClick={() => { const scroll = document.getElementById(`gallery-scroll-${dest.id}`); scroll?.scrollTo?.({ left: index * 336, behavior: 'smooth' }); }} />
               ))}
             </div>
           </div>
         )}
 
-        {/* Destinations Near By */}
-        <div id="nearby" style={{ marginBottom: '4rem' }}>
-          <h2 className="dest-section-heading">Destinations Near By</h2>
-          <p style={{ textAlign: 'center', fontSize: '16px', color: '#52625E', marginBottom: '2.25rem' }}>Looking for nearby destinations? Check-out these!</p>
-          <div className="pt-photo-grid">
-            {destData.nearbyDestinations.map((nearbyDest, index) => (
-              <PhotoFeatureCard
-                key={index}
-                to={getNearbyDestinationPath(nearbyDest)}
-                image={nearbyDest.image}
-                title={nearbyDest.title}
-                description={nearbyDest.description || 'Explore this nearby spot'}
-              />
-            ))}
+        {lightboxImage && (
+          <div className="destination-gallery-lightbox" role="dialog" aria-modal="true" aria-label={`${dest.heading} full-size image`} onClick={() => setLightboxImage(null)}>
+            <button type="button" className="destination-gallery-lightbox-close" aria-label="Close image" onClick={() => setLightboxImage(null)}>×</button>
+            <img src={lightboxImage} alt={`${dest.heading} enlarged`} onClick={(event) => event.stopPropagation()} />
           </div>
-        </div>
+        )}
 
-        {/* Photo Gallery for Nearby Destinations */}
-        {destData.nearbyDestinations.map((nearbyDest, nearbyIndex) => nearbyDest.gallery && nearbyDest.gallery.length > 0 ? (
-          <div key={`nearby-gallery-${nearbyIndex}`} style={{ marginBottom: '4rem' }}>
-            <h2 className="dest-section-heading">
-              <Camera size={24} strokeWidth={1.8} color="#1F6B68" aria-hidden="true" />
-              <span>{nearbyDest.title} Gallery</span>
-            </h2>
-            <p style={{ textAlign: 'center', fontSize: '14px', color: '#666', marginBottom: '1.5rem' }}>Explore the beauty of {nearbyDest.title}</p>
-            <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch', paddingBottom: '1rem', scrollbarWidth: 'none', msOverflowStyle: 'none' }} className="photo-gallery-scroll" id={`nearby-gallery-scroll-${nearbyIndex}`} onScroll={(e) => {
-              const scroll = e.currentTarget;
-              const maxScroll = scroll.scrollWidth - scroll.clientWidth;
-              const scrollPercent = scroll.scrollLeft / maxScroll;
-              const dots = document.querySelectorAll(`#nearby-gallery-dots-${nearbyIndex} .gallery-dot`);
-              const activeIndex = Math.round(scrollPercent * (dots.length - 1));
-              dots.forEach((dot, i) => { dot.style.background = i === activeIndex ? '#123B32' : '#ddd'; dot.style.transform = i === activeIndex ? 'scale(1.3)' : 'scale(1)'; });
-            }}>
-              {nearbyDest.gallery.map((imgUrl, index) => (
-                <div key={index} style={{ flex: '0 0 auto', width: '280px', height: '200px', borderRadius: '8px', overflow: 'hidden', scrollSnapAlign: 'start', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', transition: 'transform 0.3s ease', cursor: 'pointer', position: 'relative' }} onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; }} onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}>
-                  <img src={imgUrl} alt={`${nearbyDest.title} ${index + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.5rem', background: 'linear-gradient(to top, rgba(0,0,0,0.5), transparent)', color: 'white', fontSize: '11px', textAlign: 'right', paddingRight: '1rem' }}>{index + 1}/{nearbyDest.gallery.length}</div>
-                </div>
-              ))}
-            </div>
-            <div id={`nearby-gallery-dots-${nearbyIndex}`} style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '1rem' }}>
-              {nearbyDest.gallery.map((_, index) => (
-                <div key={index} className="gallery-dot" style={{ width: '8px', height: '8px', borderRadius: '50%', background: index === 0 ? '#123B32' : '#ddd', cursor: 'pointer', transition: 'all 0.3s ease', transform: index === 0 ? 'scale(1.2)' : 'scale(1)' }} onClick={() => { const scroll = document.getElementById(`nearby-gallery-scroll-${nearbyIndex}`); if (scroll) { const itemWidth = 280 + 16; scroll.scrollTo({ left: index * itemWidth, behavior: 'smooth' }); } }} />
+        {/* Destinations Near By */}
+        {destData.nearbyDestinations.length > 0 && (
+          <div id="nearby" style={{ marginBottom: '2.75rem' }}>
+            <h2 className="dest-section-heading">Destinations Near By</h2>
+            <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.75rem' }}>Looking for nearby destinations? Check-out these!</p>
+            <div className="pt-photo-grid">
+              {destData.nearbyDestinations.map((nearbyDest, index) => (
+                <PhotoFeatureCard
+                  key={index}
+                  to={getNearbyDestinationPath(nearbyDest)}
+                  image={nearbyDest.image}
+                  title={nearbyDest.title}
+                  description={nearbyDest.description || 'Explore this nearby spot'}
+                />
               ))}
             </div>
           </div>
-        ) : null)}
+        )}
 
         {/* Hospitality Services */}
-        <div id="hospitality" style={{ marginBottom: '4rem' }}>
-          <h2 className="dest-section-heading">Hospitality Services</h2>
-          <p style={{ textAlign: 'center', fontSize: '16px', color: '#52625E', marginBottom: '2rem' }}>Here's a wide range of accredited hospitality services available in {dest.heading}.</p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-            {destData.hospitalityServices.categories.map((category, index) => (
-              <button key={index} style={{ padding: '0.75rem 1.5rem', border: '1px solid #1F6B68', background: activeTab === category.toLowerCase() ? '#123B32' : 'white', color: activeTab === category.toLowerCase() ? 'white' : '#123B32', borderRadius: '25px', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }} onClick={() => setActiveTab(category.toLowerCase())}>{category}</button>
-            ))}
+        {destData.hospitalityServices.items.length > 0 && (
+          <div id="hospitality" style={{ marginBottom: '1rem' }}>
+            <h2 className="dest-section-heading">Hospitality Services</h2>
+            <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.5rem' }}>Here's a wide range of accredited hospitality services available in {dest.heading}.</p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+              {destData.hospitalityServices.categories.map((category, index) => (
+                <button key={index} style={{ padding: '0.65rem 1.35rem', border: '1px solid #214E8A', background: activeTab === category.toLowerCase() ? '#214E8A' : 'white', color: activeTab === category.toLowerCase() ? 'white' : '#111111', borderRadius: '25px', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }} onClick={() => setActiveTab(category.toLowerCase())}>{category}</button>
+              ))}
+            </div>
+            <div className="pt-photo-grid">
+              {destData.hospitalityServices.items.map((item, index) => (
+                <PhotoFeatureCard
+                  key={index}
+                  image={item.image}
+                  title={item.title}
+                  description={item.description || `Accredited hospitality option near ${dest.heading}`}
+                  showExplore={false}
+                />
+              ))}
+            </div>
           </div>
-          <div className="pt-photo-grid">
-            {destData.hospitalityServices.items.map((item, index) => (
-              <PhotoFeatureCard
-                key={index}
-                image={item.image}
-                title={item.title}
-                description={item.description || `Accredited hospitality option near ${dest.heading}`}
-                showExplore={false}
-              />
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

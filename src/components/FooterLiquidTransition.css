@@ -1,0 +1,132 @@
+.liquid-footer-transition {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    rgba(221, 243, 255, 0.72) 45%,
+    rgba(184, 229, 255, 0.88) 100%
+  );
+  line-height: 0;
+  margin-bottom: -1px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.liquid-water-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 65% at 24% 48%, rgba(221, 243, 255, 0.85) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 60% at 76% 52%, rgba(184, 229, 255, 0.75) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.liquid-water-caustic {
+  position: absolute;
+  top: 12%;
+  left: -25%;
+  width: 150%;
+  height: 75%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 38%,
+    rgba(221, 243, 255, 0.5) 48%,
+    rgba(112, 201, 245, 0.22) 60%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  animation: liquid-caustic-drift 20s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.liquid-wave-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(128px, 12vw, 176px);
+  overflow: hidden;
+}
+
+.liquid-wave-track {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 200%;
+  height: 100%;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+}
+
+.liquid-wave-track--mist {
+  z-index: 1;
+  animation: liquid-wave-flow 30s linear infinite;
+}
+
+.liquid-wave-track--sky {
+  z-index: 2;
+  animation: liquid-wave-flow 23s linear infinite;
+}
+
+.liquid-wave-track--azure {
+  z-index: 3;
+  filter: drop-shadow(0 -4px 14px rgba(57, 169, 232, 0.24));
+  animation: liquid-wave-flow 17s linear infinite;
+}
+
+.liquid-wave-track--bridge {
+  z-index: 4;
+  animation: liquid-wave-flow 21s linear infinite;
+}
+
+.liquid-wave-track--footer {
+  z-index: 5;
+  filter: drop-shadow(0 -4px 14px rgba(33, 78, 138, 0.28));
+  animation: liquid-wave-flow 26s linear infinite;
+}
+
+@keyframes liquid-wave-flow {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes liquid-caustic-drift {
+  0% {
+    transform: translate3d(-8%, 0, 0) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(8%, 4px, 0) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 991px) {
+  .liquid-wave-stage {
+    height: clamp(108px, 14vw, 142px);
+  }
+}
+
+@media (max-width: 639px) {
+  .liquid-wave-stage {
+    height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-wave-track,
+  .liquid-water-caustic {
+    animation: none;
+  }
+
+  .liquid-wave-track {
+    transform: translate3d(0, 0, 0);
+  }
+}

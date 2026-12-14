@@ -49,7 +49,7 @@
 }
 
 .events-breadcrumb a:hover {
-  color: #FF9D00;
+  color: #D5A85B;
 }
 
 .breadcrumb-separator {
@@ -116,11 +116,12 @@
 }
 
 .events-category-item a:hover {
-  color: #FF9D00;
+  color: #111111;
 }
 
 .events-category-item a.active {
-  color: #FF9D00;
+  color: #111111;
+  font-weight: 600;
 }
 
 .category-separator {
@@ -326,13 +327,13 @@
 }
 
 .events-more-btn:hover {
-  color: #FF9D00;
-  border-color: #FF9D00;
+  color: #111111;
+  border-color: #214E8A;
   text-decoration: none;
 }
 
 .events-more-btn:hover svg path {
-  fill: #FF9D00;
+  fill: #214E8A;
 }
 
 /* Festival Highlights Section */
@@ -563,23 +564,6 @@
 
 .events-grid {
   margin-bottom: 40px;
-}
-
-.event-date-badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  display: inline-block;
-  background: rgba(18, 59, 50, 0.88);
-  color: #F7F5EF;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  border: 1px solid rgba(217, 199, 163, 0.45);
-  pointer-events: none;
 }
 
 .event-card-shell {

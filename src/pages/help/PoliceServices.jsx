@@ -160,15 +160,15 @@ const PoliceServices = () => {
               <p>{service.jurisdiction}</p>
               <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 <div className="pt-meta-row">
-                  <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <Phone size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{service.phone}</span>
                 </div>
                 <div className="pt-meta-row">
-                  <MapPin size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <MapPin size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{service.address}</span>
                 </div>
               </div>
-              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: '1px solid rgba(18, 59, 50, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
+              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: '1px solid rgba(33, 78, 138, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
                 24/7 Available
               </span>
             </div>
@@ -180,8 +180,8 @@ const PoliceServices = () => {
             <Siren size={20} strokeWidth={2} aria-hidden="true" />
             <span>Emergency Contact</span>
           </h3>
-          <p style={{ marginBottom: '0.75rem', color: '#172723' }}>For immediate assistance, dial <strong style={{ color: '#C94F45' }}>100</strong> or contact the nearest police station</p>
-          <p style={{ fontSize: '0.95rem', color: '#52625E', margin: 0 }}>Tourist Police Helpline: <strong style={{ color: '#C94F45' }}>+91 8812 256 100</strong></p>
+          <p style={{ marginBottom: '0.75rem', color: '#111111' }}>For immediate assistance, dial <strong style={{ color: '#C94F45' }}>100</strong> or contact the nearest police station</p>
+          <p style={{ fontSize: '0.95rem', color: '#444444', margin: 0 }}>Tourist Police Helpline: <strong style={{ color: '#C94F45' }}>+91 8812 256 100</strong></p>
         </div>
 
         <div className="service-detail-bottom-back">

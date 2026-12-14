@@ -13,31 +13,41 @@ import PhotoGallery from '../components/PhotoGallery';
 import VideoGallery from '../components/VideoGallery';
 import { heroSlides } from '../data/content';
 
-const Hero = () => {
-  const slide = heroSlides[0];
+const Hero = () => (
+  <section className="hero-section" aria-label="Polavaram showcase">
+    <h1 className="sr-only">Polavaram Tourism</h1>
+  </section>
+);
 
-  return (
-    <section className="hero-section">
-      <div className="hero-content">
-        <div className="container hero-content-container">
-          <div className="hero-content-inner">
-            <div className="hero-content-body">
-              <hr aria-orientation="vertical" className="hero-divider" />
-              <p className="hero-eyebrow">Discover the river kingdom</p>
-              <h1 className="hero-category">{slide.heading}</h1>
-              <p className="hero-description">{slide.description}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+const getIntroTitlePhase = (currentTime = 0) => {
+  if (currentTime >= 0.7 && currentTime < 1.75) return 'entering';
+  if (currentTime >= 1.75 && currentTime < 3.4) return 'active';
+  if (currentTime >= 3.4 && currentTime < 4.15) return 'exiting';
+  return 'idle';
 };
 
 const HomeVideoBackdrop = ({ status, onReady, onError }) => {
   const videoRef = useRef(null);
   const hasAttemptedAudio = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [introPhase, setIntroPhase] = useState('idle');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = isMuted;
+  }, [isMuted]);
+
+  const syncIntroPhase = (event) => {
+    const nextPhase = getIntroTitlePhase(event.currentTarget.currentTime);
+    setIntroPhase((prevPhase) => (prevPhase === nextPhase ? prevPhase : nextPhase));
+  };
+
+  const syncMuteState = (event) => {
+    const video = event.currentTarget;
+    setIsMuted(Boolean(video.muted || video.volume === 0));
+  };
 
   const startVideo = () => {
     const video = videoRef.current;
@@ -45,14 +55,19 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
     hasAttemptedAudio.current = true;
 
     video.muted = false;
-    video.play()
-      .then(() => setIsMuted(false))
+    Promise.resolve(video.play?.())
+      .then(() => {
+        if (videoRef.current && !videoRef.current.muted) {
+          videoRef.current.volume = 1;
+          setIsMuted(false);
+        }
+      })
       .catch(() => {
-        // Browsers may block audible autoplay. Keep the video running silently
-        // until the visitor explicitly enables sound.
+        // Browsers and shared tunnels block unmuted autoplay without interaction.
+        // Keep the video running silently until the visitor enables sound.
         video.muted = true;
         setIsMuted(true);
-        video.play().catch(() => {});
+        Promise.resolve(video.play?.()).catch(() => {});
       });
   };
 
@@ -60,56 +75,76 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.muted = !isMuted;
-    setIsMuted(video.muted);
-    if (!video.muted) {
-      video.play().catch(() => {
+    const shouldMute = !video.muted;
+    video.muted = shouldMute;
+    if (!shouldMute) {
+      video.volume = 1;
+      setIsMuted(false);
+      Promise.resolve(video.play?.()).catch(() => {
         video.muted = true;
         setIsMuted(true);
       });
+      return;
     }
+
+    setIsMuted(true);
   };
 
   return (
-    <div className={`home-video-backdrop video-${status}`}>
-      <video
-        ref={videoRef}
-        className="home-background-video"
-        src={heroSlides[0].video}
-        preload="metadata"
-        playsInline
-        muted={isMuted}
-        autoPlay
-        loop
-        onCanPlay={() => {
-          onReady();
-          startVideo();
-        }}
-        onError={onError}
-        aria-hidden="true"
-        tabIndex="-1"
-      />
+    <>
+      <div className={`home-video-backdrop video-${status}`}>
+        <video
+          ref={videoRef}
+          className="home-background-video"
+          src={heroSlides[0].video}
+          preload="metadata"
+          playsInline
+          muted={isMuted}
+          autoPlay
+          loop
+          onLoadedData={onReady}
+          onCanPlay={() => {
+            onReady();
+            startVideo();
+          }}
+          onVolumeChange={syncMuteState}
+          onTimeUpdate={syncIntroPhase}
+          onSeeked={syncIntroPhase}
+          onError={onError}
+          aria-hidden="true"
+          tabIndex="-1"
+        />
+        <div
+          className={`home-video-intro-layer phase-${status === 'ready' ? introPhase : 'idle'}`}
+          aria-hidden="true"
+        >
+          <div className="home-video-intro-word" data-text="TOURISM">
+            <span>TOURISM</span>
+          </div>
+        </div>
+        {status === 'loading' && (
+          <div className="home-video-status" role="status" aria-live="polite">
+            <span className="home-video-spinner" />
+            <span>Loading Polavaram</span>
+          </div>
+        )}
+        {status === 'error' && (
+          <div className="home-video-error" role="status">
+            Video unavailable
+          </div>
+        )}
+      </div>
       <button
         type="button"
         className="home-video-sound-toggle"
         onClick={toggleSound}
         aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
+        aria-pressed={!isMuted}
       >
         {isMuted ? <VolumeX size={16} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={2} aria-hidden="true" />}
         <span>{isMuted ? 'Sound on' : 'Mute'}</span>
       </button>
-      {status === 'loading' && (
-        <div className="home-video-status" role="status" aria-live="polite">
-          <span className="home-video-spinner" />
-          <span>Loading Polavaram</span>
-        </div>
-      )}
-      {status === 'error' && (
-        <div className="home-video-error" role="status">
-          Video unavailable
-        </div>
-      )}
-    </div>
+    </>
   );
 };
 

@@ -1,8 +1,8 @@
-const hotelImage = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80';
-const roomImage = 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80';
-const restaurantImage = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80';
-const resortImage = 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80';
-const foodImage = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80';
+import hotelImage from '../assets/images/memories-village-life-experience.jpg';
+import roomImage from '../assets/images/eco-foest-camping.jpg';
+import restaurantImage from '../assets/images/cuisine-rich-dishes.jpg';
+import resortImage from '../assets/images/memories-river c-ruise.jpg';
+import foodImage from '../assets/images/cuisine-pesarattu.jpg';
 
 const serviceSets = {
   rajahmundry: {

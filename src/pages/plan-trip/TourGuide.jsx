@@ -200,7 +200,7 @@ const TourGuide = () => {
             <div key={guide.id} className="service-detail-card">
               <div
                 className="service-detail-card-icon"
-                style={{ background: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', borderColor: 'rgba(31, 107, 104, 0.22)' }}
+                style={{ background: 'rgba(33, 78, 138, 0.08)', color: '#111111', borderColor: 'rgba(33, 78, 138, 0.22)' }}
               >
                 <UserCheck size={22} strokeWidth={1.9} aria-hidden="true" />
               </div>
@@ -213,11 +213,11 @@ const TourGuide = () => {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.9rem' }}>
                 <div className="pt-meta-row">
-                  <Phone size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <Phone size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{guide.phone}</span>
                 </div>
                 <div className="pt-meta-row">
-                  <Clock size={15} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                  <Clock size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{guide.experience} experience</span>
                 </div>
               </div>

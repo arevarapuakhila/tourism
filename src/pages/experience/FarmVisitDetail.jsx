@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
+import { buildYouTubeEmbedUrl } from '../../utils/youtube';
 
 const FarmVisitDetail = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -310,8 +311,8 @@ const FarmVisitDetail = () => {
                       <span style={{
                         display: 'inline-block',
                         padding: '0.25rem 0.75rem',
-                        background: '#e8f5e9',
-                        color: '#2e7d32',
+                        background: '#EEF4FB',
+                        color: '#111111',
                         borderRadius: '12px',
                         fontSize: '13px',
                         fontWeight: '500'
@@ -567,7 +568,7 @@ const FarmVisitDetail = () => {
                 {activeVideo === index ? (
                   <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
                     <iframe
-                      src={`https://www.youtube.com/embed/${video.id}`}
+                      src={buildYouTubeEmbedUrl(video.id)}
                       style={{
                         position: 'absolute',
                         top: 0,
@@ -576,7 +577,8 @@ const FarmVisitDetail = () => {
                         height: '100%',
                         border: 'none'
                       }}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       title={video.title}
                     />

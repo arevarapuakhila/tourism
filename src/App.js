@@ -4,6 +4,7 @@ import { ArrowUp } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import FooterLiquidTransition from './components/FooterLiquidTransition';
 import BackButton from './components/BackButton';
 import Home from './pages/Home';
 
@@ -119,6 +120,7 @@ function AppContent() {
           </Routes>
         </Suspense>
       </main>
+      <FooterLiquidTransition />
       <Footer />
     </div>
   );

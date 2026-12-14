@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import fallbackCardImage from '../assets/images/yeleru-reservoir.png';
 import './PhotoFeatureCard.css';
 
 const PhotoFeatureCard = ({
@@ -18,10 +19,14 @@ const PhotoFeatureCard = ({
   const cardBody = (
     <article className={`pt-photo-card ${className}`.trim()} style={style}>
       <img
-        src={image}
+        src={image || fallbackCardImage}
         alt={title}
         loading="lazy"
         className="pt-photo-card__img"
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src = fallbackCardImage;
+        }}
       />
       <div className="pt-photo-card__gradient" aria-hidden="true" />
       <div className="pt-photo-card__hover-overlay" aria-hidden="true" />

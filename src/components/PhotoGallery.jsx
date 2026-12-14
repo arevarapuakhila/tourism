@@ -13,7 +13,9 @@ const PhotoGallery = () => {
   const showNext = () => setActiveSlide(index => (index + 1) % photoGallery.length);
 
   useEffect(() => {
-    if (isAutoplayPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isAutoplayPaused || prefersReducedMotion) return undefined;
 
     const intervalId = window.setInterval(() => {
       setActiveSlide(index => (index + 1) % photoGallery.length);

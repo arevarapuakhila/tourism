@@ -39,10 +39,10 @@ const allDestinationData = {
 };
 
 const contactInfo = [
-  { Icon: Phone, label: 'Phone Number', field: 'contact', bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)' },
-  { Icon: MapPin, label: 'Address', field: 'address', bg: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: 'rgba(18, 59, 50, 0.18)' },
+  { Icon: Phone, label: 'Phone Number', field: 'contact', bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.22)' },
+  { Icon: MapPin, label: 'Address', field: 'address', bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.18)' },
   { Icon: Mail, label: 'Email ID', field: 'email', bg: 'rgba(201, 79, 69, 0.1)', color: '#C94F45', border: 'rgba(201, 79, 69, 0.24)' },
-  { Icon: UserCheck, label: 'Officer In-Charge', field: 'officer', field2: 'designation', bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)' },
+  { Icon: UserCheck, label: 'Officer In-Charge', field: 'officer', field2: 'designation', bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.22)' },
   { Icon: Clock, label: 'Operating Hours', field: 'hours', bg: 'rgba(213, 168, 91, 0.16)', color: '#966B20', border: 'rgba(213, 168, 91, 0.36)' }
 ];
 
@@ -112,7 +112,7 @@ const TouristOffice = () => {
                 <p>
                   {office[info.field]}
                   {info.field2 && (
-                    <span style={{ display: 'block', fontSize: '0.85rem', color: '#52625E', marginTop: '0.25rem' }}>
+                    <span style={{ display: 'block', fontSize: '0.85rem', color: '#444444', marginTop: '0.25rem' }}>
                       {office[info.field2]}
                     </span>
                   )}

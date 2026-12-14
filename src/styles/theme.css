@@ -1,10 +1,10 @@
 /* ===== POLAVARAM TOURISM DESIGN TOKENS & SHARED UI PRIMITIVES ===== */
 :root {
-  --pt-forest: #123B32;
-  --pt-forest-deep: #0B2620;
-  --pt-forest-mid: #17493E;
-  --pt-teal: #1F6B68;
-  --pt-teal-soft: rgba(31, 107, 104, 0.1);
+  --pt-forest: #111111;
+  --pt-forest-deep: #163663;
+  --pt-forest-mid: #214E8A;
+  --pt-teal: #111111;
+  --pt-teal-soft: rgba(33, 78, 138, 0.1);
   --pt-ivory: #F7F5EF;
   --pt-white: #FFFFFF;
   --pt-sand: #D9C7A3;
@@ -14,13 +14,13 @@
   --pt-coral-soft: rgba(201, 79, 69, 0.1);
   --pt-gold: #D5A85B;
   --pt-gold-soft: rgba(213, 168, 91, 0.16);
-  --pt-ink: #172723;
-  --pt-muted: #52625E;
+  --pt-ink: #111111;
+  --pt-muted: #444444;
   --pt-border: rgba(217, 199, 163, 0.55);
-  --pt-border-subtle: rgba(18, 59, 50, 0.1);
-  --pt-shadow-sm: 0 4px 14px rgba(18, 59, 50, 0.06);
-  --pt-shadow-md: 0 12px 30px rgba(18, 59, 50, 0.09);
-  --pt-shadow-lg: 0 22px 48px rgba(18, 59, 50, 0.14);
+  --pt-border-subtle: rgba(17, 17, 17, 0.1);
+  --pt-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --pt-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+  --pt-shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.14);
   --pt-radius-sm: 10px;
   --pt-radius-md: 16px;
   --pt-radius-lg: 22px;
@@ -55,15 +55,15 @@
 }
 
 .pt-icon-box--forest {
-  background: rgba(18, 59, 50, 0.08);
-  color: var(--pt-forest);
-  border: 1px solid rgba(18, 59, 50, 0.16);
+  background: rgba(33, 78, 138, 0.08);
+  color: #111111;
+  border: 1px solid rgba(33, 78, 138, 0.18);
 }
 
 .pt-icon-box--teal {
-  background: rgba(31, 107, 104, 0.1);
-  color: var(--pt-teal);
-  border: 1px solid rgba(31, 107, 104, 0.22);
+  background: rgba(33, 78, 138, 0.1);
+  color: #111111;
+  border: 1px solid rgba(33, 78, 138, 0.22);
 }
 
 .pt-icon-box--coral {
@@ -146,7 +146,7 @@
 .pt-editorial-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(18, 59, 50, 0.42) 0%, transparent 45%);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.36) 0%, transparent 45%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -175,7 +175,7 @@
 }
 
 .home-feature-card-link:hover .pt-editorial-card__title {
-  color: var(--pt-teal);
+  color: #111111;
 }
 
 .pt-editorial-card__desc {
@@ -212,7 +212,7 @@
 
 .home-feature-card-link:hover .pt-editorial-card__cta,
 .home-feature-card-link:focus-visible .pt-editorial-card__cta {
-  background: var(--pt-forest);
-  border-color: var(--pt-forest);
-  color: var(--pt-ivory);
+  background: #214E8A;
+  border-color: #214E8A;
+  color: #FFFFFF;
 }

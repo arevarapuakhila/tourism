@@ -4,17 +4,17 @@ import { Link } from 'react-router-dom';
 const PolavaramMap = () => {
   return (
     <div style={{ 
-      paddingTop: '120px', 
-      minHeight: '100vh', 
-      background: 'linear-gradient(180deg, #f8fbfd 0%, #e8eaf6 100%)',
-      fontFamily: 'Arial, sans-serif'
+      background: '#FFFFFF',
+      fontFamily: "var(--pt-font-body, 'IBM Plex Sans', sans-serif)",
+      paddingBottom: '2rem'
     }}>
       {/* Hero Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #9c27b0 0%, #673ab7 100%)',
-        borderRadius: '0 0 20px 20px',
-        padding: '1.5rem 1rem 2.5rem',
-        marginBottom: '1.5rem',
+        background: 'radial-gradient(circle at 68% 42%, rgba(217, 132, 62, 0.16) 0%, transparent 52%), linear-gradient(135deg, #11152D 0%, #1C1A39 52%, #2B203F 100%)',
+        borderRadius: 0,
+        borderBottom: 'none',
+        padding: '2rem 1rem 2.75rem',
+        marginBottom: '2rem',
         position: 'relative',
         overflow: 'hidden'
       }}>
@@ -43,14 +43,14 @@ const PolavaramMap = () => {
             fontFamily: 'Georgia, serif',
             fontWeight: '800',
             marginBottom: '0.5rem',
-            color: 'white',
+            color: '#F59E2D',
             letterSpacing: '-1px'
           }}>
             🗺️ Explore Polavaram
           </h1>
           <p style={{
             fontSize: '0.9rem',
-            color: 'rgba(255,255,255,0.9)',
+            color: 'rgba(229, 231, 235, 0.9)',
             maxWidth: '500px',
             margin: '0 auto',
             lineHeight: '1.5'
@@ -64,18 +64,18 @@ const PolavaramMap = () => {
         {/* Map Card */}
         <div style={{
           background: 'white',
-          borderRadius: '28px',
-          padding: '2.5rem',
-          boxShadow: '0 20px 50px rgba(156, 39, 176, 0.15)',
-          border: '1px solid rgba(255,255,255,0.6)',
+          borderRadius: '24px',
+          padding: 'clamp(1.25rem, 3vw, 2.5rem)',
+          boxShadow: '0 18px 42px rgba(15, 23, 42, 0.1)',
+          border: '1px solid rgba(217, 199, 163, 0.6)',
           position: 'relative',
-          maxWidth: '1600px',
+          maxWidth: '1280px',
           margin: '0 auto'
         }}>
           {/* Top Accent Bar */}
           <div style={{
-            height: '6px',
-            background: 'linear-gradient(90deg, #9c27b0 0%, #673ab7 100%)',
+            height: '5px',
+            background: 'linear-gradient(90deg, #214E8A 0%, #D5A85B 50%, #214E8A 100%)',
             borderRadius: '3px',
             marginBottom: '2rem'
           }}></div>
@@ -88,14 +88,15 @@ const PolavaramMap = () => {
             marginBottom: '2rem'
           }}>
             <div style={{
-              width: '70px',
-              height: '70px',
+              width: '64px',
+              height: '64px',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)',
+              background: '#F7F5EF',
+              border: '1px solid rgba(213, 168, 91, 0.6)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '2rem',
+              fontSize: '1.8rem',
               flexShrink: 0
             }}>
               📍
@@ -176,14 +177,15 @@ const PolavaramMap = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              padding: '1rem 2.5rem',
-              background: 'linear-gradient(135deg, #9c27b0 0%, #673ab7 100%)',
-              color: 'white',
-              borderRadius: '50px',
+              padding: '0.9rem 2.25rem',
+              background: 'linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%)',
+              color: '#FFFFFF',
+              border: '1px solid rgba(213, 168, 91, 0.55)',
+              borderRadius: '999px',
               textDecoration: 'none',
               fontSize: '1rem',
               fontWeight: '600',
-              boxShadow: '0 8px 25px rgba(156, 39, 176, 0.3)',
+              boxShadow: '0 10px 24px rgba(22, 54, 99, 0.2)',
               transition: 'all 0.3s ease'
             }}>
               ‹ Back to Plan Trip

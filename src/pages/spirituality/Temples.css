@@ -1,0 +1,156 @@
+/* ===== TEMPLES PAGE STYLES ===== */
+
+.temples-page {
+  background: #FFFFFF;
+  min-height: auto;
+  overflow-x: clip;
+}
+
+.temples-directory-section {
+  background: #FFFFFF;
+  padding: 2rem 0 2.5rem;
+}
+
+.temples-directory-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(217, 199, 163, 0.55);
+}
+
+.temples-directory-header h2 {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: #111111;
+  margin: 0 0 0.45rem;
+  line-height: 1.2;
+}
+
+.temples-directory-header p {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  margin: 0 auto;
+  color: #444444;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.55;
+  max-width: 620px;
+}
+
+.temples-search-wrap {
+  position: relative;
+  width: min(360px, 100%);
+  margin-top: 0.25rem;
+}
+
+.temples-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  color: #111111;
+  pointer-events: none;
+}
+
+.temples-search-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.62rem 2.35rem 0.62rem 2.55rem;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.temples-search-input::placeholder {
+  color: #555555;
+}
+
+.temples-search-input:focus {
+  outline: none;
+  border-color: #214E8A;
+  box-shadow: 0 0 0 3px rgba(213, 168, 91, 0.25);
+}
+
+.temples-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.08);
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.temples-search-clear:hover,
+.temples-search-clear:focus-visible {
+  background: #214E8A;
+  color: #FFFFFF;
+}
+
+.temples-page .pt-photo-card {
+  border-radius: 14px;
+  border: 1px solid rgba(217, 199, 163, 0.45);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.temples-page .pt-photo-card__title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.015em;
+}
+
+.temples-page .pt-photo-card-link:hover .pt-photo-card,
+.temples-page .pt-photo-card-link:focus-visible .pt-photo-card {
+  border-color: rgba(213, 168, 91, 0.85);
+  box-shadow: 0 18px 36px rgba(18, 59, 50, 0.18);
+}
+
+.temples-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(213, 168, 91, 0.55);
+  background: #FFFFFF;
+  max-width: 500px;
+  margin: 1rem auto 0;
+}
+
+.temples-empty-state p {
+  margin: 0 0 1rem;
+  color: #444444;
+}
+
+.temples-empty-state button {
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid #214E8A;
+  background: #214E8A;
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temples-page .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

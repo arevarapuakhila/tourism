@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 
 const WhereToGo = () => {
   return (
-    <div className="page-container" style={{ paddingTop: '120px', minHeight: '100vh', background: '#f5f5f5' }}>
-      <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>
+    <div className="page-container" style={{ paddingTop: '1rem', paddingBottom: '1rem', background: '#FFFFFF' }}>
+      <div className="container" style={{ padding: '1.5rem 1rem 2rem', textAlign: 'center' }}>
         <div style={{
-          background: 'linear-gradient(135deg, #FF9D00 0%, #FF6B00 100%)',
-          padding: '3rem',
-          borderRadius: '16px',
-          boxShadow: '0 4px 15px rgba(255, 157, 0, 0.3)',
+          background: 'linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%)',
+          padding: '3rem 2rem',
+          borderRadius: '20px',
+          border: '1px solid rgba(213, 168, 91, 0.45)',
+          boxShadow: '0 18px 42px rgba(22, 54, 99, 0.16)',
           maxWidth: '800px',
           margin: '0 auto'
         }}>
@@ -35,14 +36,14 @@ const WhereToGo = () => {
             to="/destinations"
             style={{
               display: 'inline-block',
-              background: 'white',
-              color: '#FF6B00',
-              padding: '1rem 2.5rem',
-              borderRadius: '8px',
+              background: '#F2B53F',
+              color: '#111111',
+              padding: '0.9rem 2.35rem',
+              borderRadius: '999px',
               textDecoration: 'none',
-              fontSize: '1.1rem',
-              fontWeight: '600',
-              boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+              fontSize: '1.05rem',
+              fontWeight: '700',
+              boxShadow: '0 6px 18px rgba(15, 23, 42, 0.25)',
               transition: 'transform 0.2s ease'
             }}
             onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}

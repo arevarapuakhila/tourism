@@ -11,10 +11,10 @@ const serviceIconMap = {
 };
 
 const serviceToneMap = {
-  'tourist-office': { bg: 'rgba(18, 59, 50, 0.08)', color: '#123B32', border: 'rgba(18, 59, 50, 0.16)', accent: '#123B32' },
-  'tour-guide': { bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)', accent: '#1F6B68' },
+  'tourist-office': { bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.16)', accent: '#214E8A' },
+  'tour-guide': { bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.22)', accent: '#214E8A' },
   'police-services': { bg: 'rgba(201, 79, 69, 0.1)', color: '#C94F45', border: 'rgba(201, 79, 69, 0.24)', accent: '#C94F45' },
-  'health-services': { bg: 'rgba(31, 107, 104, 0.1)', color: '#1F6B68', border: 'rgba(31, 107, 104, 0.22)', accent: '#1F6B68' }
+  'health-services': { bg: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: 'rgba(33, 78, 138, 0.22)', accent: '#214E8A' }
 };
 
 const particlePositions = [

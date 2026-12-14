@@ -269,31 +269,31 @@
   gap: 0.65rem;
   padding: 1.5rem 2rem;
   background: #ffffff;
-  border: 2px solid rgba(26, 107, 122, 0.15);
+  border: 2px solid rgba(33, 78, 138, 0.16);
   border-radius: 16px;
   cursor: pointer;
-  color: #1a6b7a;
+  color: #111111;
   font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   font-family: var(--kt-fonts-body);
   min-width: 160px;
-  box-shadow: 0 4px 12px rgba(114, 47, 55, 0.06);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .experiences-page .nav-tab:hover {
   background: #ffffff;
-  color: #1a6b7a;
-  border-color: #1a6b7a;
+  color: #111111;
+  border-color: #214E8A;
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(26, 107, 122, 0.15);
+  box-shadow: 0 12px 28px rgba(33, 78, 138, 0.15);
 }
 
 .experiences-page .nav-tab.active {
-  background: linear-gradient(135deg, #0f4c5c 0%, #1a6b7a 50%, #2d8a9e 100%);
+  background: linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 8px 24px rgba(26, 107, 122, 0.3);
+  box-shadow: 0 8px 24px rgba(22, 54, 99, 0.3);
   transform: translateY(-4px);
 }
 

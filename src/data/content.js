@@ -87,9 +87,67 @@ import cuisine_tapeswaram_kaja from "../assets/images/cuisine-tapeswaram-kaja.jp
 import cuisine_gongura_mamsam from "../assets/images/cuisine-gongura-mamsam.jpg";
 import cuisine_bobbatlu from "../assets/images/cuisine-bobbatlu.jpg";
 import cuisine_pulasa_pulusu from "../assets/images/cuisine-pulasa-pulusu.jpg";
+import explorePapikondaWildlife from "../assets/images/explore-papikonda-wildlife.jpg";
+import exploreGautamiRiver from "../assets/images/explore-gautami-river.jpg";
+import exploreGodavariIsland from "../assets/images/explore-godavari-island.jpg";
+import exploreAmruthandhraWaterfall from "../assets/images/explore-amruthandhra-waterfall.jpg";
+import exploreDharapalliWaterfalls from "../assets/images/explore-dharapalli-waterfalls.jpg";
+import exploreRampaWaterfall from "../assets/images/explore-rampa-waterfall.jpg";
+import yeleruReservoirImage from "../assets/images/yeleru-reservoir.png";
+import polavaramDamImage from "../assets/images/polavaram-dam.jpg";
+import saraswatiGhatImage from "../assets/images/saraswati-ghat.png";
 import cuisine_cheera_menu from "../assets/images/cuisine-cheera-menu.jpg";
 
-export const destinations = [
+const BREADCRUMB_CATEGORY_MAP = {
+  'river islands': 'rivers',
+  waterfalls: 'waterfalls',
+  forests: 'forests',
+  hills: 'hills',
+  reservoirs: 'reservoirs',
+  rivers: 'rivers',
+  temples: 'temples',
+  tribal: 'tribal',
+  nature: 'nature'
+};
+
+const deriveDestinationCategory = (item) => {
+  if (item.category) return item.category;
+  const parts = (item.breadcrumb || '').split(' - ');
+  const segment = (parts[2] || '').trim().toLowerCase();
+  return BREADCRUMB_CATEGORY_MAP[segment] || 'nature';
+};
+
+const deriveDestinationLocation = (item) => {
+  if (item.location) return item.location;
+  const desc = item.description || '';
+  const match = desc.match(/\b(?:in|near|of)\s+(.+)$/i);
+  if (match) {
+    return match[1].replace(/\s+region$/i, '').trim();
+  }
+  return 'Polavaram';
+};
+
+const CATEGORY_GALLERY_FALLBACKS = {
+  waterfalls: [amruthadhara_waterfall, jalataranginiWaterfallsImage, rampaWaterfallsImage, swarnadharaWaterfallsImage],
+  forests: [maredumalliEcoTourismImage, jungleStarNatureCampImage, rampachodavaramForestImage, addateegalaForestRoadImage],
+  hills: [gudisaHillImage, chavadikotaImage, manyamViewpointImage, sokuleruVaguViewpointImage],
+  reservoirs: [bhupathipalemReservoirImage, yeleruReservoirImage, polavaramDamImage, seliruLakeImage],
+  rivers: [papi_hills, exploreGautamiRiver, exploreGodavariIsland, explorePapikondaWildlife],
+  temples: [saraswatiGhatImage, rampachodavaramForestImage, addateegalaForestImage, exploreGautamiRiver],
+  tribal: [maredumalliEcoTourismImage, memories_village_life, responsible_bamboo, responsible_pottery],
+  nature: [seethapalliImage, pinjarakondaImage, sokuleruVaguViewpointImage, exploreMaridimilliHill]
+};
+
+const deriveDestinationGallery = (item, category) => {
+  const existing = Array.isArray(item.gallery)
+    ? item.gallery.filter((url) => url && !url.includes('placehold.co') && !url.includes('images.unsplash.com'))
+    : [];
+  const fallbacks = CATEGORY_GALLERY_FALLBACKS[category] || CATEGORY_GALLERY_FALLBACKS.nature;
+  const combined = [item.image, ...existing, ...fallbacks].filter(Boolean);
+  return [...new Set(combined)].slice(0, 6);
+};
+
+const rawDestinations = [
     { 
       id: 'papi-hills', 
       heading: "Papi Hills (Papikondalu)", 
@@ -97,12 +155,12 @@ export const destinations = [
       image: papi_hills, 
       coordinates: { lat: 17.1000, lng: 81.7000 },
       gallery: [
-        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800",
-        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
-        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
-        "https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=800",
-        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
-        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800",
+        papi_hills,
+        explorePapiHill,
+        explorePapikondaWildlife,
+        exploreGautamiRiver,
+        exploreGodavariIsland,
+        memories_river_cruise
       ],
      longDesc: "Papi hills is a cluster of little islands on the Godavari River in Rajahmundry district. A paradise for nature lovers, it offers river cruise cruises, bird watching at the Ramanayuni Bird Sanctuary, and serene river island experiences.",
       breadcrumb: "Home - Destinations - River Islands - Papi Hills",
@@ -133,8 +191,8 @@ export const destinations = [
       hospitalityServices: {
         categories: ['Resort', 'Homestay', 'Restaurant'],
         items: [
-          { id: 'island-resort', image: "https://placehold.co/600x800/4CAF50/FFFFFF?text=Island+Resort", title: "Island Resort", link: "/service/island-resort" },
-          { id: 'river-retreat', image: "https://placehold.co/600x800/2196F3/FFFFFF?text=River+Retreat", title: "River Retreat", link: "/service/river-retreat" }
+          { id: 'island-resort', image: eco_forest_camping, title: "Island Resort", link: "/service/island-resort" },
+          { id: 'river-retreat', image: memories_river_cruise, title: "River Retreat", link: "/service/river-retreat" }
         ]
       },
       topLinks: [
@@ -150,12 +208,12 @@ export const destinations = [
       image: amruthadhara_waterfall, 
       coordinates: { lat: 17.0500, lng: 81.6000 },
       gallery: [
-        "https://images.unsplash.com/photo-1578655544558-ba6fbfd9b3d9?w=800", 
-        "https://images.unsplash.com/photo-1520013415900-f2453a6e6b88?w=800",
-        "https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=800",
-        "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800",
-        "https://images.unsplash.com/photo-1494783367193-149034c05e8f?w=800",
-        "https://images.unsplash.com/photo-1517384087698-da6db378eb1a?w=800",
+        amruthadhara_waterfall,
+        exploreAmruthandhraWaterfall,
+        exploreDharapalliWaterfalls,
+        exploreRampaWaterfall,
+        jalataranginiWaterfallsImage,
+        swarnadharaWaterfallsImage
       ],
      longDesc: "Amruthadhara Waterfalls is a beautiful natural waterfall surrounded by lush green forests, offering a peaceful and refreshing experience for visitors.",
       breadcrumb: "Home - Destinations - Waterfalls - Amruthadhara Waterfalls",
@@ -186,7 +244,7 @@ export const destinations = [
       hospitalityServices: {
         categories: ['Resort', 'Homestay'],
         items: [
-          { id: 'nature-valley-resort', image: "https://placehold.co/600x800/4CAF50/FFFFFF?text=Nature+Resort", title: "Nature Valley Resort", link: "/service/nature-valley-resort" }
+          { id: 'nature-valley-resort', image: jungleStarNatureCampImage, title: "Nature Valley Resort", link: "/service/nature-valley-resort" }
         ]
       },
       topLinks: [
@@ -845,6 +903,16 @@ export const destinations = [
       nearbyDestinations: [], hospitalityServices: { categories: [], items: [] }, topLinks: [{ title: "TRAVEL INFO", link: "#howtoreach" }]
     }
 ];
+
+export const destinations = rawDestinations.map((item) => {
+  const category = deriveDestinationCategory(item);
+  return {
+    ...item,
+    category,
+    location: deriveDestinationLocation(item),
+    gallery: deriveDestinationGallery(item, category)
+  };
+});
 
 const commonsPhoto = (file, creator, license, url) => ({
   url,

@@ -5,7 +5,7 @@ import EventImageCredit from '../components/EventImageCredit';
 import './EventsPage.css';
 
 const EventsPage = () => (
-  <div className="page-container" style={{paddingTop:'120px',minHeight:'100vh'}}>
+  <div className="page-container" style={{ paddingTop: '1rem', paddingBottom: '2rem' }}>
     <div className="container">
       <div className="section">
         <div className="section-header">
@@ -30,11 +30,9 @@ const EventsPage = () => (
                 to={`/events/${event.id}`}
                 image={event.image}
                 title={event.heading}
-                description={event.description}
+                description={event.date ? `${event.date} — ${event.description}` : event.description}
                 className="event-card"
-              >
-                {event.date && <span className="event-date-badge">{event.date}</span>}
-              </PhotoFeatureCard>
+              />
               <EventImageCredit
                 attribution={event.imageAttribution}
                 className="event-image-credit--card"

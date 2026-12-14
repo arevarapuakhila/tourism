@@ -157,7 +157,7 @@ const EventDetail = () => {
                         <h4 style={{margin:'0 0 0.25rem 0',fontSize:'1.1rem',color:'#333'}}>{relatedEvent.heading}</h4>
                       </Link>
                       <p style={{margin:'0 0 0.25rem 0',fontSize:'0.9rem',color:'#666'}}>{relatedEvent.description}</p>
-                      <span style={{fontSize:'0.85rem',color:'#FF9D00'}}>{relatedEvent.date}</span>
+                      <span style={{fontSize:'0.85rem',color:'#111111',fontWeight:'600'}}>{relatedEvent.date}</span>
                       <EventImageCredit
                         attribution={relatedEvent.imageAttribution}
                         className="event-image-credit--inline"
@@ -173,13 +173,13 @@ const EventDetail = () => {
         <div style={{textAlign:'center',marginTop:'2rem'}}>
           <button style={{
             padding:'1rem 3rem',
-            border:'none',
-            background:'#FF9D00',
-            color:'white',
+            border:'1px solid rgba(213, 168, 91, 0.55)',
+            background:'linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%)',
+            color:'#FFFFFF',
             borderRadius:'30px',
             fontSize:'1rem',
             cursor:'pointer',
-            fontWeight:'500'
+            fontWeight:'600'
           }}>
             Plan Your Visit
           </button>

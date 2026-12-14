@@ -6,7 +6,7 @@ const PhotoGallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
-    <div className="page-container" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+    <div className="page-container" style={{ paddingTop: '1.5rem', paddingBottom: '2.5rem' }}>
       <div className="container">
         <div className="section-header" style={{ marginBottom: '2rem' }}>
           <h2>Photo Gallery</h2>
@@ -112,7 +112,8 @@ const PhotoGallery = () => {
 
         <div style={{ textAlign: 'center', marginTop: '3rem' }}>
           <Link to="/" style={{
-            color: '#FF9D00',
+            color: '#111111',
+            fontWeight: 600,
             textDecoration: 'none',
             fontSize: '1rem'
           }}>

@@ -215,7 +215,7 @@ const ServiceDetail = () => {
                 }}>
                   <span className="pt-icon-box pt-icon-box--sm pt-icon-box--forest"><Phone size={17} strokeWidth={1.9} aria-hidden="true" /></span><span>Contact</span>
                 </h3>
-                <ChevronRight size={20} strokeWidth={2} color="#1F6B68" aria-hidden="true" />
+                <ChevronRight size={20} strokeWidth={2} color="#111111" aria-hidden="true" />
               </div>
             </div>
 
@@ -244,7 +244,7 @@ const ServiceDetail = () => {
                 justifyContent:'center',
                 position:'relative'
               }}>
-                <MapPin size={52} strokeWidth={1.4} color="#1F6B68" aria-hidden="true" />
+                <MapPin size={52} strokeWidth={1.4} color="#111111" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -275,7 +275,7 @@ const ServiceDetail = () => {
                 background:'#f9f9f9',
                 borderRadius:'8px'
               }}>
-                <Check size={18} strokeWidth={2.2} color="#1F6B68" aria-hidden="true" />
+                <Check size={18} strokeWidth={2.2} color="#111111" aria-hidden="true" />
                 <p style={{fontSize:'16px',color:'#333',margin:0}}>{feature}</p>
               </div>
             ))}

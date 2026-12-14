@@ -64,16 +64,16 @@ const TrendingPlaces = () => {
 
   return (
     <div className="trending-page">
-      <div className="trending-container">
-        {/* Clean Editorial Header */}
-        <header className="trending-hero">
-          <div className="trending-hero-content">
-            <span className="trending-eyebrow">Department of Tourism · Government of Andhra Pradesh</span>
-            <h1>Polavaram Help Center</h1>
-            <p>Discover the most popular destinations in Polavaram that are capturing hearts and creating unforgettable memories.</p>
-          </div>
-        </header>
+      {/* Full-Width Editorial Header */}
+      <header className="trending-hero">
+        <div className="trending-hero-content">
+          <span className="trending-eyebrow">Department of Tourism · Government of Andhra Pradesh</span>
+          <h1>Polavaram Help Center</h1>
+          <p>Discover the most popular destinations in Polavaram that are capturing hearts and creating unforgettable memories.</p>
+        </div>
+      </header>
 
+      <div className="trending-container">
         {/* Places Grid */}
         <div className="trending-places-grid pt-photo-grid">
           {trendingPlaces.map((place) => (

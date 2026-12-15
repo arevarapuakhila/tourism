@@ -922,19 +922,62 @@
   display: block;
 }
 
+.destination-page--maredumilli-forests .dest-quick-info-card {
+  min-height: clamp(16rem, 18vw, 18rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.destination-page--maredumilli-forests .dest-quick-info-grid {
+  align-items: stretch;
+}
+
+.destination-page--maredumilli-forests .dest-quick-info-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.destination-page--maredumilli-forests .dest-overview-photos {
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.destination-page--maredumilli-forests .dest-overview-photo-btn {
+  height: clamp(15rem, 19vw, 17.75rem);
+  aspect-ratio: auto;
+}
+
 @media (max-width: 767px) {
   .dest-quick-info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .destination-page--maredumilli-forests .dest-quick-info-card {
+    min-height: 15rem;
+  }
+
   .dest-overview-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .destination-page--maredumilli-forests .dest-overview-photo-btn {
+    height: clamp(12.5rem, 42vw, 15.5rem);
   }
 }
 
 @media (max-width: 480px) {
   .dest-quick-info-grid {
     grid-template-columns: 1fr;
+  }
+
+  .destination-page--maredumilli-forests .dest-overview-photos {
+    gap: 0.75rem;
+  }
+
+  .destination-page--maredumilli-forests .dest-overview-photo-btn {
+    height: clamp(10.5rem, 48vw, 12.5rem);
   }
 }
 
@@ -1056,6 +1099,12 @@
   text-align: center;
 }
 
+.destination-nearby-section--featured-grid .pt-photo-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
   .destination-detail-overview-grid {
@@ -1074,6 +1123,10 @@
   .destination-sidebar {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .destination-nearby-section--featured-grid .pt-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1129,6 +1182,10 @@
 
   .hospitality-grid {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .destination-nearby-section--featured-grid .pt-photo-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

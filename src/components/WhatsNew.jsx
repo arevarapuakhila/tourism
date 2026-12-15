@@ -45,7 +45,7 @@ const WhatsNew = () => {
   const item = whatsNewItems[current];
 
   return (
-    <section className="section">
+    <section className="section whats-new-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
           <SectionHeader heading="What's New" description="Here's a quick glance on what's trending in Land of Riches now." />

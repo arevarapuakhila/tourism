@@ -1,6 +1,25 @@
 .events-page {
   min-height: 100vh;
-  background-color: #fff;
+  padding: clamp(1rem, 2vw, 2rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+  background: #f7f8f5;
+}
+
+.events-page-section {
+  padding: 0;
+}
+
+.events-page .section-header {
+  max-width: 52rem;
+  margin: 0 auto clamp(1.75rem, 3vw, 2.75rem);
+  padding-bottom: 0;
+}
+
+.events-page .section-header h2 {
+  color: #17354d;
+}
+
+.events-page .section-header p {
+  color: #4f626c;
 }
 
 /* Hero Banner */
@@ -563,13 +582,26 @@
 }
 
 .events-grid {
-  margin-bottom: 40px;
+  margin: 0;
+}
+
+.events-grid.pt-photo-grid {
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .event-card-shell {
   position: relative;
   width: 100%;
   min-width: 0;
+}
+
+.event-card-shell .pt-photo-card-link {
+  height: 100%;
+}
+
+.event-card-shell .pt-photo-card {
+  height: 100%;
+  min-height: 340px;
 }
 
 .event-card-shell .event-image-credit--card {
@@ -583,7 +615,7 @@
 
 .events-explore-wrapper {
   text-align: center;
-  margin-top: 40px;
+  margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
 }
 
 .explore-btn {

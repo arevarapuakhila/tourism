@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { ArrowUp } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
@@ -139,9 +140,11 @@ function AppWrapper() {
 // ============ APP ============
 function App() {
   return (
-    <Router>
-      <AppWrapper />
-    </Router>
+    <HelmetProvider>
+      <Router>
+        <AppWrapper />
+      </Router>
+    </HelmetProvider>
   );
 }
 

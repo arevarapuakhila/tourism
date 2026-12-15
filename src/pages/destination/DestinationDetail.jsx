@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Ambulance, ArrowRight, Bus, Camera, Car, ChevronRight, Flame, MapPin, Phone, Plane, Siren, TrainFront } from 'lucide-react';
 import { destinations } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import BannerButterflies, { BUTTERFLY_DESTINATION_IDS } from '../../components/BannerButterflies';
 import './DestinationDetail.css';
 
 const getNearbyDestinationPath = (nearbyDest) => {
@@ -75,7 +76,7 @@ const DestinationDetail = () => {
   );
 
   return (
-    <div className="destination-page">
+    <div className={`destination-page destination-page--${id}`}>
       {/* ===== HERO IMAGE BANNER ===== */}
       <div style={{ position: 'relative', width: '100%', height: '380px', overflow: 'hidden' }}>
         <img
@@ -84,7 +85,8 @@ const DestinationDetail = () => {
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0.68) 100%)' }} />
-        <div style={{ position: 'absolute', left: '50%', bottom: '2rem', transform: 'translateX(-50%)', textAlign: 'center', color: '#FFFFFF', width: 'min(92%, 820px)', zIndex: 2 }}>
+        {BUTTERFLY_DESTINATION_IDS.has(id) && <BannerButterflies />}
+        <div style={{ position: 'absolute', left: '50%', bottom: '2rem', transform: 'translateX(-50%)', textAlign: 'center', color: '#FFFFFF', width: 'min(92%, 820px)', zIndex: 4 }}>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(1.85rem, 3.8vw, 3rem)', margin: '0 0 0.35rem', textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>
             {dest.heading}
           </h1>
@@ -389,7 +391,11 @@ const DestinationDetail = () => {
 
         {/* Destinations Near By */}
         {destData.nearbyDestinations.length > 0 && (
-          <div id="nearby" style={{ marginBottom: '2.75rem' }}>
+          <div
+            id="nearby"
+            className={`destination-nearby-section${['papi-hills', 'amruthadhara-waterfalls'].includes(id) ? ' destination-nearby-section--featured-grid' : ''}`}
+            style={{ marginBottom: '2.75rem' }}
+          >
             <h2 className="dest-section-heading">Destinations Near By</h2>
             <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.75rem' }}>Looking for nearby destinations? Check-out these!</p>
             <div className="pt-photo-grid">

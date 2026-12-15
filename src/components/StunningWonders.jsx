@@ -1,10 +1,11 @@
 import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
 import PhotoFeatureCard from './PhotoFeatureCard';
-import exploreRajahmundryBridge from '../assets/images/explore-rajahmundry-bridge.jpg';
+import stunningWondersBg from '../assets/images/stunning-wonders-bg.jpg';
+import rampachodavaramForest from '../assets/images/rampachodavaram-forest.png';
 import explorePapiHill from '../assets/images/explore-papi-hill.jpg';
 import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.jpg';
-import exploreCoringaWildlife from '../assets/images/explore-coringa-willdlife.jpg';
+import chinturuForestRegion from '../assets/images/chinturu-forest-region.jpg';
 import './StunningWonders.css';
 
 const wonders = [
@@ -21,22 +22,28 @@ const wonders = [
     link: '/destination-page/maredumilli-forests'
   },
   {
-    heading: 'Godavari Bridges',
-    description: 'See the historic rail and road bridges spanning the Godavari at Rajamahendravaram.',
-    image: exploreRajahmundryBridge,
-    link: '/destination-page/godavari-river-gorge'
+    heading: 'Rampachodavaram',
+    description: 'Discover serene Eastern Ghats forest trails, scenic valleys, and tribal heritage at Rampachodavaram.',
+    image: rampachodavaramForest,
+    link: '/destination-page/rampachodavaram-forest'
   },
   {
-    heading: 'Coringa Wildlife Sanctuary',
-    description: 'Explore mangrove forests, tidal creeks, and rich wildlife near the Godavari estuary.',
-    image: exploreCoringaWildlife,
-    link: '/destination-page/sileru-river'
+    heading: 'Chinturu',
+    description: 'Explore serene river valleys, lush Eastern Ghats forests, and scenic trails in Chinturu.',
+    image: chinturuForestRegion,
+    link: '/destination-page/chinturu-forest-region'
   }
 ];
 
 const StunningWonders = () => (
   <section className="section stunning-wonders-section">
-    <div className="container">
+    <div
+      className="stunning-wonders-bg"
+      style={{ backgroundImage: `url(${stunningWondersBg})` }}
+      aria-hidden="true"
+    />
+    <div className="stunning-wonders-veil" aria-hidden="true" />
+    <div className="container stunning-wonders-inner">
       <div className="container-xl stunning-wonders-heading">
         <SectionHeader
           heading="Polavaram's Stunning Wonders"

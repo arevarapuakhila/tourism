@@ -1,5 +1,77 @@
+.home-scroll-section > .section.stunning-wonders-section,
+.stunning-wonders-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.25rem, 5.2vw, 4.5rem) 0;
+  background: #FDF7E4;
+  border-top: 1px solid rgba(212, 161, 42, 0.22);
+  border-bottom: 1px solid rgba(212, 161, 42, 0.22);
+}
+
+.stunning-wonders-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.76;
+  filter: saturate(0.94) brightness(1.04);
+  pointer-events: none;
+}
+
+.stunning-wonders-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 244, 0.56) 0%,
+    rgba(255, 250, 236, 0.26) 28%,
+    rgba(255, 249, 230, 0.2) 72%,
+    rgba(255, 252, 244, 0.52) 100%
+  );
+}
+
+.stunning-wonders-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .stunning-wonders-heading {
-  margin: 0 auto;
+  margin: 0 auto 1.65rem;
+}
+
+.stunning-wonders-heading .section-header {
+  padding-bottom: 0;
+}
+
+.stunning-wonders-heading .section-header h2 {
+  margin-bottom: 0.6rem;
+  color: #1F1A12 !important;
+  text-shadow: 0 1px 14px rgba(255, 251, 238, 0.9);
+}
+
+.stunning-wonders-heading .section-header p {
+  max-width: 42rem;
+  padding-bottom: 0;
+  color: #4A3F2B !important;
+}
+
+.stunning-wonders-grid .pt-photo-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 14px 34px rgba(138, 102, 24, 0.18),
+    0 0 24px rgba(245, 215, 127, 0.22);
+}
+
+.stunning-wonders-grid .pt-photo-card-link:hover .pt-photo-card,
+.stunning-wonders-grid .pt-photo-card-link:focus-visible .pt-photo-card {
+  border-color: rgba(245, 215, 127, 0.95);
+  box-shadow:
+    0 22px 44px rgba(138, 102, 24, 0.26),
+    0 0 32px rgba(245, 215, 127, 0.36);
 }
 
 .stunning-wonders-grid {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
@@ -26,6 +26,8 @@ describe('Home hero video view', () => {
     const video = container.querySelector('video.home-background-video');
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute('src', '/godavari.mp4');
+    expect(video).toHaveAttribute('preload', 'auto');
+    expect(video).toHaveAttribute('poster');
     expect(container.querySelector('.hero-content')).not.toBeInTheDocument();
     expect(screen.queryByText(/Discover the river kingdom/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Experience the majestic Polavaram/i)).not.toBeInTheDocument();
@@ -219,5 +221,51 @@ describe('Home hero video view', () => {
     expect(screen.getByText('Handloom Weaving')).toBeInTheDocument();
     expect(screen.getByText('Festivals & Traditions')).toBeInTheDocument();
     expect(screen.getByText('Prabhala Teertham')).toBeInTheDocument();
+  });
+
+  test('removes Godavari Bridges from Photo Gallery items and keeps 8 balanced slides', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const photoSlides = container.querySelectorAll('.gallery-slide');
+    expect(photoSlides).toHaveLength(8);
+    expect(screen.queryByText('Godavari Bridges')).not.toBeInTheDocument();
+    expect(container.querySelector('.gallery-slides-window')).not.toHaveTextContent('Godavari Bridges');
+  });
+
+  test('renders Rampachodavaram and Chinturu in Stunning Wonders without Godavari Bridges or Coringa', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const section = container.querySelector('.stunning-wonders-section');
+    const bgLayer = container.querySelector('.stunning-wonders-bg');
+    const grid = container.querySelector('.stunning-wonders-grid');
+    expect(section).toBeInTheDocument();
+    expect(bgLayer).toBeInTheDocument();
+    expect(bgLayer.style.backgroundImage).toBeTruthy();
+    expect(container.querySelector('.stunning-wonders-veil')).toBeInTheDocument();
+    expect(grid.querySelectorAll('.home-feature-card-link')).toHaveLength(4);
+    expect(within(grid).getByText('Rampachodavaram')).toBeInTheDocument();
+    expect(within(grid).getByRole('link', { name: /Rampachodavaram/i })).toHaveAttribute(
+      'href',
+      '/destination-page/rampachodavaram-forest'
+    );
+    expect(within(grid).getByText('Chinturu')).toBeInTheDocument();
+    expect(within(grid).getByRole('link', { name: /Chinturu/i })).toHaveAttribute(
+      'href',
+      '/destination-page/chinturu-forest-region'
+    );
+    expect(within(grid).queryByText('Godavari Bridges')).not.toBeInTheDocument();
+    expect(within(grid).queryByText('Coringa Wildlife Sanctuary')).not.toBeInTheDocument();
   });
 });

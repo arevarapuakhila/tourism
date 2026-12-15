@@ -3,6 +3,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import ResponsibleTourismOrbitGallery from '../../components/ResponsibleTourismOrbitGallery';
+import heroPoster from '../../assets/images/dest_papi_hills.jpg';
 import './ExperiencesPage.css';
 
 const ExperiencesPage = () => {
@@ -106,31 +108,37 @@ const ExperiencesPage = () => {
 
   return (
     <div className="experiences-page">
-      {/* ===== HERO VIDEO SECTION (Home Page Style) ===== */}
-      <section className="hero-section">
-        <div className="hero-video-wrapper">
+      {/* ===== HERO VIDEO SECTION (Enhanced Cinema Clarity) ===== */}
+      <section className="hero-section experiences-hero-section">
+        <div
+          className="hero-video-wrapper experiences-video-wrapper"
+          style={{ backgroundImage: `url(${heroPoster})` }}
+        >
           <video
             ref={videoRef}
-            height="100%" width="100%"
-            preload="metadata"
+            className={`experiences-banner-video ${videoLoaded ? 'is-loaded' : ''}`}
+            height="100%"
+            width="100%"
+            poster={heroPoster}
+            preload="auto"
             playsInline
             muted
             autoPlay
             loop
             onLoadedData={() => setVideoLoaded(true)}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            aria-label="Polavaram experiences highlight reel"
           >
             <source src="/experience.mp4" type="video/mp4" />
-            <source src="/godavari.mp4" type="video/mp4" />
           </video>
+          <div className="hero-video-scrim" aria-hidden="true" />
         </div>
-        <div className="hero-content" style={{ opacity: videoLoaded ? 1 : 0, transition: 'opacity 1s ease' }}>
+        <div className="hero-content experiences-hero-content">
           <div className="container" style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <div className="hero-content-inner">
               <div className="hero-content-body">
                 <hr aria-orientation="vertical" className="hero-divider" />
                 <h6 className="hero-category">Polavaram Tourism</h6>
-                <h1 style={{ fontFamily: "var(--kt-fonts-heading)", fontSize: '2.5rem', color: 'white', marginBottom: '0.5rem', marginLeft: '1.5rem' }}>Unforgettable Experiences</h1>
+                <h1 className="experiences-hero-title">Unforgettable Experiences</h1>
                 <p className="hero-description">Discover the magic of Polavaram through immersive journeys that stay with you forever</p>
               </div>
             </div>
@@ -202,9 +210,17 @@ const ExperiencesPage = () => {
               <h2>{category.title}</h2>
               <p>{category.description}</p>
             </div>
-            <div className="subcategories pt-photo-grid">
-              {category.items.map((item, index) => createSubcategoryCard(item, index, key))}
-            </div>
+            {key === 'responsible-tourism' ? (
+              <ResponsibleTourismOrbitGallery
+                items={category.items}
+                categoryKey={key}
+                isActive={activeCategory === key}
+              />
+            ) : (
+              <div className="subcategories pt-photo-grid">
+                {category.items.map((item, index) => createSubcategoryCard(item, index, key))}
+              </div>
+            )}
           </div>
         </section>
       ))}

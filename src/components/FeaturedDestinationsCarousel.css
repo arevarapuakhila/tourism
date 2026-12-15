@@ -1,6 +1,8 @@
 /* ===== FEATURED DESTINATIONS PHOTO GALLERY SLIDER ===== */
 
 .destinations-gallery-section {
+  position: relative;
+  overflow: hidden;
   padding: clamp(0.95rem, 1.8vw, 1.45rem) 0 clamp(1.25rem, 2.2vw, 1.75rem);
   background: linear-gradient(180deg, #EEF5FD 0%, #E3EEF9 65%, #F5F9FE 100%);
   border-bottom: 1px solid rgba(33, 78, 138, 0.12);

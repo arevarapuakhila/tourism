@@ -12,6 +12,7 @@ import Spirituality from '../components/Spirituality';
 import PhotoGallery from '../components/PhotoGallery';
 import VideoGallery from '../components/VideoGallery';
 import { heroSlides } from '../data/content';
+import heroPoster from '../assets/images/dest_papi_hills.jpg';
 
 const Hero = () => (
   <section className="hero-section" aria-label="Polavaram showcase">
@@ -92,12 +93,16 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
 
   return (
     <>
-      <div className={`home-video-backdrop video-${status}`}>
+      <div
+        className={`home-video-backdrop video-${status}`}
+        style={{ backgroundImage: `url(${heroPoster})` }}
+      >
         <video
           ref={videoRef}
           className="home-background-video"
           src={heroSlides[0].video}
-          preload="metadata"
+          poster={heroPoster}
+          preload="auto"
           playsInline
           muted={isMuted}
           autoPlay

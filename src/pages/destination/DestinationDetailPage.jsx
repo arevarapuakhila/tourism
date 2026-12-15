@@ -5,6 +5,7 @@ import { allSpiritualityPlaces } from '../../data/spiritualityPlaces';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import fallbackPlaceImage from '../../assets/images/saraswati-ghat.png';
+import BannerButterflies, { BUTTERFLY_DESTINATION_IDS } from '../../components/BannerButterflies';
 import { buildYouTubeEmbedUrl, getYouTubeVideoId } from '../../utils/youtube';
 import '../experience/ExperienceDetail.css';
 import './DestinationDetail.css';
@@ -177,6 +178,7 @@ const DestinationDetailPage = () => {
           }}
         />
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)' }}></div>
+        {BUTTERFLY_DESTINATION_IDS.has(id) && <BannerButterflies />}
 
         <div style={{ position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', color: 'white', zIndex: 5 }}>
           <p style={{ fontSize: '14px', marginBottom: '1rem', opacity: 0.9 }}>Home - Destinations - {dest.title}</p>

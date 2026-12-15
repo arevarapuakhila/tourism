@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Pause, Play } from 'lucide-react';
 import fallbackImage from '../assets/images/yeleru-reservoir.png';
+import BannerButterflies from './BannerButterflies';
 import './FeaturedDestinationsCarousel.css';
 
 const CATEGORY_LABELS = {
@@ -100,6 +101,7 @@ const FeaturedDestinationsCarousel = ({ items = [] }) => {
       className="destinations-gallery-section"
       aria-labelledby="featured-destinations-heading"
     >
+      <BannerButterflies variant="carousel" />
       <div className="container">
         <header className="destinations-gallery-header">
           <span className="destinations-gallery-eyebrow">Curated Highlights</span>

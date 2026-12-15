@@ -46,7 +46,6 @@ import brochure_amalapuram from "../assets/images/brochure-amalapuram-brochure.j
 import gallary_elephant_herd from "../assets/images/gallary-elephant-herd.jpg";
 import gallary_Kalaripayattu from "../assets/images/gallary-Kalaripayattu.jpg";
 import gallary_peddapuram_beach from "../assets/images/gallary-peddapuram-beach.jpg";
-import exploreRajahmundryBridge from "../assets/images/explore-rajahmundry-bridge.jpg";
 import exploreCoringaWildlife from "../assets/images/explore-coringa-willdlife.jpg";
 import explorePapiHill from "../assets/images/explore-papi-hill.jpg";
 import exploreMaridimilliHill from "../assets/images/explore-maredimilli-hill.jpg";
@@ -186,7 +185,9 @@ const rawDestinations = [
         byTrain: { title: "By Train", description: "Rajahmundry Railway Station, about 25 km away", link: "#" }
       },
        nearbyDestinations: [
-         { image: amruthadhara_waterfall, title: "Amruthadhara Waterfalls", link: "/destination/amruthadhara-waterfalls" }
+         { image: amruthadhara_waterfall, title: "Amruthadhara Waterfalls", link: "/destination/amruthadhara-waterfalls" },
+         { image: jalataranginiWaterfallsImage, title: "Jalatarangini Waterfalls", link: "/destination/jalatarangini-waterfalls" },
+         { image: maredumalliEcoTourismImage, title: "Maredumilli Forests", link: "/destination/maredumilli-forests" }
        ],
       hospitalityServices: {
         categories: ['Resort', 'Homestay', 'Restaurant'],
@@ -239,7 +240,9 @@ const rawDestinations = [
         byTrain: { title: "By Train", description: "Rajahmundry Railway Station, about 85 km away", link: "#" }
       },
        nearbyDestinations: [
-         { image: papi_hills, title: "Papi Hills", link: "/destination/papi-hills" }
+         { image: papi_hills, title: "Papi Hills", link: "/destination/papi-hills" },
+         { image: jalataranginiWaterfallsImage, title: "Jalatarangini Waterfalls", link: "/destination/jalatarangini-waterfalls" },
+         { image: maredumalliEcoTourismImage, title: "Maredumilli Forests", link: "/destination/maredumilli-forests" }
        ],
       hospitalityServices: {
         categories: ['Resort', 'Homestay'],
@@ -1058,7 +1061,6 @@ export const photoGallery = [
   { heading: "Peddapuram Beach", description: "The sandy shores and calm ambience of Peddapuram Beach make it an ideal getaway destination for families.", image: gallary_peddapuram_beach },
   { heading: "Elephant Herd at Yanam Wildlife Sanctuary", description: "In the Yanam Wildlife Sanctuary in Polavaram district an elephant herd moves gracefully towards a serene lake.", image: gallary_elephant_herd },
   { heading: "Kalaripayattu", description: "Kalaripayattu is an Indian martial art and fighting style that originated in modern-day Polavaram.", image: gallary_Kalaripayattu },
-  { heading: "Godavari Bridges", description: "Historic rail and road bridges span the Godavari River at Rajamahendravaram.", image: exploreRajahmundryBridge },
   { heading: "Coringa Wildlife Sanctuary", description: "Explore the mangrove forests and rich wildlife of Coringa Wildlife Sanctuary.", image: exploreCoringaWildlife },
   { heading: "Papi Hills", description: "Discover the scenic hills, river islands, and lush landscapes along the Godavari.", image: explorePapiHill },
   { heading: "Maredumilli Forests", description: "Experience the dense Eastern Ghats forests and natural beauty of Maredumilli.", image: exploreMaridimilliHill },

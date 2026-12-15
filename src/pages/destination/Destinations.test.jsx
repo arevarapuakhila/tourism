@@ -126,3 +126,15 @@ test('Featured Destinations PhotoGallery slider supports arrows, keyboard, dots,
   fireEvent.click(activeSlideLink);
   expect(screen.getByTestId('current-path')).toHaveTextContent('/destination-page/gudisa-hill-station');
 });
+
+test('renders interactive left-to-right butterfly animation layer on Featured Destinations banner', () => {
+  renderDestinationsPage();
+
+  const butterflyLayer = document.querySelector('.banner-butterflies-layer--carousel');
+  expect(butterflyLayer).toBeInTheDocument();
+  const flights = butterflyLayer.querySelectorAll('.banner-butterfly-flight');
+  expect(flights).toHaveLength(3);
+
+  fireEvent.click(flights[0]);
+  expect(flights[0]).toHaveClass('is-boosted');
+});

@@ -4,10 +4,12 @@ import PhotoFeatureCard from '../components/PhotoFeatureCard';
 import EventImageCredit from '../components/EventImageCredit';
 import './EventsPage.css';
 
+const eventsPageItems = events.filter((event) => event.id !== 'dee-jwala-toranam');
+
 const EventsPage = () => (
-  <div className="page-container" style={{ paddingTop: '1rem', paddingBottom: '2rem' }}>
+  <div className="page-container events-page">
     <div className="container">
-      <div className="section">
+      <div className="section events-page-section">
         <div className="section-header">
           <h2>Events</h2>
           <p>The land of rich cultures and traditions! Mark the major events for your next visit.</p>
@@ -24,7 +26,7 @@ const EventsPage = () => (
           </a>
         </div>
         <div className="events-grid pt-photo-grid">
-          {events.map((event) => (
+          {eventsPageItems.map((event) => (
             <div key={event.id} className="event-card-shell">
               <PhotoFeatureCard
                 to={`/events/${event.id}`}

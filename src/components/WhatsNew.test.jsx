@@ -10,7 +10,7 @@ const CurrentPath = () => {
 };
 
 test('Explore Gallery navigates to the photo gallery', () => {
-  render(
+  const { container } = render(
     <MemoryRouter
       initialEntries={['/']}
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
@@ -22,6 +22,7 @@ test('Explore Gallery navigates to the photo gallery', () => {
     </MemoryRouter>
   );
 
+  expect(container.querySelector('.whats-new-section')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Slide 3' }));
   fireEvent.click(screen.getByRole('link', { name: /Explore Gallery/ }));
 

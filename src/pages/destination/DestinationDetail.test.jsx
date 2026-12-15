@@ -47,3 +47,112 @@ test('DestinationDetail renders balanced Quick Info, preview photos, and opens g
   fireEvent.click(screen.getByRole('button', { name: /Close image/i }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
+
+test('Maredumilli Forests uses a page-specific taller preview gallery', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/maredumilli-forests']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  expect(container.querySelector('.destination-page--maredumilli-forests')).toBeInTheDocument();
+  expect(container.querySelectorAll('.dest-overview-photo-btn')).toHaveLength(3);
+});
+
+test('Papi Hills displays three balanced homepage-style nearby destination cards', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/papi-hills']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const nearbySection = container.querySelector('.destination-nearby-section--featured-grid');
+  expect(nearbySection).toBeInTheDocument();
+  expect(nearbySection.querySelectorAll('.pt-photo-card-link')).toHaveLength(3);
+  expect(screen.getByRole('link', { name: /Amruthadhara Waterfalls/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/amruthadhara-waterfalls'
+  );
+  expect(screen.getByRole('link', { name: /Jalatarangini Waterfalls/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/jalatarangini-waterfalls'
+  );
+  expect(screen.getByRole('link', { name: /Maredumilli Forests/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/maredumilli-forests'
+  );
+});
+
+test('Amruthadhara Waterfalls displays three balanced homepage-style nearby destination cards', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/amruthadhara-waterfalls']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const nearbySection = container.querySelector('.destination-nearby-section--featured-grid');
+  expect(nearbySection).toBeInTheDocument();
+  expect(nearbySection.querySelectorAll('.pt-photo-card-link')).toHaveLength(3);
+  expect(screen.getByRole('link', { name: /Papi Hills/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/papi-hills'
+  );
+  expect(screen.getByRole('link', { name: /Jalatarangini Waterfalls/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/jalatarangini-waterfalls'
+  );
+  expect(screen.getByRole('link', { name: /Maredumilli Forests/i })).toHaveAttribute(
+    'href',
+    '/nearby-destination/maredumilli-forests'
+  );
+});
+
+test.each(['papi-hills', 'amruthadhara-waterfalls', 'maredumilli-forests'])(
+  'renders interactive butterfly banner animation for %s',
+  (destinationId) => {
+    const { container } = render(
+      <MemoryRouter
+        initialEntries={[`/destination/${destinationId}`]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="/destination/:id" element={<DestinationDetail />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const layer = container.querySelector('.banner-butterflies-layer');
+    expect(layer).toBeInTheDocument();
+    expect(layer.querySelectorAll('.banner-butterfly-flight')).toHaveLength(3);
+  }
+);
+
+test('does not render butterfly overlay on non-featured destination banners', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/rampa-waterfalls']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  expect(container.querySelector('.banner-butterflies-layer')).not.toBeInTheDocument();
+});

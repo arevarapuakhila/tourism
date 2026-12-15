@@ -6,7 +6,7 @@ import { events } from '../data/content';
 
 const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const Events = () => {
+const Events = ({ id }) => {
   const [activeEvent, setActiveEvent] = useState(0);
   const [isPaused, setIsPaused] = useState(() => (
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -65,7 +65,7 @@ const Events = () => {
   const selectedEvent = datedEvents[activeEvent];
 
   return (
-    <section className="section home-events-section">
+    <section id={id} className="section home-events-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
           <div className="home-events-header section-header">

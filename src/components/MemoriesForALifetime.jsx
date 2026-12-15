@@ -17,7 +17,7 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const MemoriesForALifetime = () => {
+const MemoriesForALifetime = ({ id }) => {
   const items = [
     {
       heading: 'Village Life Experience',
@@ -109,6 +109,7 @@ const MemoriesForALifetime = () => {
 
   return (
     <section
+      id={id}
       className="memories-section memories-showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -169,7 +170,8 @@ const MemoriesForALifetime = () => {
                         src={item.image}
                         alt={item.heading}
                         className="memories-showcase-img"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="memories-showcase-overlay" aria-hidden="true" />
                       <div className="memories-showcase-caption">

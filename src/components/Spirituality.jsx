@@ -7,7 +7,7 @@ import exploreRamanayuniTemple from '../assets/images/explore-ramanayuni-temple.
 import exploreKorukondaTemple from '../assets/images/explore-korukonda-temple.jpg';
 import exploreKakindaRamalayam from '../assets/images/explore-kakinda-ramalayam.jpg';
 
-const Spirituality = () => {
+const Spirituality = ({ id }) => {
   const spiritualityItems = [
     { title: 'Mahakaleshwar Temple', image: exploreMahakaleshwarTemple, description: 'Ancient temple by the river banks', link: '/destination-page/31' },
     { title: 'Ramanayuni Temple', image: exploreRamanayuniTemple, description: 'Sacred shrine with rich heritage', link: '/destination-page/32' },
@@ -17,6 +17,7 @@ const Spirituality = () => {
 
   return (
     <section
+      id={id}
       className="section home-spirituality-section"
       style={{
         backgroundColor: '#FDF8F2',

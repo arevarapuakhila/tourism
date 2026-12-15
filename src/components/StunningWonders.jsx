@@ -34,8 +34,8 @@ const wonders = [
   }
 ];
 
-const StunningWonders = () => (
-  <section className="section stunning-wonders-section">
+const StunningWonders = ({ id }) => (
+  <section id={id} className="section stunning-wonders-section">
     <div className="container">
       <div className="container-xl stunning-wonders-heading">
         <SectionHeader

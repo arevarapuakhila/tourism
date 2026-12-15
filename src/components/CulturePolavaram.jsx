@@ -31,8 +31,9 @@ const cultureCards = [
   }
 ];
 
-const CulturePolavaram = () => (
+const CulturePolavaram = ({ id }) => (
   <section
+    id={id}
     className="section culture-polavaram-section"
     style={{
       backgroundColor: '#FCECDF',

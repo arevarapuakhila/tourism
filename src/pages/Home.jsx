@@ -11,10 +11,11 @@ import PopularDestinations from '../components/PopularDestinations';
 import Spirituality from '../components/Spirituality';
 import PhotoGallery from '../components/PhotoGallery';
 import VideoGallery from '../components/VideoGallery';
+import SectionDots from '../components/SectionDots';
 import { heroSlides } from '../data/content';
 
 const Hero = () => (
-  <section className="hero-section" aria-label="Polavaram showcase">
+  <section id="home-hero" className="hero-section" aria-label="Polavaram showcase">
     <h1 className="sr-only">Polavaram Tourism</h1>
   </section>
 );
@@ -153,6 +154,11 @@ const Home = () => {
   const homeContentRef = useRef(null);
 
   useEffect(() => {
+    document.documentElement.classList.add('home-page-scrollbar');
+    return () => document.documentElement.classList.remove('home-page-scrollbar');
+  }, []);
+
+  useEffect(() => {
     const root = homeContentRef.current;
     if (!root) return undefined;
 
@@ -187,17 +193,18 @@ const Home = () => {
         onReady={() => setVideoStatus('ready')}
         onError={() => setVideoStatus('error')}
       />
+      <SectionDots />
       <Hero />
-      <div className="home-scroll-section"><WhatsNew /></div>
-      <div className="home-scroll-section"><StunningWonders /></div>
-      <div className="home-scroll-section"><CulturePolavaram /></div>
-      <div className="home-scroll-section"><MemoriesForALifetime /></div>
-      <div className="home-scroll-section"><GatewayToPolavaram /></div>
-      <div className="home-scroll-section"><Events /></div>
-      <div className="home-scroll-section"><PopularDestinations /></div>
-      <div className="home-scroll-section"><Spirituality /></div>
-      <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery /></div>
-      <div className="home-scroll-section"><VideoGallery /></div>
+      <div className="home-scroll-section"><WhatsNew id="home-whats-new" /></div>
+      <div className="home-scroll-section"><StunningWonders id="home-stunning-wonders" /></div>
+      <div className="home-scroll-section"><CulturePolavaram id="home-culture" /></div>
+      <div className="home-scroll-section"><MemoriesForALifetime id="home-memories" /></div>
+      <div className="home-scroll-section"><GatewayToPolavaram id="home-gateway" /></div>
+      <div className="home-scroll-section"><Events id="home-events" /></div>
+      <div className="home-scroll-section"><PopularDestinations id="home-popular-destinations" /></div>
+      <div className="home-scroll-section"><Spirituality id="home-spirituality" /></div>
+      <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery id="home-photo-gallery" /></div>
+      <div className="home-scroll-section"><VideoGallery id="home-video-gallery" /></div>
     </div>
   );
 };

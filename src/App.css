@@ -4305,6 +4305,29 @@
        isolation: isolate;
      }
 
+     /* HOME_PAGE_SCROLLBAR_HIDE_RULE: hide only the Home page scrollbar on desktop. */
+     @media (min-width: 769px) {
+       html.home-page-scrollbar {
+         scrollbar-width: none;
+         scrollbar-gutter: stable;
+         scroll-padding-top: 8.5rem;
+       }
+
+       html.home-page-scrollbar::-webkit-scrollbar {
+         display: none;
+       }
+
+       .home-page .home-experience .container {
+         padding-right: 4.5rem;
+       }
+     }
+
+     @media (prefers-reduced-motion: reduce) {
+       html.home-page-scrollbar {
+         scroll-behavior: auto;
+       }
+     }
+
      .home-video-backdrop {
        position: fixed;
        inset: 0;

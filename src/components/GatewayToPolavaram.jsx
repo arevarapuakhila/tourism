@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowIcon, SectionHeader } from './HomeSectionHelpers';
 import { jack_fruit } from '../data/content';
 
-const GatewayToPolavaram = () => (
-  <section className="section">
+const GatewayToPolavaram = ({ id }) => (
+  <section id={id} className="section">
     <div className="container">
       <div className="gateway-section">
         <div className="gateway-text">

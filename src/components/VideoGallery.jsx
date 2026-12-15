@@ -5,8 +5,8 @@ import { buildYouTubeEmbedUrl } from '../utils/youtube';
 
 const VIDEO_GALLERY_YOUTUBE_ID = 'mGWv6dpM7Xc';
 
-const VideoGallery = () => (
-  <section className="video-gallery-section" style={{ maxWidth: '100%', overflow: 'hidden' }}>
+const VideoGallery = ({ id }) => (
+  <section id={id} className="video-gallery-section" style={{ maxWidth: '100%', overflow: 'hidden' }}>
     <div className="video-gallery-container" style={{ width: '100%', padding: '2rem 1rem 0', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{ marginBottom: '2rem' }}>
         <SectionHeader heading="Video Gallery" description="Take a virtual expedition through our video gallery" />
@@ -33,6 +33,7 @@ const VideoGallery = () => (
               top: 0,
               left: 0
             }}
+            loading='lazy'
           ></iframe>
         </div>
       </div>

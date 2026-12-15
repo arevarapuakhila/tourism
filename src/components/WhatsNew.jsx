@@ -4,7 +4,7 @@ import { ArrowIcon, SectionHeader } from './HomeSectionHelpers';
 import { godavari_river } from '../data/content';
 import polavaramDam from '../assets/images/polavaram-dam.jpg';
 
-const WhatsNew = () => {
+const WhatsNew = ({ id }) => {
   const [current, setCurrent] = useState(0);
 
   const whatsNewItems = [
@@ -45,7 +45,7 @@ const WhatsNew = () => {
   const item = whatsNewItems[current];
 
   return (
-    <section className="section whats-new-section">
+    <section id={id} className="section whats-new-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
           <SectionHeader heading="What's New" description="Here's a quick glance on what's trending in Land of Riches now." />

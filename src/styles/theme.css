@@ -24,6 +24,7 @@
   --pt-radius-sm: 10px;
   --pt-radius-md: 16px;
   --pt-radius-lg: 22px;
+  --color-accent: var(--pt-coral);
   --pt-font-display: 'Playfair Display', Georgia, serif;
   --pt-font-editorial: 'Cormorant Garamond', Georgia, serif;
   --pt-font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;

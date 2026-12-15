@@ -13,7 +13,7 @@ const FEATURED_DESTINATION_IDS = [
   'rampa-waterfalls'
 ];
 
-const PopularDestinations = () => {
+const PopularDestinations = ({ id }) => {
   const curated = FEATURED_DESTINATION_IDS
     .map((id) => destinations.find((item) => item.id === id))
     .filter(Boolean);
@@ -66,6 +66,7 @@ const PopularDestinations = () => {
 
   return (
     <section
+      id={id}
       className="section home-popular-destinations-section"
       aria-labelledby="popular-destinations-heading"
       onKeyDown={handleKeyDown}

@@ -1047,6 +1047,20 @@ export const heroSlides = [
   { heading: "Polavaram", description: "Experience the majestic Polavaram - the lifeline of Polavaram with its serene beauty and cultural significance.", video: "/godavari.mp4" }
 ];
 
+export const homeSectionNavigation = [
+  { id: "home-hero", label: "Hero" },
+  { id: "home-whats-new", label: "What's New" },
+  { id: "home-stunning-wonders", label: "Stunning Wonders" },
+  { id: "home-culture", label: "Culture" },
+  { id: "home-memories", label: "Memories" },
+  { id: "home-gateway", label: "Gateway" },
+  { id: "home-events", label: "Events" },
+  { id: "home-popular-destinations", label: "Popular Destinations" },
+  { id: "home-spirituality", label: "Spirituality" },
+  { id: "home-photo-gallery", label: "Photo Gallery" },
+  { id: "home-video-gallery", label: "Video Gallery" }
+];
+
 export const whatsNew = [
   { heading: "Godavari River Festival 2026", description: "The 12th edition of the Godavari River Festival.", image: godavari_pushkaram, btnText: "More" },
   { heading: "Polavaram Travel Mart 2026", description: "Register now to participate in Polavaram's biggest international travel trade event.", image: godavari_river, btnText: "Register Now" },

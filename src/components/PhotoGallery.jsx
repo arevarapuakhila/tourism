@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { SectionHeader } from './HomeSectionHelpers';
 import { photoGallery } from '../data/content';
 
-const PhotoGallery = () => {
+const PhotoGallery = ({ id }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isAutoplayPaused, setIsAutoplayPaused] = useState(() => (
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -25,7 +25,7 @@ const PhotoGallery = () => {
   }, [isAutoplayPaused]);
 
   return (
-    <section className="section photo-gallery-section">
+    <section id={id} className="section photo-gallery-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
           <SectionHeader heading="Photo Gallery" description="Photographs that capture the spirit and splendour of Land of Riches." />

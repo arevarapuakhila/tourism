@@ -156,6 +156,7 @@ const FeaturedDestinationsCarousel = ({ items = [] }) => {
                       src={item.image}
                       alt={item.heading}
                       loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;
                         event.currentTarget.src = fallbackImage;

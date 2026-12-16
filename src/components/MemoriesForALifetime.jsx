@@ -127,7 +127,8 @@ const MemoriesForALifetime = ({ id }) => {
             src={item.image}
             alt=""
             className={`memories-ambient-layer${index === activeIndex ? ' is-active' : ''}`}
-            loading="eager"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
           />
         ))}
         <div className="memories-ambient-scrim" />
@@ -170,7 +171,7 @@ const MemoriesForALifetime = ({ id }) => {
                         src={item.image}
                         alt={item.heading}
                         className="memories-showcase-img"
-                        loading="lazy"
+                        loading={index === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                       />
                       <div className="memories-showcase-overlay" aria-hidden="true" />

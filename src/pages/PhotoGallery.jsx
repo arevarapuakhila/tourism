@@ -27,30 +27,39 @@ const PhotoGallery = () => {
         </div>
 
         <div className="photo-gallery-page-grid">
-          {photoGallery.map((photo) => (
-            <button
-              key={photo.heading}
-              type="button"
-              className="photo-gallery-page-card"
-              onClick={() => setSelectedImage(photo)}
-              aria-label={`Open ${photo.heading} photo`}
-            >
-              <img
-                src={photo.image || fallbackGalleryImage}
-                alt={photo.heading}
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = fallbackGalleryImage;
-                }}
-              />
-              <div className="photo-gallery-page-scrim" aria-hidden="true" />
-              <div className="photo-gallery-page-caption">
-                <h4>{photo.heading}</h4>
-                <p>{photo.description}</p>
-              </div>
-            </button>
-          ))}
+          {photoGallery.map((photo) => {
+            const cardLayout = photo.heading === 'Papi Hills'
+              ? ' photo-gallery-page-card--featured'
+              : photo.heading === 'Maredumilli Forests'
+                ? ' photo-gallery-page-card--wide'
+                : '';
+
+            return (
+              <button
+                key={photo.heading}
+                type="button"
+                className={`photo-gallery-page-card${cardLayout}`}
+                onClick={() => setSelectedImage(photo)}
+                aria-label={`Open ${photo.heading} photo`}
+              >
+                <img
+                  src={photo.image || fallbackGalleryImage}
+                  alt={photo.heading}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = fallbackGalleryImage;
+                  }}
+                />
+                <div className="photo-gallery-page-scrim" aria-hidden="true" />
+                <div className="photo-gallery-page-caption">
+                  <h4>{photo.heading}</h4>
+                  <p>{photo.description}</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
         {selectedImage && (

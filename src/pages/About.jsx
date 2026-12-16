@@ -20,6 +20,7 @@ const About = () => {
             <img
               src="https://www.polavaramtourism.org/ktadmin/img/pages/large-desktop/polavaram-tourism-1706954189_84294aa1d4d0ce186acc.webp"
               alt="Polavaram Tourism"
+              decoding="async"
               style={{
                 width: '100%',
                 borderRadius: '16px',

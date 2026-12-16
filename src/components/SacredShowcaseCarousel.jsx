@@ -137,6 +137,7 @@ const SacredShowcaseCarousel = ({
           alt=""
           aria-hidden="true"
           className="sacred-showcase__backdrop-img"
+          decoding="async"
         />
       )}
       <div className="sacred-showcase__backdrop-veil" aria-hidden="true" />
@@ -198,6 +199,8 @@ const SacredShowcaseCarousel = ({
                           src={item.image}
                           alt={item.title}
                           className="sacred-showcase__img"
+                          loading={isVisible ? 'eager' : 'lazy'}
+                          decoding="async"
                           onError={(event) => {
                             if (backdropImage) {
                               event.currentTarget.onerror = null;
@@ -220,6 +223,8 @@ const SacredShowcaseCarousel = ({
                           src={item.image}
                           alt={item.title}
                           className="sacred-showcase__img"
+                          loading={isVisible ? 'eager' : 'lazy'}
+                          decoding="async"
                           onError={(event) => {
                             if (backdropImage) {
                               event.currentTarget.onerror = null;

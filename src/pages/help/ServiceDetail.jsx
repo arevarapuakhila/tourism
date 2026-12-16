@@ -23,6 +23,7 @@ const ServiceDetail = () => {
         <img
           src={service.image}
           alt={service.title} 
+          decoding="async"
           style={{width:'100%',height:'100%',objectFit:'cover'}}
         />
         <div style={{
@@ -309,6 +310,8 @@ const ServiceDetail = () => {
                 <img 
                   src={image}
                   alt={`${service.title} - ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   style={{width:'100%',height:'100%',objectFit:'cover'}}
                 />
               </div>

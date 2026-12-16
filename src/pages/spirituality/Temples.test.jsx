@@ -63,8 +63,9 @@ test('Temples page renders 3D showcase carousel, supports navigation, search fil
   fireEvent.click(autoplayBtn);
   expect(autoplayBtn.getAttribute('aria-label')).not.toBe(initialLabel);
 
-  // All 13 temples in directory grid
-  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(13);
+  // All 12 temples in balanced directory grid
+  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(12);
+  expect(screen.queryByRole('heading', { name: /^Vinayaka Temple$/i })).not.toBeInTheDocument();
 
   // Search filtering in directory
   const searchInput = screen.getByPlaceholderText('Search temples...');
@@ -75,7 +76,7 @@ test('Temples page renders 3D showcase carousel, supports navigation, search fil
   fireEvent.change(searchInput, { target: { value: 'zzznomatch' } });
   expect(screen.getByText(/No temples match your search query\./i)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Show all temples/i }));
-  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(13);
+  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(12);
 
   // Clicking center card navigates to /destination-page/55 and renders the temple detail page (not "Destination not found")
   const viewTempleLink = within(carousel).getByRole('link', { name: /View Details for Annavaram Satyanarayana Swamy Temple/i });

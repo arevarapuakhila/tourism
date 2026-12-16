@@ -107,6 +107,7 @@ const PopularDestinations = ({ id }) => {
                 src={prevDest.image || fallbackCardImage}
                 alt={prevDest.heading}
                 loading="lazy"
+                decoding="async"
                 onError={handleImgError}
               />
             </div>
@@ -130,6 +131,7 @@ const PopularDestinations = ({ id }) => {
               alt={centerDest.heading}
               className="pd-stage-hero-img"
               loading="eager"
+              decoding="async"
               onError={handleImgError}
             />
             <div className="pd-stage-hero-scrim" aria-hidden="true" />
@@ -160,6 +162,7 @@ const PopularDestinations = ({ id }) => {
                 src={nextDest.image || fallbackCardImage}
                 alt={nextDest.heading}
                 loading="lazy"
+                decoding="async"
                 onError={handleImgError}
               />
             </div>

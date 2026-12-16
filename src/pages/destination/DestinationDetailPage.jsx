@@ -172,6 +172,7 @@ const DestinationDetailPage = () => {
         <img
           src={dest.image}
           alt={dest.title}
+          decoding="async"
           onError={(event) => {
             event.currentTarget.onerror = null;
             event.currentTarget.src = fallbackPlaceImage;
@@ -233,6 +234,8 @@ const DestinationDetailPage = () => {
                     <img
                       src={imgUrl}
                       alt={`${dest.title} preview ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;
                         event.currentTarget.src = dest.image || fallbackPlaceImage;
@@ -381,6 +384,7 @@ const DestinationDetailPage = () => {
                         alt={`${dest.title} ${index + 1}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         loading="lazy"
+                        decoding="async"
                         onError={(event) => {
                           event.currentTarget.onerror = null;
                           event.currentTarget.src = dest.image || fallbackPlaceImage;

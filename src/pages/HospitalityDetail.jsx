@@ -29,7 +29,7 @@ const HospitalityDetail = () => {
 
         <div className="hospitality-detail-card">
           <div className="hospitality-detail-image-wrap">
-            <img src={service.image} alt={service.title} className="hospitality-detail-image" />
+            <img src={service.image} alt={service.title} className="hospitality-detail-image" decoding="async" />
           </div>
           <div className="hospitality-detail-content">
             <span className="destination-detail-hospitality-type">{service.type}</span>

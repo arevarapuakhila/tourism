@@ -49,6 +49,7 @@ const NearbyDestinationDetail = () => {
         <img
           src={dest.image}
           alt={dest.heading}
+          decoding="async"
         />
         <div style={{
           position: 'absolute',
@@ -552,6 +553,7 @@ const NearbyDestinationDetail = () => {
                       objectFit: 'cover'
                     }}
                     loading="lazy"
+                    decoding="async"
                   />
                   <div style={{
                     position: 'absolute',
@@ -711,6 +713,7 @@ const NearbyDestinationDetail = () => {
                       objectFit: 'cover'
                     }}
                     loading="lazy"
+                    decoding="async"
                   />
                   <div style={{
                     position: 'absolute',

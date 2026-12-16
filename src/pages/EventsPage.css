@@ -1,646 +1,759 @@
+/* ===== FESTIVALS & EVENTS PAGE (Reference Video Editorial Asymmetric Carousel) ===== */
+
 .events-page {
   min-height: 100vh;
-  padding: clamp(1rem, 2vw, 2rem) 0 clamp(2.5rem, 5vw, 4.5rem);
-  background: #f7f8f5;
+  padding: 0;
+  background: #ffffff;
+}
+
+.events-showcase-band {
+  padding: clamp(1.35rem, 2.6vw, 2.25rem) 0 clamp(2.5rem, 4vw, 3.75rem);
+  background:
+    radial-gradient(ellipse 60% 55% at 10% 15%, rgba(235, 203, 155, 0.28) 0%, transparent 68%),
+    radial-gradient(ellipse 55% 55% at 92% 20%, rgba(190, 216, 240, 0.28) 0%, transparent 68%),
+    linear-gradient(180deg, #faf5ec 0%, #f5efe3 62%, #f4f1ea 100%);
+  border-bottom: 1px solid #e6dfd1;
 }
 
 .events-page-section {
   padding: 0;
 }
 
-.events-page .section-header {
-  max-width: 52rem;
-  margin: 0 auto clamp(1.75rem, 3vw, 2.75rem);
-  padding-bottom: 0;
+/* Header Bar (Clean Editorial Style) */
+.events-showcase-section {
+  padding: clamp(0.25rem, 1vw, 0.75rem) 0 0;
 }
 
-.events-page .section-header h2 {
-  color: #17354d;
+.events-showcase-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
-.events-page .section-header p {
-  color: #4f626c;
+.events-showcase-heading-group {
+  max-width: 44rem;
 }
 
-/* Hero Banner */
-.events-hero {
-  position: relative;
-  height: 100vh;
-  min-height: 600px;
-  background-image: url('https://www.polavaramtourism.org/ktadmin/img/pages/large-desktop/festivals-1715580634_9cd043bfe89b7bf09160.webp');
-  background-size: cover;
-  background-position: center;
+.events-showcase-title-row {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 0.55rem;
 }
 
-.events-hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+.events-showcase-accent {
+  width: 4px;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1b4d7a 0%, #c87d28 100%);
+  flex-shrink: 0;
 }
 
-.events-hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  color: #fff;
-  padding-top: 120px;
-}
-
-.events-breadcrumb {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  font-size: 16px;
-}
-
-.events-breadcrumb a {
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.events-breadcrumb a:hover {
-  color: #D5A85B;
-}
-
-.breadcrumb-separator {
-  color: #000;
-}
-
-.breadcrumb-current {
-  color: #fff;
-}
-
-.events-hero-title {
-  font-family: var(--polavaram-tourism-fonts-heading);
-  font-size: 2.33rem;
-  font-weight: 500;
-  line-height: 1.33;
+.events-showcase-header h2 {
+  font-family: var(--kt-fonts-heading, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.9rem, 3.1vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #142334;
   margin: 0;
 }
 
-@media (min-width: 768px) {
-  .events-hero-title {
-    font-size: 3.33rem;
-  }
-}
-
-/* Category Navigation */
-.events-categories-wrapper {
-  position: relative;
-  padding: 16px 0;
-  background: #fff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.events-categories-container {
-  max-width: 1536px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.events-categories-list {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  white-space: nowrap;
-  scroll-behavior: smooth;
-}
-
-.events-category-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.events-category-item a {
-  color: #000;
-  text-decoration: none;
-  font-size: 16px;
-  transition: color 0.3s;
-  cursor: pointer;
-}
-
-.events-category-item a:hover {
-  color: #111111;
-}
-
-.events-category-item a.active {
-  color: #111111;
-  font-weight: 600;
-}
-
-.category-separator {
-  color: #000;
-  font-size: 16px;
-}
-
-/* Intro Section */
-.events-intro {
-  padding: 32px 16px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.events-intro-container {
-  max-width: 900px;
-  margin: 0 auto;
-  transform: translateY(-150px);
-  opacity: 0;
-  animation: fadeInUp 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 0.5s forwards;
-}
-
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.events-intro-text {
-  font-family: var(--polavaram-tourism-fonts-body);
-  font-size: 18px;
-  line-height: 1.625;
-  color: #4A5568;
+.events-showcase-subtitle {
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  line-height: 1.55;
+  color: #526375;
   margin: 0;
 }
 
-@media (min-width: 480px) {
-  .events-intro-text {
-    font-size: 20px;
-  }
-}
-
-@media (min-width: 768px) {
-  .events-intro-text {
-    font-size: 22px;
-  }
-}
-
-@media (min-width: 992px) {
-  .events-intro-text {
-    font-size: 24px;
-  }
-}
-
-/* Festival Category Sections */
-.events-category-section {
-  padding: 44px 0;
-  position: relative;
-}
-
-@media (min-width: 992px) {
-  .events-category-section {
-    padding-bottom: 62px;
-  }
-}
-
-.events-category-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.events-category-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-@media (min-width: 768px) {
-  .events-category-content {
-    flex-direction: row;
-    gap: 40px;
-  }
-}
-
-.events-category-content.reverse {
-  flex-direction: column-reverse;
-}
-
-@media (min-width: 768px) {
-  .events-category-content.reverse {
-    flex-direction: row-reverse;
-  }
-}
-
-.events-category-image {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 4px;
-  transition: transform 0.8s linear;
-}
-
-.events-category-image:hover {
-  transform: scale(1.05);
-}
-
-.events-category-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 4px;
-}
-
-@media (min-width: 768px) {
-  .events-category-content:not(.reverse) .events-category-image {
-    width: calc(50% + 100px);
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-  }
-
-  .events-category-content.reverse .events-category-image {
-    width: calc(50% + 100px);
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-  }
-}
-
-.events-category-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  padding: 16px;
-  background: #F9FAFC;
-}
-
-@media (min-width: 768px) {
-  .events-category-info {
-    width: 500px;
-    padding: 40px 60px;
-    background: #fff;
-  }
-}
-
-.events-category-title {
-  font-family: var(--polavaram-tourism-fonts-heading);
-  font-size: 1.78rem;
-  font-weight: 400;
-  line-height: 1.33;
-  color: #000;
-  margin: 0 0 16px 0;
-  padding-top: 16px;
-}
-
-@media (min-width: 480px) {
-  .events-category-title {
-    font-size: 2rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .events-category-title {
-    font-size: 2.22rem;
-    line-height: 1.2;
-    padding-top: 0;
-  }
-}
-
-.events-category-description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #4A5568;
-  margin: 0 0 24px 0;
-}
-
-@media (min-width: 992px) {
-  .events-category-description {
-    font-size: 17px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .events-category-description {
-    font-size: 18px;
-  }
-}
-
-.events-more-btn {
+.events-showcase-header-actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid #d9d9d9;
-  border-radius: 20px;
-  font-size: 14px;
-  color: #000;
-  text-decoration: none;
-  transition: all 0.4s ease-in-out;
-  width: fit-content;
+  gap: 1rem;
 }
 
-.events-more-btn:hover {
-  color: #111111;
-  border-color: #214E8A;
-  text-decoration: none;
+.events-slide-readout {
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #dfd7c8;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  box-shadow: 0 2px 8px rgba(20, 35, 52, 0.04);
 }
 
-.events-more-btn:hover svg path {
-  fill: #214E8A;
+.events-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #d5dfe9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #17354d;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
 }
 
-/* Festival Highlights Section */
-.events-highlights-section {
+.events-view-all-btn:hover {
+  border-color: #1b4d7a;
+  background: #f8fbfe;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(23, 53, 77, 0.08);
+}
+
+.events-view-all-btn svg {
+  transition: transform 240ms ease;
+}
+
+.events-view-all-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Horizontal Sliding Viewport & Track */
+.events-slider-viewport {
+  --slider-gap: 24px;
   position: relative;
-  padding: 32px 0 80px 0;
-}
-
-@media (min-width: 992px) {
-  .events-highlights-section {
-    padding-bottom: 62px;
-  }
-}
-
-.events-highlights-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.events-highlights-header {
-  text-align: center;
-  padding-bottom: 24px;
+  width: 100%;
   overflow: hidden;
+  padding: 6px 0 14px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-.events-highlights-title {
-  font-family: var(--polavaram-tourism-fonts-heading);
-  font-size: 2.33rem;
-  font-weight: 500;
-  line-height: 1.33;
-  color: #000;
-  margin: 0 0 16px 0;
+.events-slider-viewport.is-dragging {
+  cursor: grabbing;
 }
 
-@media (min-width: 480px) {
-  .events-highlights-title {
-    font-size: 2.89rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .events-highlights-title {
-    font-size: 3.33rem;
-    line-height: 1.2;
-  }
-}
-
-@media (min-width: 992px) {
-  .events-highlights-title {
-    margin-bottom: 20px;
-  }
-}
-
-.events-highlights-subtitle {
-  font-size: 18px;
-  line-height: 1.5;
-  color: #4A5568;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-@media (min-width: 480px) {
-  .events-highlights-subtitle {
-    font-size: 20px;
-  }
-}
-
-@media (min-width: 768px) {
-  .events-highlights-subtitle {
-    font-size: 22px;
-  }
-}
-
-@media (min-width: 992px) {
-  .events-highlights-subtitle {
-    font-size: 24px;
-  }
-}
-
-.events-highlights-grid {
+.events-slider-track {
   display: flex;
-  margin-left: -1%;
-  height: auto;
-  gap: 16px;
+  align-items: flex-start;
+  gap: var(--slider-gap);
+  will-change: transform;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 768px) {
-  .events-highlights-grid {
-    height: 556px;
-    gap: 0;
-  }
+.events-slider-track.is-dragging {
+  transition: none;
 }
 
-.events-highlight-card {
-  flex: 0 0 98%;
-  margin: 0 1%;
+/* Card Slot Widths & Asymmetric Staggered Rhythm (Desktop >= 960px) */
+.events-slide-card {
   position: relative;
-  overflow: hidden;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: all 0.4s ease-in-out;
-}
-
-@media (min-width: 768px) {
-  .events-highlight-card {
-    flex: 0 0 48%;
-    margin: 0;
-  }
-}
-
-@media (min-width: 992px) {
-  .events-highlight-card {
-    flex: 0 0 31.33%;
-    margin: 0 1%;
-  }
-}
-
-@media (min-width: 1200px) {
-  .events-highlight-card {
-    flex: 0 0 23%;
-  }
-}
-
-.events-highlight-card:hover {
-  color: #FF9D00;
-  text-decoration: none;
-}
-
-.events-highlight-image {
-  position: relative;
-  overflow: hidden;
-  height: 100%;
-  min-height: 300px;
-  transition: 0.4s linear;
-}
-
-.events-highlight-image::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  background-image: linear-gradient(to bottom, transparent 70%, rgba(0, 0, 0, 0.7) 100%);
-}
-
-.events-highlight-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.events-highlight-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 20px;
-  z-index: 5;
-}
-
-.events-highlight-title {
-  font-family: var(--polavaram-tourism-fonts-heading);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.33;
-  color: #fff;
-  margin: 0;
-}
-
-@media (min-width: 480px) {
-  .events-highlight-title {
-    font-size: 1.22rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .events-highlight-title {
-    font-size: 1.44rem;
-  }
-}
-
-/* Upcoming Events Section */
-.upcoming-events-section {
-  padding: 32px 16px;
-  background: #fff;
-}
-
-.upcoming-events-container {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.upcoming-events-section .section-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.upcoming-events-section .section-header h2 {
-  font-family: var(--polavaram-tourism-fonts-heading);
-  font-size: 2.33rem;
-  font-weight: 500;
-  color: #000;
-  margin: 0 0 16px 0;
-}
-
-@media (min-width: 480px) {
-  .upcoming-events-section .section-header h2 {
-    font-size: 2.89rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .upcoming-events-section .section-header h2 {
-    font-size: 3.33rem;
-  }
-}
-
-.upcoming-events-section .section-header p {
-  font-size: 16px;
-  color: #4A5568;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.events-grid {
-  margin: 0;
-}
-
-.events-grid.pt-photo-grid {
-  gap: clamp(1rem, 2vw, 1.5rem);
-}
-
-.event-card-shell {
-  position: relative;
-  width: 100%;
   min-width: 0;
+  transition: opacity 320ms ease;
 }
 
-.event-card-shell .pt-photo-card-link {
+.events-slide-card--spotlight {
+  flex: 0 0 calc((100% - (var(--slider-gap) * 2)) * 0.48);
+}
+
+.events-slide-card--medium,
+.events-slide-card--compact {
+  flex: 0 0 calc((100% - (var(--slider-gap) * 2)) * 0.26);
+}
+
+.events-slide-card--spotlight-pair {
+  flex: 0 0 calc((100% - var(--slider-gap)) * 0.54);
+}
+
+.events-slide-card--medium-pair {
+  flex: 0 0 calc((100% - var(--slider-gap)) * 0.46);
+}
+
+/* Highlight ring when jumped from Seasonal Calendar below */
+.events-slide-card.is-highlighted .events-showcase-card__media {
+  box-shadow: 0 0 0 2px #1b4d7a, 0 14px 32px rgba(23, 53, 77, 0.14);
+}
+
+.events-showcase-card {
+  position: relative;
+  width: 100%;
+  background: transparent;
+}
+
+.events-showcase-card__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 20px;
+}
+
+.events-showcase-card__link:focus-visible {
+  outline: 2px solid #1b4d7a;
+  outline-offset: 4px;
+}
+
+.events-showcase-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f1f5f9;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+}
+
+.events-slide-card--spotlight .events-showcase-card__media,
+.events-slide-card--spotlight-pair .events-showcase-card__media {
+  height: 446px;
+}
+
+.events-slide-card--medium .events-showcase-card__media,
+.events-slide-card--medium-pair .events-showcase-card__media {
+  height: 332px;
+}
+
+.events-slide-card--compact .events-showcase-card__media {
+  height: 266px;
+}
+
+.events-showcase-card__link:hover .events-showcase-card__media,
+.events-showcase-card__link:focus-visible .events-showcase-card__media {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+}
+
+.events-showcase-card__img {
+  width: 100%;
   height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.event-card-shell .pt-photo-card {
-  height: 100%;
-  min-height: 340px;
+.events-showcase-card__link:hover .events-showcase-card__img,
+.events-showcase-card__link:focus-visible .events-showcase-card__img {
+  transform: scale(1.045);
 }
 
-.event-card-shell .event-image-credit--card {
+/* Light, subtle bottom scrim ONLY on Spotlight cards for crisp caption legibility */
+.events-showcase-card__spotlight-scrim {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0) 56%,
+    rgba(15, 23, 42, 0.24) 76%,
+    rgba(15, 23, 42, 0.62) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Hover Description Reveal (keeps photography vivid, no heavy dark wash) */
+.events-showcase-card__hover-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.06) 0%,
+    rgba(15, 23, 42, 0.32) 100%
+  );
+  backdrop-filter: blur(1px);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 300ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.events-slide-card--spotlight .events-showcase-card__hover-reveal,
+.events-slide-card--spotlight-pair .events-showcase-card__hover-reveal {
+  justify-content: flex-start;
+  padding-top: 2.25rem;
+  padding-bottom: 6.25rem;
+}
+
+.events-showcase-card__link:hover .events-showcase-card__hover-reveal,
+.events-showcase-card__link:focus-visible .events-showcase-card__hover-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.events-showcase-card__hover-desc {
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.45);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.events-showcase-card__hover-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #142334;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+/* Spotlight Caption Overlay (Inside bottom-left) */
+.events-showcase-card__overlay-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 1.4rem 1.5rem;
+  text-align: left;
+}
+
+/* Medium & Compact Captions (Clean on white below image, just like reference video) */
+.events-showcase-card__caption-below {
+  padding: 0.9rem 0.25rem 0.25rem;
+  text-align: left;
+}
+
+.events-showcase-card__title {
+  font-family: var(--kt-fonts-heading, 'Playfair Display', Georgia, serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #142334;
+  margin: 0 0 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 220ms ease;
+}
+
+.events-showcase-card__link:hover .events-showcase-card__title {
+  color: #1b4d7a;
+}
+
+.events-showcase-card__title--light {
+  font-size: 1.48rem;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.42);
+}
+
+.events-showcase-card__link:hover .events-showcase-card__title--light {
+  color: #ffffff;
+}
+
+.events-showcase-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #526375;
+  margin: 0;
+  max-width: 100%;
+}
+
+.events-showcase-card__meta svg {
+  flex-shrink: 0;
+  color: #1b4d7a;
+}
+
+.events-showcase-card__meta--light {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.42);
+}
+
+.events-showcase-card__meta--light svg {
+  color: #fbd38d;
+}
+
+/* Attribution Pill Top-Right */
+.events-showcase-card .event-image-credit--card {
+  position: absolute;
+  top: 14px;
+  right: 14px;
   z-index: 5;
   margin: 0;
   pointer-events: auto;
 }
 
-.events-explore-wrapper {
-  text-align: center;
-  margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
+/* Centered Circular Navigation Arrows & Pagination Dots (Reference Video Bottom Bar) */
+.events-slider-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
 }
 
-.explore-btn {
+.events-slider-arrows {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border: 1px solid #000;
-  border-radius: 20px;
-  color: #000;
+  gap: 0.75rem;
+}
+
+.events-slider-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d5dfe9;
+  background: #ffffff;
+  color: #142334;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease, opacity 220ms ease;
+}
+
+.events-slider-arrow:hover:not(:disabled) {
+  border-color: #1b4d7a;
+  color: #1b4d7a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(23, 53, 77, 0.12);
+}
+
+.events-slider-arrow:focus-visible {
+  outline: 2px solid #1b4d7a;
+  outline-offset: 2px;
+}
+
+.events-slider-arrow:disabled {
+  opacity: 0.38;
+  cursor: default;
+  box-shadow: none;
+}
+
+.events-slider-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.events-slider-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 260ms ease, background-color 220ms ease;
+}
+
+.events-slider-dot.is-active {
+  width: 24px;
+  background: #1b4d7a;
+}
+
+.events-slider-dot:focus-visible {
+  outline: 2px solid #1b4d7a;
+  outline-offset: 2px;
+}
+
+/* ===== SCROLL-DOWN SECTION: SEASONAL FESTIVAL GUIDE ===== */
+.events-calendar-band {
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) 0 clamp(3rem, 5vw, 4.5rem);
+  background: linear-gradient(180deg, #edf3f9 0%, #f4f8fc 58%, #ffffff 100%);
+}
+
+.events-calendar-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.events-calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.events-calendar-eyebrow {
+  display: inline-block;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b46a1f;
+  margin-bottom: 0.35rem;
+}
+
+.events-calendar-heading {
+  font-family: var(--kt-fonts-heading, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: #142334;
+  margin: 0;
+}
+
+.events-season-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.events-season-tab {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #d9e2ec;
+  background: #ffffff;
+  color: #485b6d;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.events-season-tab:hover {
+  border-color: #1b4d7a;
+  color: #142334;
+  background: #f8fbfe;
+}
+
+.events-season-tab.is-active {
+  border-color: #1b4d7a;
+  background: #1b4d7a;
+  color: #ffffff;
+}
+
+.events-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.events-calendar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border-radius: 16px;
+  border: 1px solid #dce6f0;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.events-calendar-item:hover {
+  border-color: #c7d6e6;
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.events-calendar-item__preview {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: #e2e8f0;
+}
+
+.events-calendar-item__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 300ms ease;
+}
+
+.events-calendar-item__preview:hover .events-calendar-item__thumb {
+  transform: scale(1.06);
+}
+
+.events-calendar-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.events-calendar-item__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #b46a1f;
+  margin-bottom: 0.2rem;
+}
+
+.events-calendar-item__title {
+  display: block;
+  font-family: var(--kt-fonts-heading, 'Playfair Display', Georgia, serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #142334;
   text-decoration: none;
-  font-size: 14px;
-  transition: all 0.4s ease-in-out;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.explore-btn:hover {
-  background: #000;
-  color: #fff;
+.events-calendar-item__title:hover {
+  color: #1b4d7a;
+}
+
+.events-calendar-item__location {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--kt-fonts-body, 'IBM Plex Sans', sans-serif);
+  font-size: 0.8rem;
+  color: #5b6d7f;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.events-calendar-item__go {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #dce5ee;
+  background: #ffffff;
+  color: #17354d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   text-decoration: none;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
 }
 
-.explore-btn svg {
-  transition: transform 0.3s;
+.events-calendar-item__go:hover {
+  border-color: #1b4d7a;
+  background: #1b4d7a;
+  color: #ffffff;
 }
 
-.explore-btn:hover svg {
-  transform: translateX(4px);
+/* Preserve base class hooks for EventDetail.jsx */
+.events-grid {
+  margin: 0;
+}
+
+/* Tablet Breakpoint (768px - 959px): 2 cards per slide */
+@media (max-width: 959px) and (min-width: 768px) {
+  .events-slider-viewport {
+    --slider-gap: 20px;
+  }
+
+  .events-slide-card--spotlight,
+  .events-slide-card--spotlight-pair {
+    flex: 0 0 calc((100% - var(--slider-gap)) * 0.56);
+  }
+
+  .events-slide-card--medium,
+  .events-slide-card--compact,
+  .events-slide-card--medium-pair {
+    flex: 0 0 calc((100% - var(--slider-gap)) * 0.44);
+  }
+
+  .events-slide-card--spotlight .events-showcase-card__media,
+  .events-slide-card--spotlight-pair .events-showcase-card__media {
+    height: 380px;
+  }
+
+  .events-slide-card--medium .events-showcase-card__media,
+  .events-slide-card--compact .events-showcase-card__media,
+  .events-slide-card--medium-pair .events-showcase-card__media {
+    height: 292px;
+  }
+}
+
+/* Mobile Breakpoint (< 768px): 1 crisp card per slide */
+@media (max-width: 767px) {
+  .events-slider-viewport {
+    --slider-gap: 16px;
+  }
+
+  .events-slide-card--spotlight,
+  .events-slide-card--medium,
+  .events-slide-card--compact,
+  .events-slide-card--spotlight-pair,
+  .events-slide-card--medium-pair {
+    flex: 0 0 100%;
+  }
+
+  .events-slide-card--spotlight .events-showcase-card__media,
+  .events-slide-card--medium .events-showcase-card__media,
+  .events-slide-card--compact .events-showcase-card__media,
+  .events-slide-card--spotlight-pair .events-showcase-card__media,
+  .events-slide-card--medium-pair .events-showcase-card__media {
+    height: 330px;
+  }
+
+  .events-showcase-card__title--light {
+    font-size: 1.32rem;
+  }
+
+  .events-showcase-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .events-calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events-slider-dots {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.32rem;
+    max-width: 280px;
+  }
+
+  .events-slider-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .events-slider-dot.is-active {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .events-slider-track,
+  .events-showcase-card__media,
+  .events-showcase-card__img,
+  .events-showcase-card__hover-reveal,
+  .events-slider-arrow,
+  .events-slider-dot {
+    transition: none;
+  }
 }

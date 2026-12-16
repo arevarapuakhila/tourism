@@ -63,7 +63,15 @@ const WhatsNew = ({ id }) => {
                   style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "0.375rem" }}
                 />
               ) : (
-                <img src={item.image} alt={item.heading} loading="lazy" width="500" height="750" decoding="async" data-nimg="1" style={{ color: "transparent", width: "100%", height: "100%", borderRadius: "0.375rem", backgroundSize: "cover", backgroundPosition: "50% 50%", backgroundRepeat: "no-repeat" }} />
+                <img
+                  src={item.image}
+                  alt={item.heading}
+                  loading="lazy"
+                  width="1200"
+                  height="675"
+                  decoding="async"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", borderRadius: "0.375rem" }}
+                />
               )}
               <div className="whats-new-overlay"></div>
             </div>

@@ -13,6 +13,7 @@ const WhereToGo = () => {
             className="where-to-go-feature__image"
             src={whereToGoSunriseBg}
             alt="Traveler overlooking sunrise and misty green mountain valleys"
+            decoding="async"
           />
           <div className="where-to-go-feature__shade" aria-hidden="true" />
           <div className="where-to-go-feature__card">

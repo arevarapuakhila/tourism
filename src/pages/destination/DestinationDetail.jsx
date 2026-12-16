@@ -82,6 +82,7 @@ const DestinationDetail = () => {
         <img
           src={dest.image}
           alt={dest.heading}
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0.68) 100%)' }} />
@@ -147,6 +148,8 @@ const DestinationDetail = () => {
                     <img
                       src={imgUrl}
                       alt={`${dest.heading} highlight ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;
                         event.currentTarget.src = dest.image;
@@ -365,6 +368,7 @@ const DestinationDetail = () => {
                     alt={`${dest.heading} ${index + 1}`}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     loading="lazy"
+                    decoding="async"
                     onError={(event) => {
                       event.currentTarget.onerror = null;
                       event.currentTarget.src = dest.image;

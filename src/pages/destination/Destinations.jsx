@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw, Search, X } from 'lucide-react';
 import { destinations } from '../../data/content';
 import FeaturedDestinationsCarousel from '../../components/FeaturedDestinationsCarousel';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
@@ -30,12 +30,25 @@ const CATEGORIES = [
   { id: 'nature', label: 'Additional Nature Attractions' }
 ];
 
+const ROWS_PER_PAGE = 2;
+
+const getColumnsPerRow = (width) => {
+  if (width > 1100) return 4;
+  if (width > 820) return 3;
+  return 2;
+};
+
 const Destinations = () => {
   const [searchParams] = useSearchParams();
   const categoryFromUrl = searchParams.get('category');
   const [activeFilter, setActiveFilter] = useState(categoryFromUrl || 'all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [columnsPerRow, setColumnsPerRow] = useState(() => (
+    typeof window !== 'undefined' ? getColumnsPerRow(window.innerWidth) : 4
+  ));
+  const [rowPage, setRowPage] = useState(0);
   const destinationGridRef = useRef(null);
+  const exploreSectionRef = useRef(null);
   const categoryMenuRef = useRef(null);
 
   useEffect(() => {
@@ -43,6 +56,16 @@ const Destinations = () => {
       setActiveFilter(categoryFromUrl);
     }
   }, [categoryFromUrl]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setColumnsPerRow(getColumnsPerRow(window.innerWidth));
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const activeButton = categoryMenuRef.current?.querySelector('.destination-category-menu-button.active');
@@ -64,6 +87,31 @@ const Destinations = () => {
       return matchesCategory && matchesSearch;
     });
   }, [activeFilter, normalizedSearchQuery]);
+
+  const cardsPerPage = columnsPerRow * ROWS_PER_PAGE;
+  const totalPages = Math.max(1, Math.ceil(filteredDestinations.length / cardsPerPage));
+  const totalRows = Math.ceil(filteredDestinations.length / columnsPerRow);
+  const safeRowPage = Math.min(rowPage, totalPages - 1);
+
+  useEffect(() => {
+    setRowPage(0);
+  }, [activeFilter, normalizedSearchQuery]);
+
+  useEffect(() => {
+    if (rowPage !== safeRowPage) {
+      setRowPage(safeRowPage);
+    }
+  }, [rowPage, safeRowPage]);
+
+  const visibleDestinations = useMemo(() => {
+    const startIndex = safeRowPage * cardsPerPage;
+    return filteredDestinations.slice(startIndex, startIndex + cardsPerPage);
+  }, [filteredDestinations, safeRowPage, cardsPerPage]);
+
+  const visibleStartRow = filteredDestinations.length === 0 ? 0 : safeRowPage * ROWS_PER_PAGE + 1;
+  const visibleEndRow = filteredDestinations.length === 0
+    ? 0
+    : Math.min(totalRows, visibleStartRow + Math.ceil(visibleDestinations.length / columnsPerRow) - 1);
 
   useEffect(() => {
     const cards = destinationGridRef.current?.querySelectorAll('.destination-menu-card');
@@ -88,16 +136,43 @@ const Destinations = () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, [activeFilter, searchQuery]);
+  }, [activeFilter, searchQuery, safeRowPage, columnsPerRow]);
+
+  const scrollGridTopIntoViewIfNeeded = () => {
+    const sectionEl = exploreSectionRef.current;
+    if (!sectionEl || typeof sectionEl.getBoundingClientRect !== 'function') return;
+    const rect = sectionEl.getBoundingClientRect();
+    if (rect.top < 80) {
+      sectionEl.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleNextRows = () => {
+    if (safeRowPage >= totalPages - 1) return;
+    setRowPage(safeRowPage + 1);
+    scrollGridTopIntoViewIfNeeded();
+  };
+
+  const handlePrevRows = () => {
+    if (safeRowPage <= 0) return;
+    setRowPage(safeRowPage - 1);
+    scrollGridTopIntoViewIfNeeded();
+  };
+
+  const handleRevertToTwoRows = () => {
+    setRowPage(0);
+    scrollGridTopIntoViewIfNeeded();
+  };
 
   const resetFilters = () => {
     setActiveFilter('all');
     setSearchQuery('');
+    setRowPage(0);
   };
 
   return (
@@ -106,7 +181,11 @@ const Destinations = () => {
       <FeaturedDestinationsCarousel items={featuredDestinations} />
 
       {/* Explore All Destinations */}
-      <section className="container destinations-explore-section" aria-labelledby="explore-destinations-heading">
+      <section
+        ref={exploreSectionRef}
+        className="container destinations-explore-section"
+        aria-labelledby="explore-destinations-heading"
+      >
         <header className="destinations-explore-header">
           <div>
             <span className="destinations-explore-eyebrow">Polavaram Directory</span>
@@ -179,10 +258,11 @@ const Destinations = () => {
         </div>
 
         <div
+          key={`${activeFilter}-${normalizedSearchQuery}-${safeRowPage}-${columnsPerRow}`}
           ref={destinationGridRef}
           className="destination-menu-grid pt-photo-grid"
         >
-          {filteredDestinations.map((item, index) => (
+          {visibleDestinations.map((item, index) => (
             <PhotoFeatureCard
               key={item.id}
               to={`/destination-page/${item.id}`}
@@ -191,10 +271,66 @@ const Destinations = () => {
               description={item.description}
               exploreLabel="View Details"
               className="destination-card-load destination-menu-card"
-              style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
+              style={{ animationDelay: `${Math.min(index, 7) * 55}ms` }}
             />
           ))}
         </div>
+
+        {filteredDestinations.length > 0 && totalPages > 1 && (
+          <nav
+            className="destinations-row-pagination"
+            aria-label="Destination rows navigation"
+          >
+            <button
+              type="button"
+              className="destinations-row-arrow-btn destinations-row-arrow-btn--back"
+              onClick={handlePrevRows}
+              disabled={safeRowPage === 0}
+              aria-label="Previous two rows"
+            >
+              <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />
+              <span>Previous 2 rows</span>
+            </button>
+
+            <div className="destinations-row-status" aria-live="polite">
+              <span className="destinations-row-range">
+                {visibleStartRow === visibleEndRow
+                  ? `Row ${visibleStartRow} of ${totalRows}`
+                  : `Rows ${visibleStartRow}–${visibleEndRow} of ${totalRows}`}
+              </span>
+              <div className="destinations-row-dots" aria-hidden="true">
+                {Array.from({ length: totalPages }).map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`destinations-row-dot${safeRowPage === idx ? ' is-active' : ''}`}
+                  />
+                ))}
+              </div>
+              {safeRowPage > 0 && (
+                <button
+                  type="button"
+                  className="destinations-row-reset-btn"
+                  onClick={handleRevertToTwoRows}
+                  aria-label="Revert to first two rows"
+                >
+                  <RotateCcw size={13} strokeWidth={2.2} aria-hidden="true" />
+                  <span>First 2 rows</span>
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="destinations-row-arrow-btn destinations-row-arrow-btn--next"
+              onClick={handleNextRows}
+              disabled={safeRowPage >= totalPages - 1}
+              aria-label="Next two rows"
+            >
+              <span>Next 2 rows</span>
+              <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </nav>
+        )}
 
         {filteredDestinations.length === 0 && (
           <div className="destinations-empty-state" role="status">

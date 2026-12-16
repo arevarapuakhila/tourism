@@ -245,7 +245,7 @@ const PlanTrip = () => {
   const HospitalityCard = ({ item, mapSearchQuery }) => (
   <a className="hospitality-card" href={item.source || mapSearchQuery} target="_blank" rel="noopener noreferrer">
     <div className="hospitality-card-image-wrapper">
-      <img src={item.image} alt={item.title} loading="lazy" />
+      <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
     </div>
     <div className="hospitality-card-content">
       <h4>{item.title}</h4>

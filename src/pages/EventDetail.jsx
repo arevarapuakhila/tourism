@@ -24,6 +24,7 @@ const EventDetail = () => {
         <img 
           src={event.image}
           alt={event.heading} 
+          decoding="async"
           style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}
         />
         <EventImageCredit
@@ -150,6 +151,8 @@ const EventDetail = () => {
                     <img 
                       src={relatedEvent.image} 
                       alt={relatedEvent.heading} 
+                      loading="lazy"
+                      decoding="async"
                       style={{width:'150px',height:'150px',objectFit:'cover',borderRadius:'8px',boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}}
                     />
                     <div>

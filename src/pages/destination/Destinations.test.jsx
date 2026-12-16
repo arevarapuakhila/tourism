@@ -36,8 +36,15 @@ const expectedCategories = [
   { id: 'nature', label: 'Additional Nature Attractions' }
 ];
 
-test('Destinations page filters by every category and search query, and navigates on card click', () => {
+beforeEach(() => {
+  window.innerWidth = 1280;
+});
+
+test('Destinations page defaults to 2 rows, steps through remaining rows with arrows, and reverts with back controls', () => {
   renderDestinationsPage();
+
+  const totalDesktopRows = Math.ceil(destinations.length / 4);
+  const totalDesktopPages = Math.ceil(destinations.length / 8);
 
   // Header preserves government identity and marks Destinations active on /destinations
   expect(screen.getAllByText(/Government of Andhra Pradesh/i).length).toBeGreaterThan(0);
@@ -45,20 +52,63 @@ test('Destinations page filters by every category and search query, and navigate
   expect(destinationsNavLink).not.toBeNull();
   expect(destinationsNavLink).toHaveTextContent('Destinations');
 
-  // Test every category filter button returns real matching destinations
+  // Desktop (>1100px, 4 cols) starts with strictly 2 rows = 8 cards
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(8);
+  expect(screen.getByText(`Rows 1–2 of ${totalDesktopRows}`)).toBeInTheDocument();
+
+  const backBtn = screen.getByRole('button', { name: 'Previous two rows' });
+  const nextBtn = screen.getByRole('button', { name: 'Next two rows' });
+  expect(backBtn).toBeDisabled();
+  expect(nextBtn).not.toBeDisabled();
+
+  // Advance to Rows 3-4
+  fireEvent.click(nextBtn);
+  expect(screen.getByText(`Rows 3–4 of ${totalDesktopRows}`)).toBeInTheDocument();
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(8);
+  expect(backBtn).not.toBeDisabled();
+
+  // Advance through all remaining pages until end
+  for (let page = 2; page < totalDesktopPages; page += 1) {
+    fireEvent.click(nextBtn);
+  }
+  expect(nextBtn).toBeDisabled();
+  const lastPageRemainder = destinations.length % 8 || 8;
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(lastPageRemainder);
+
+  // Step back 2 rows with Previous arrow
+  fireEvent.click(backBtn);
+  expect(backBtn).not.toBeDisabled();
+  expect(nextBtn).not.toBeDisabled();
+
+  // Revert directly to opening 2 rows
+  const revertBtn = screen.getByRole('button', { name: 'Revert to first two rows' });
+  fireEvent.click(revertBtn);
+  expect(screen.getByText(`Rows 1–2 of ${totalDesktopRows}`)).toBeInTheDocument();
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(8);
+  expect(backBtn).toBeDisabled();
+});
+
+test('Destinations page filters by every category and search query while keeping 2-row cap, and navigates on card click', () => {
+  renderDestinationsPage();
+
+  // Test every category filter button returns matching destinations capped at <= 2 rows (8 cards)
   expectedCategories.forEach(({ id, label }) => {
     const button = screen.getByRole('button', { name: label });
     fireEvent.click(button);
     expect(button).toHaveClass('active');
     expect(button).toHaveAttribute('aria-current', 'page');
 
-    const expectedCount = id === 'all'
+    const expectedTotal = id === 'all'
       ? destinations.length
       : destinations.filter((item) => item.category === id).length;
 
-    expect(expectedCount).toBeGreaterThan(0);
-    const cards = document.querySelectorAll('.destination-menu-card');
-    expect(cards.length).toBe(expectedCount);
+    expect(expectedTotal).toBeGreaterThan(0);
+    expect(document.querySelector('.destinations-result-pill')).toHaveTextContent(
+      `Showing ${expectedTotal} of ${destinations.length} destinations`
+    );
+
+    const visibleCards = document.querySelectorAll('.destination-menu-card');
+    expect(visibleCards.length).toBe(Math.min(expectedTotal, 8));
   });
 
   // Reset to All and test Search Bar
@@ -68,16 +118,16 @@ test('Destinations page filters by every category and search query, and navigate
   const matchedCards = document.querySelectorAll('.destination-menu-card');
   expect(matchedCards.length).toBeGreaterThan(0);
 
-  // Clear search restores full list and marks cards visible
+  // Clear search restores 2-row initial page and marks visible cards
   fireEvent.change(searchInput, { target: { value: '' } });
   const restoredCards = document.querySelectorAll('.destination-menu-card.is-visible');
-  expect(restoredCards.length).toBe(destinations.length);
+  expect(restoredCards.length).toBe(8);
 
   // No-results state and Reset filters action
   fireEvent.change(searchInput, { target: { value: 'zzznomatchzzz' } });
   expect(screen.getByText(/No destinations match your filter or search criteria\./i)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
-  expect(document.querySelectorAll('.destination-menu-card').length).toBe(destinations.length);
+  expect(document.querySelectorAll('.destination-menu-card').length).toBe(8);
 
   // Verify card navigation and clean photo presentation (no corner pill badges)
   expect(document.querySelectorAll('.destination-card-badge').length).toBe(0);
@@ -86,6 +136,22 @@ test('Destinations page filters by every category and search query, and navigate
   const targetHref = firstCardLink.getAttribute('href');
   fireEvent.click(firstCardLink);
   expect(screen.getByTestId('current-path')).toHaveTextContent(targetHref);
+});
+
+test('Viewport with 3 columns (1024px) shows strictly 2 rows (6 cards) with next/back stepping', () => {
+  window.innerWidth = 1024;
+  renderDestinationsPage();
+
+  const totalTabletRows = Math.ceil(destinations.length / 3);
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(6);
+  expect(screen.getByText(`Rows 1–2 of ${totalTabletRows}`)).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next two rows' }));
+  expect(screen.getByText(`Rows 3–4 of ${totalTabletRows}`)).toBeInTheDocument();
+  expect(document.querySelectorAll('.destination-menu-card')).toHaveLength(6);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Previous two rows' }));
+  expect(screen.getByText(`Rows 1–2 of ${totalTabletRows}`)).toBeInTheDocument();
 });
 
 test('Featured Destinations PhotoGallery slider supports arrows, keyboard, dots, autoplay toggle, and destination navigation', () => {

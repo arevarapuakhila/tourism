@@ -233,7 +233,7 @@ const ExperienceDetail = () => {
     <div style={{ minHeight: '100vh' }}>
       {/* Hero Section - Full screen */}
       <div className="destination-detail-hero">
-        <img src={experience.image} alt={details.title} />
+        <img src={experience.image} alt={details.title} decoding="async" />
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)' }}></div>
 
         <div style={{ position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', color: 'white', zIndex: 5 }}>
@@ -347,7 +347,7 @@ const ExperienceDetail = () => {
                     onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
                     onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
                   >
-                    <img src={item.image} alt={item.title} style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+                    <img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
                     <div style={{ padding: '1rem', background: 'white' }}>
                       <h4 style={{ margin: 0, fontSize: '1.1rem', color: '#333' }}>{item.title}</h4>
                       <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem', color: '#666' }}>{item.description}</p>

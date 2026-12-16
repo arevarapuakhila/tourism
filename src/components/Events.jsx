@@ -142,7 +142,7 @@ const Events = ({ id }) => {
           {selectedEvent && (
             <article className="home-event-feature">
               <div className="home-event-feature-image">
-                <img src={selectedEvent.image} alt={selectedEvent.heading} loading="lazy" />
+                <img src={selectedEvent.image} alt={selectedEvent.heading} loading="lazy" decoding="async" />
                 <Link
                   to={`/events/${selectedEvent.id}`}
                   className="home-event-feature-image-link"

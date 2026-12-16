@@ -59,6 +59,8 @@ const EluruRiverFestival = () => {
               src={eventData.imageUrl} 
               alt={eventData.title}
               className="event-image"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           

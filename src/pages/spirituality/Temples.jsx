@@ -9,13 +9,16 @@ import templeMandalaBackdrop from '../../assets/images/temple-carousel-mandala-b
 import './Spirituality.css';
 import './Temples.css';
 
+const HIDDEN_TEMPLE_IDS = new Set(['35']);
+const visibleTempleItems = templeItems.filter((item) => !HIDDEN_TEMPLE_IDS.has(item.id));
+
 const Temples = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTemples = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    if (!query) return templeItems;
-    return templeItems.filter((item) =>
+    if (!query) return visibleTempleItems;
+    return visibleTempleItems.filter((item) =>
       `${item.title} ${item.description}`.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -62,7 +65,7 @@ const Temples = () => {
 
       {/* 3D White-Framed Temple Showcase */}
       <SacredShowcaseCarousel
-        items={templeItems}
+        items={visibleTempleItems}
         heading="Explore Temples"
         subtitle="Discover the divine temples that showcase the rich spiritual heritage of Polavaram"
         backdropImage={templeMandalaBackdrop}

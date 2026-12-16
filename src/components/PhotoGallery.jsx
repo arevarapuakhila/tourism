@@ -42,7 +42,7 @@ const PhotoGallery = ({ id }) => {
                   aria-hidden={activeSlide !== index}
                   tabIndex={activeSlide === index ? 0 : -1}
                 >
-                  <img src={item.image} alt={item.heading} loading="lazy" />
+                  <img src={item.image} alt={item.heading} loading="lazy" decoding="async" />
                   <div className="gallery-slide-caption">
                     <h3>{item.heading}</h3>
                     <p>{item.description}</p>

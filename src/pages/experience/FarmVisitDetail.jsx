@@ -78,6 +78,7 @@ const FarmVisitDetail = () => {
         <img 
           src={farmVisit.image} 
           alt={farmVisit.title} 
+          decoding="async"
           style={{ 
             width: '100%', 
             height: '100%', 
@@ -431,6 +432,8 @@ const FarmVisitDetail = () => {
                   <img 
                     src={imgUrl} 
                     alt={`Farm Visit ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{ 
                       width: '100%', 
                       height: '100%', 
@@ -598,6 +601,8 @@ const FarmVisitDetail = () => {
                       <img 
                         src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
                         alt={video.title}
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           position: 'absolute',
                           top: 0,
@@ -693,6 +698,8 @@ const FarmVisitDetail = () => {
                     <img 
                       src={relatedExp.image} 
                       alt={relatedExp.title}
+                      loading="lazy"
+                      decoding="async"
                       style={{ 
                         width: '100%', 
                         height: '100%', 

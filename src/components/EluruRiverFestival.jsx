@@ -1,19 +1,19 @@
 import React from 'react';
+import godavariRiverImage from '../assets/images/memories-river c-ruise.jpg';
 import './EluruRiverFestival.css';
 
 const EluruRiverFestival = () => {
   const eventData = {
     title: "Godavari River Festival",
-    subtitle: "Polavaram's Premier Whitewater Kayaking Event",
+    subtitle: "Seasonal River & Eco-Tourism Celebration Along the Godavari",
     date: "July 30 - August 2, 2026",
-    description: "The Godavari River Festival is Polavaram's premier whitewater kayaking event that brings together adventure enthusiasts from across the globe. Set against the backdrop of Polavaram's pristine rivers, this festival celebrates the thrill of whitewater kayaking while promoting eco-tourism and adventure sports in the state.",
-    location: "Eluru, Polavaram",
-    imageUrl: "https://placehold.co/600x800/2196F3/FFFFFF?text=Godavari+River+Festival",
+    description: "A seasonal celebration of the Godavari River corridor between Eluru District and Polavaram District, showcasing scenic boat experiences, eco-tourism, and local Andhra hospitality.",
+    location: "Polavaram – Godavari River Corridor, Andhra Pradesh",
+    imageUrl: godavariRiverImage,
     highlights: [
-      "Whitewater kayaking competitions",
-      "Professional and amateur categories",
-      "River rafting experiences",
-      "Beach camping and bonfire",
+      "Guided river boat experiences",
+      "Kayaking and water activities",
+      "Riverside eco-trail visits",
       "Cultural performances and local cuisine",
       "Eco-tourism workshops",
       "Adventure sports expos",
@@ -22,20 +22,20 @@ const EluruRiverFestival = () => {
     timings: "3 Days Event - 8:00 AM to 6:00 PM",
     entryFee: "Registration Required",
     organizer: "Polavaram Tourism Department",
-    contactInfo: "+91-495-2320132",
-    email: "info@polavaramtourism.org",
-    significance: "The Godavari River Festival is one of the most significant adventure sports events in South India. It showcases the potential of Polavaram's rivers for whitewater sports and promotes sustainable tourism. The festival has gained international recognition and attracts participants from over 20 countries.",
+    contactInfo: "+91-8812-232013",
+    email: "info@polavaramtourism.com",
+    significance: "Set along the Godavari River gateway serving Polavaram Mandal and Eluru District, the celebration highlights responsible riverfront and agency eco-tourism.",
     activities: [
-      "Whitewater kayaking competitions in different categories",
-      "River rafting for beginners and experts",
-      "Beach volleyball and other adventure games",
-      "Cultural programs featuring local artists",
-      "Food festival with traditional Malabar cuisine",
-      "Workshops on river safety and eco-conservation",
-      "Photography competitions",
-      "Adventure gear exhibition"
+      "Guided Godavari river boat excursions",
+      "Kayaking and riverside water activities",
+      "Local artisan and bamboo craft showcases",
+      "Cultural programs featuring Andhra folk artists",
+      "Food festival with traditional Godavari and Andhra cuisine",
+      "Workshops on river conservation and safety",
+      "Nature photography exhibitions",
+      "Eco-tourism information booths"
     ],
-    venue: "Chaliyar River, Eluru",
+    venue: "Godavari Riverfront Corridor, Polavaram–Eluru Belt",
     accommodation: "Tented camps and nearby resorts available"
   };
 

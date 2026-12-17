@@ -92,6 +92,7 @@ function AppContent() {
                     <Route path="/destination/:id" element={<PageImports.DestinationDetail />} />
                     <Route path="/nearby-destination/:id" element={<PageImports.NearbyDestinationDetail />} />
                     <Route path="/events" element={<PageImports.EventsPage />} />
+                    <Route path="/festivals" element={<PageImports.EventsPage />} />
                     <Route path="/events/:id" element={<PageImports.EventDetail />} />
                     <Route path="/spirituality" element={<PageImports.Spirituality />} />
                     <Route path="/spirituality/temples" element={<PageImports.Temples />} />
@@ -104,6 +105,7 @@ function AppContent() {
                     <Route path="/destination-page/:id" element={<PageImports.DestinationDetailPage />} />
                     <Route path="/plan-trip" element={<PageImports.PlanTrip />} />          
                     <Route path="/photo-gallery" element={<PageImports.PhotoGallery />} />
+                    <Route path="/gallery" element={<PageImports.PhotoGallery />} />
                     <Route path="/video-gallery" element={<PageImports.PhotoGallery />} />
                     <Route path="/about" element={<PageImports.About />} />
                     <Route path="/contact" element={<PageImports.Contact />} />
@@ -113,11 +115,13 @@ function AppContent() {
                     <Route path="/polavaram-map" element={<PageImports.PolavaramMap />} />
                     <Route path="/living-facilities" element={<PageImports.LivingFacilities />} />
                     <Route path="/hospitality/:id" element={<PageImports.HospitalityDetail />} />
+                    <Route path="/hospitality" element={<PageImports.LivingFacilities />} />
                     <Route path="/all-tourist-offices" element={<PageImports.AllTouristOffices />} />
                     <Route path="/services/:destinationId/tourist-office" element={<PageImports.TouristOffice />} />
                     <Route path="/services/:destinationId/tour-guide" element={<PageImports.TourGuide />} />
                     <Route path="/services/:destinationId/police-services" element={<PageImports.PoliceServices />} />
                     <Route path="/services/:destinationId/health-services" element={<PageImports.HealthServices />} />
+                    <Route path="*" element={<PageImports.Destinations />} />
           </Routes>
         </Suspense>
       </main>

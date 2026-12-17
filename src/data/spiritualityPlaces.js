@@ -1,9 +1,12 @@
 import exploreKotipalliTemple from '../assets/images/explore-kotipalli-temple.jpg';
-import exploreRamanayuniTemple from '../assets/images/explore-ramanayuni-temple.jpg';
+import exploreRampaWaterfall from '../assets/images/explore-rampa-waterfall.jpg';
 import exploreKorukondaTemple from '../assets/images/explore-korukonda-temple.jpg';
 import exploreKakindaRamalayam from '../assets/images/explore-kakinda-ramalayam.jpg';
 import exploreVinayakaTemple from '../assets/images/explore-vinayaka-temple.jpg';
 import exploreDeviChowk from '../assets/images/spirituality-devichowk.webp';
+import churchesFallbackImage from '../assets/images/churches-background.jpeg';
+import masjidsFallbackImage from '../assets/images/masjids-background.jpeg';
+import saraswatiGhatImage from '../assets/images/saraswati-ghat.png';
 import annavaramTempleImage from '../assets/images/annavaram-satyanarayana-temple.png';
 import draksharamamTempleImage from '../assets/images/draksharamam-bhimeswara-temple.png';
 import antarvediTempleImage from '../assets/images/antarvedi-lakshmi-narasimha-temple.png';
@@ -15,19 +18,23 @@ import iskconTempleImage from '../assets/images/iskcon-rajamahendravaram.png';
 export const templeItems = [
   {
     id: '31',
-    title: 'Mahakaleshwar Temple',
+    title: 'Sri Someswara Swamy Temple, Kotipalli',
     image: exploreKotipalliTemple,
-    description: 'Ancient temple by the river banks, offering a serene spiritual experience.',
-    location: 'Kotipalli, Polavaram',
+    description: 'Ancient Shiva shrine on the Gautami Godavari riverbanks (Regional Godavari Circuit — Dr. B.R. Ambedkar Konaseema District).',
+    location: 'Kotipalli, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/31'
   },
   {
     id: '32',
-    title: 'Ramanayuni Temple',
-    image: exploreRamanayuniTemple,
-    description: 'Sacred shrine with rich heritage and divine architecture.',
-    location: 'Ramanayuni, Polavaram',
+    title: 'Sri Neelakanteswara Swamy Temple, Rampa',
+    image: exploreRampaWaterfall,
+    description: 'Ancient forest Shiva shrine beside Rampa Waterfalls in Rampachodavaram Mandal (Core Polavaram District).',
+    location: 'Rampa, Rampachodavaram Mandal, Polavaram District (Core Polavaram)',
+    district: 'Polavaram District',
+    regionTier: 'core',
     category: 'spirituality',
     link: '/destination-page/32'
   },
@@ -35,8 +42,10 @@ export const templeItems = [
     id: '33',
     title: 'Korukonda Temple',
     image: exploreKorukondaTemple,
-    description: 'Hilltop temple with panoramic views and spiritual ambiance.',
-    location: 'Korukonda, Polavaram',
+    description: 'Hilltop Lakshmi Narasimha Swamy temple with panoramic valley views (Nearby Godavari Circuit — East Godavari District).',
+    location: 'Korukonda, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/33'
   },
@@ -44,8 +53,10 @@ export const templeItems = [
     id: '34',
     title: 'Mamidada Ramalayam',
     image: exploreKakindaRamalayam,
-    description: 'Divine temple dedicated to Lord Rama, a beacon of faith.',
-    location: 'Mamidada, Polavaram',
+    description: 'Revered Rama temple heritage in the nearby Godavari–Kakinada regional circuit.',
+    location: 'Mamidada, Kakinada District (Wider Regional Circuit)',
+    district: 'Kakinada District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/34'
   },
@@ -53,8 +64,10 @@ export const templeItems = [
     id: '35',
     title: 'Vinayaka Temple',
     image: exploreVinayakaTemple,
-    description: 'Temple dedicated to Lord Ganesha, the remover of obstacles.',
-    location: 'Polavaram',
+    description: 'Local shrine dedicated to Lord Ganesha near the Polavaram corridor.',
+    location: 'Polavaram Corridor, Eluru / Polavaram Belt',
+    district: 'Eluru District',
+    regionTier: 'core',
     category: 'spirituality',
     link: '/destination-page/35'
   },
@@ -62,8 +75,10 @@ export const templeItems = [
     id: '42',
     title: 'Devi Chowk Mandir',
     image: exploreDeviChowk,
-    description: 'Sacred temple dedicated to the goddess.',
-    location: 'Rajamahendravaram, Polavaram',
+    description: 'Historic Devi shrine in Rajamahendravaram city (Nearby Godavari Gateway — East Godavari District).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/42'
   },
@@ -71,8 +86,10 @@ export const templeItems = [
     id: '55',
     title: 'Annavaram Satyanarayana Swamy Temple',
     image: annavaramTempleImage,
-    description: 'Important pilgrimage temple dedicated to Lord Satyanarayana.',
-    location: 'Annavaram, Polavaram',
+    description: 'Renowned Ratnagiri hill pilgrimage shrine in Kakinada District (Wider Regional Circuit).',
+    location: 'Annavaram, Kakinada District (Wider Regional Circuit)',
+    district: 'Kakinada District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/55'
   },
@@ -80,8 +97,10 @@ export const templeItems = [
     id: '56',
     title: 'Draksharamam Bhimeswara Swamy Temple',
     image: draksharamamTempleImage,
-    description: 'Historic Shiva temple known for its sacred architecture and traditions.',
-    location: 'Draksharamam, Polavaram',
+    description: 'Historic Pancharama Shiva temple in Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit).',
+    location: 'Draksharamam, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/56'
   },
@@ -89,8 +108,10 @@ export const templeItems = [
     id: '57',
     title: 'Antarvedi Lakshmi Narasimha Swamy Temple',
     image: antarvediTempleImage,
-    description: 'Sacred shrine where the Godavari meets the sea.',
-    location: 'Antarvedi, Polavaram',
+    description: 'Sacred shrine where the Vashishta Godavari meets the Bay of Bengal (Wider Regional Circuit).',
+    location: 'Antarvedi, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/57'
   },
@@ -98,8 +119,10 @@ export const templeItems = [
     id: '58',
     title: 'Ainavilli Siddhi Vinayaka Temple',
     image: ainavilliTempleImage,
-    description: 'Revered temple dedicated to Lord Ganesha.',
-    location: 'Ainavilli, Polavaram',
+    description: 'Ancient Ganesha shrine in Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit).',
+    location: 'Ainavilli, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/58'
   },
@@ -107,8 +130,10 @@ export const templeItems = [
     id: '59',
     title: 'Bikkavolu Golingeswara Swamy Temple',
     image: bikkavoluTempleImage,
-    description: 'Historic temple with beautiful stone craftsmanship.',
-    location: 'Bikkavolu, Polavaram',
+    description: 'Ancient Eastern Chalukyan stone temple in East Godavari District (Wider Regional Circuit).',
+    location: 'Bikkavolu, East Godavari District (Wider Regional Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/59'
   },
@@ -116,8 +141,10 @@ export const templeItems = [
     id: '60',
     title: 'Pithapuram Kukkuteswara Swamy Temple',
     image: pithapuramTempleImage,
-    description: 'Ancient Shiva temple and important pilgrimage site.',
-    location: 'Pithapuram, Polavaram',
+    description: 'Ancient Shiva & Shakti Peetham pilgrimage complex in Kakinada District (Wider Regional Circuit).',
+    location: 'Pithapuram, Kakinada District (Wider Regional Circuit)',
+    district: 'Kakinada District',
+    regionTier: 'regional',
     category: 'spirituality',
     link: '/destination-page/60'
   },
@@ -125,8 +152,10 @@ export const templeItems = [
     id: '61',
     title: 'ISKCON Temple, Rajamahendravaram',
     image: iskconTempleImage,
-    description: 'Peaceful devotional centre in Rajamahendravaram.',
-    location: 'Rajamahendravaram, Polavaram',
+    description: 'Peaceful riverfront devotional centre on the Godavari banks in East Godavari District (Nearby Gateway).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/61'
   }
@@ -136,45 +165,55 @@ export const churchItems = [
   {
     id: 'church-1',
     title: 'Gloria Dei Parish Lutheran Church',
-    image: 'https://r2-pub.csimadhyakeraladiocese.org/optm/images/edc71ac7-1e34-497b-a463-ca6c34a84ffa.jpg',
-    description: 'A welcoming Lutheran church serving the local Christian community.',
-    location: 'Rajamahendravaram, Polavaram',
+    image: churchesFallbackImage,
+    description: 'AELC Lutheran church serving the Christian community in Rajamahendravaram (Nearby Godavari Circuit).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/church-1'
   },
   {
     id: 'church-2',
     title: "St. Paul's Lutheran Church",
-    image: 'https://upload.wikimedia.org/wikipedia/commons/e/ec/St._Paul%27s_Lutheran_Church_on_a_morning.jpg',
-    description: 'A Lutheran place of worship with a peaceful and welcoming atmosphere.',
-    location: 'Rajamahendravaram, Polavaram',
+    image: churchesFallbackImage,
+    description: 'Historic Lutheran church in Church Peta, Rajamahendravaram (Nearby Godavari Circuit).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/church-2'
   },
   {
     id: 'church-3',
     title: 'Bible Mission Cathedral',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/St._Mark%E2%80%99s_Lutheran_Church%2C_Chirala.jpg',
-    description: 'A Christian cathedral and community landmark for worship and fellowship.',
-    location: 'Polavaram Region',
+    image: churchesFallbackImage,
+    description: 'Regional Christian worship centre along the Godavari corridor (Nearby Godavari Circuit).',
+    location: 'Rajamahendravaram / East Godavari Belt (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/church-3'
   },
   {
     id: 'church-4',
     title: 'NME Lutheran Church',
-    image: 'https://static2.tripoto.com/media/filter/nl/img/245847/TripDocument/1453829964_img_2261.jpg',
-    description: 'A Lutheran church offering a quiet space for prayer and community.',
-    location: 'Polavaram Region',
+    image: churchesFallbackImage,
+    description: 'Community church offering quiet prayer and fellowship in the nearby Godavari corridor.',
+    location: 'East Godavari & Polavaram Gateway Belt (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/church-4'
   },
   {
     id: 'church-5',
     title: "Laymen's Evangelical Fellowship",
-    image: 'https://files.yappe.in/place/full/laymen-s-evangelical-fellowship-visakhapatnam-9537588.webp',
-    description: 'An evangelical fellowship focused on worship, faith, and community.',
-    location: 'Polavaram Region',
+    image: churchesFallbackImage,
+    description: 'Local evangelical fellowship serving congregations in the surrounding Godavari gateway towns.',
+    location: 'East Godavari Gateway Circuit (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/church-5'
   }
@@ -184,45 +223,55 @@ export const masjidItems = [
   {
     id: 'masjid-1',
     title: 'Royal Mosque (Pedda Masjid)',
-    image: 'https://praysalat.com/assets/images/mosque/6887c114e2a0435.jpg',
-    description: 'A prominent mosque and peaceful place of prayer for the local community.',
-    location: 'Rajamahendravaram, Polavaram',
+    image: saraswatiGhatImage,
+    description: 'Historic Pedda Masjid in Mangalavaripeta, Rajamahendravaram (Nearby Godavari Gateway).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/masjid-1'
   },
   {
     id: 'masjid-2',
     title: 'Ghazi Syed Ababakarsha Masjid',
-    image: 'https://praysalat.com/assets/images/mosque/6887d3680bd1331.jpg',
-    description: 'A respected masjid serving worshippers and the surrounding community.',
-    location: 'Polavaram Region',
+    image: masjidsFallbackImage,
+    description: 'Community masjid serving worshippers in the surrounding Godavari belt (Nearby Circuit).',
+    location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/masjid-2'
   },
   {
     id: 'masjid-3',
     title: 'Masjid-E-Ahl-E-Hadees',
-    image: 'https://praysalat.com/assets/images/mosque/6887bafa2953839.jpg',
-    description: 'A masjid offering a serene setting for prayer and reflection.',
-    location: 'Polavaram Region',
+    image: masjidsFallbackImage,
+    description: 'Serene masjid for daily prayers in the surrounding Godavari corridor (Nearby Circuit).',
+    location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/masjid-3'
   },
   {
     id: 'masjid-4',
     title: 'Noor Masjid',
-    image: 'https://praysalat.com/assets/images/mosque/6887ce176c2b049.jpg',
-    description: 'A welcoming mosque and spiritual centre for the local community.',
-    location: 'Polavaram Region',
+    image: masjidsFallbackImage,
+    description: 'Neighbourhood mosque serving local families in the surrounding Godavari belt (Nearby Circuit).',
+    location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/masjid-4'
   },
   {
     id: 'masjid-5',
     title: 'Dal Galli Masjid',
-    image: 'https://praysalat.com/assets/images/mosque/688abe390182c17.jpg',
-    description: 'A neighbourhood masjid providing a peaceful place for worship.',
-    location: 'Polavaram Region',
+    image: masjidsFallbackImage,
+    description: 'Community mosque offering peaceful prayer space in the Godavari gateway region.',
+    location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
     category: 'spirituality',
     link: '/destination-page/masjid-5'
   }

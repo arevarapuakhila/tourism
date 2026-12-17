@@ -32,8 +32,8 @@ const transportOptions = [
     Icon: Car,
     gradient: 'linear-gradient(135deg, #f4f7f4 0%, #e4eee6 100%)',
     highways: ['NH-16 (Chennai to Kolkata)', 'NH-216 (Rajahmundry to Kakinada)'],
-    description: 'Excellent road connectivity with regular bus services from APTS and TSRTC.',
-    link: 'https://www.google.com/maps/dir/?api=1&destination=East+Godavari,+Andhra+Pradesh'
+    description: 'Accessible highway routes connecting Rajamahendravaram, Polavaram, and Rampachodavaram.',
+    link: 'https://www.google.com/maps/dir/?api=1&destination=Polavaram,+Andhra+Pradesh'
   },
   {
     mode: 'bus',
@@ -69,10 +69,10 @@ const HowToReach = () => {
         {/* Polavaram District Section */}
         <section className="how-to-reach-intro" aria-labelledby="discover-polavaram-heading">
           <h2 id="discover-polavaram-heading" className="how-to-reach-section-title">
-            Discover Polavaram District
+            Discover Polavaram District &amp; Corridor
           </h2>
           <p>
-            Polavaram District, nestled in the fertile delta of the Godavari River, is a treasure trove of natural beauty and cultural heritage. The district boasts of expansive paddy fields that create a picturesque landscape, pristine coconut groves, and beautiful riverine ecosystems. Kakinada, the major port city, offers stunning beaches while Rajahmundry serves as the cultural heart with its historic temples and the famous Godavari River bridge. The region is known for its traditional crafts, especially the intricate Kondapalli toys and handloom textiles. Agriculture thrives here with paddy, coconut, and sugarcane as major crops, making it the rice bowl of Andhra Pradesh. The Coconut Research Institute at Kadiyam adds scientific importance to the district. Local cuisine features distinctive dishes like Pesarattu, Gongura Pachadi, and fresh seafood delicacies. The people are known for their warm hospitality and vibrant festivals celebrated with great fervor throughout the year.
+            Polavaram District, headquartered at Rampachodavaram across the Eastern Ghats agency belt, forms the heart of Andhra Pradesh's forest, waterfall, and river-gorge tourism alongside adjacent Polavaram Mandal in Eluru District. Visitors explore the Papikondalu gorge, Maredumilli semi-evergreen forests, Rampa and Amruthadhara waterfalls, Bhupathipalem Reservoir, and the Polavaram Project along the Godavari River. Neighboring gateway hubs in East Godavari District (Rajamahendravaram airport, railway junction, and Kadiyam nurseries) as well as Kakinada and Dr. B.R. Ambedkar Konaseema districts connect seamlessly into extended coastal and pilgrimage circuits.
           </p>
         </section>
 

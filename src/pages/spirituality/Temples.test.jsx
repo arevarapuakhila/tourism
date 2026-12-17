@@ -40,18 +40,18 @@ test('Temples page renders 3D showcase carousel, supports navigation, search fil
   expect(screen.getAllByText('Explore Temples').length).toBe(2);
   expect(screen.getAllByText('Discover the divine temples that showcase the rich spiritual heritage of Polavaram').length).toBe(2);
   expect(document.querySelector('.sacred-showcase--temples .sacred-showcase__backdrop-img')).toBeInTheDocument();
-  expect(getCenterTitle()).toBe('Mahakaleshwar Temple');
+  expect(getCenterTitle()).toBe('Sri Someswara Swamy Temple, Kotipalli');
 
   // Next / Previous buttons
   fireEvent.click(screen.getByRole('button', { name: /Next slide/i }));
-  expect(getCenterTitle()).toBe('Ramanayuni Temple');
+  expect(getCenterTitle()).toBe('Sri Neelakanteswara Swamy Temple, Rampa');
 
   fireEvent.click(screen.getByRole('button', { name: /Previous slide/i }));
-  expect(getCenterTitle()).toBe('Mahakaleshwar Temple');
+  expect(getCenterTitle()).toBe('Sri Someswara Swamy Temple, Kotipalli');
 
   // Keyboard navigation
   fireEvent.keyDown(carousel, { key: 'ArrowRight' });
-  expect(getCenterTitle()).toBe('Ramanayuni Temple');
+  expect(getCenterTitle()).toBe('Sri Neelakanteswara Swamy Temple, Rampa');
 
   // Pagination tab selection
   fireEvent.click(screen.getByRole('tab', { name: /Show Annavaram Satyanarayana Swamy Temple/i }));

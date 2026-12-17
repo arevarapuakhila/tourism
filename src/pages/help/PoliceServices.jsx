@@ -7,94 +7,70 @@ const PoliceServices = () => {
   const { destinationId } = useParams();
 
   const allPoliceServices = {
-    munnar: {
-      name: 'Rajahmundry',
+    polavaram: {
+      name: 'Polavaram (Eluru District — Core)',
       services: [
-        { id: 1, station: 'Rajahmundry Central Police Station', address: 'Main Road, Near Bus Stand, Rajahmundry - 533101', phone: '+91 8812 256 100', officer: 'Circle Inspector', jurisdiction: 'Main City Area', available24x7: true },
-        { id: 2, station: 'Godavari Ghat Police Post', address: 'Pushkar Ghat Road, Rajahmundry - 533101', phone: '+91 8812 256 101', officer: 'Sub-Inspector', jurisdiction: 'Godavari River Banks', available24x7: true },
-        { id: 3, station: 'Railway Station Police', address: 'Rajahmundry Railway Station, Platform No.1', phone: '+91 8812 256 102', officer: 'Sub-Inspector', jurisdiction: 'Railway Station', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Complex, Main Road, Rajahmundry', phone: '+91 8812 256 103', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Polavaram Police Station', address: 'Main Road, Polavaram, Eluru District - 534315', phone: '100 / +91 8811 255 100', officer: 'Sub-Inspector', jurisdiction: 'Polavaram Mandal & Project Area', available24x7: true }
       ]
     },
-    thekkady: {
-      name: 'Kakinada',
+    rampachodavaram: {
+      name: 'Rampachodavaram (Polavaram District HQ — Core)',
       services: [
-        { id: 1, station: 'Kakinada Central Police Station', address: 'Main Road, Near Bus Stand, Kakinada', phone: '+91 8842 256 200', officer: 'Circle Inspector', jurisdiction: 'Main City Area', available24x7: true },
-        { id: 2, station: 'Beach Road Police Post', address: 'Beach Road, Near Uppada, Kakinada', phone: '+91 8842 256 201', officer: 'Sub-Inspector', jurisdiction: 'Beach Areas', available24x7: true },
-        { id: 3, station: 'Port Area Police Station', address: 'Port Area, Kakinada', phone: '+91 8842 256 202', officer: 'Sub-Inspector', jurisdiction: 'Port & Harbor', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Information Center, Beach Road, Kakinada', phone: '+91 8842 256 203', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots & Beaches', available24x7: true }
+        { id: 1, station: 'Rampachodavaram Police Station', address: 'Main Road, Rampachodavaram, Polavaram District - 533288', phone: '100 / +91 8864 242 100', officer: 'Circle Inspector', jurisdiction: 'Rampachodavaram & Rampa Belt', available24x7: true }
       ]
     },
-    wayanad: {
-      name: 'Amalapuram',
+    maredumilli: {
+      name: 'Maredumilli (Polavaram District — Core)',
       services: [
-        { id: 1, station: 'Amalapuram Central Police Station', address: 'Main Road, Amalapuram - 533201', phone: '+91 8833 256 300', officer: 'Circle Inspector', jurisdiction: 'Main Town Area', available24x7: true },
-        { id: 2, station: 'Temple Area Police Post', address: 'Temple Road, Amalapuram', phone: '+91 8833 256 301', officer: 'Sub-Inspector', jurisdiction: 'Temple Areas', available24x7: true },
-        { id: 3, station: 'Market Area Police', address: 'Market Yard, Amalapuram', phone: '+91 8833 256 302', officer: 'Sub-Inspector', jurisdiction: 'Market Area', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Office, Market Road, Amalapuram', phone: '+91 8833 256 303', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Maredumilli Police Station', address: 'Maredumilli Main Road, Polavaram District - 533295', phone: '100 / +91 8864 244 100', officer: 'Sub-Inspector', jurisdiction: 'Maredumilli Forest Corridor', available24x7: true }
       ]
     },
-    kumarakom: {
-      name: 'Ramanayuni',
+    devipatnam: {
+      name: 'Devipatnam (Polavaram District — Core)',
       services: [
-        { id: 1, station: 'Ramanayuni Central Police Station', address: 'Main Road, Ramanayuni', phone: '+91 8844 256 400', officer: 'Circle Inspector', jurisdiction: 'Main Town Area', available24x7: true },
-        { id: 2, station: 'Temple Area Police Post', address: 'Temple Entrance Road, Ramanayuni', phone: '+91 8844 256 401', officer: 'Sub-Inspector', jurisdiction: 'Temple Area', available24x7: true },
-        { id: 3, station: 'Lake Side Police', address: 'Lake View Road, Ramanayuni', phone: '+91 8844 256 402', officer: 'Sub-Inspector', jurisdiction: 'Lake & Scenic Areas', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Information Center, Ramanayuni', phone: '+91 8844 256 403', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Devipatnam Police Station', address: 'Devipatnam Mandal Center, Polavaram District - 533354', phone: '100 / +91 8864 245 100', officer: 'Sub-Inspector', jurisdiction: 'Devipatnam & Riverfront Ghats', available24x7: true }
       ]
     },
-    kovalam: {
-      name: 'Peddapuram',
+    rajamahendravaram: {
+      name: 'Rajamahendravaram (East Godavari District — Nearby)',
       services: [
-        { id: 1, station: 'Peddapuram Central Police Station', address: 'Main Road, Peddapuram - 533437', phone: '+91 8878 256 500', officer: 'Circle Inspector', jurisdiction: 'Main Town Area', available24x7: true },
-        { id: 2, station: 'Fort Area Police Post', address: 'Old Fort Road, Peddapuram', phone: '+91 8878 256 501', officer: 'Sub-Inspector', jurisdiction: 'Fort & Heritage Area', available24x7: true },
-        { id: 3, station: 'Market Yard Police', address: 'Market Yard, Peddapuram', phone: '+91 8878 256 502', officer: 'Sub-Inspector', jurisdiction: 'Market Area', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Office, Peddapuram', phone: '+91 8878 256 503', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Rajamahendravaram Central Police Station', address: 'Main Road, Rajamahendravaram, East Godavari District - 533101', phone: '100 / +91 883 244 100', officer: 'Circle Inspector', jurisdiction: 'City & Godavari Ghats', available24x7: true }
       ]
     },
-    bekal: {
-      name: 'Korumam Fort',
+    kadiyam: {
+      name: 'Kadiyam (East Godavari District — Nearby)',
       services: [
-        { id: 1, station: 'Korumam Fort Police Station', address: 'Main Road, Near Fort Entrance, Korumam', phone: '+91 8899 256 600', officer: 'Circle Inspector', jurisdiction: 'Fort Area', available24x7: true },
-        { id: 2, station: 'Fort Entrance Police Post', address: 'Fort Entrance Road, Korumam', phone: '+91 8899 256 601', officer: 'Sub-Inspector', jurisdiction: 'Fort Monument', available24x7: true },
-        { id: 3, station: 'River Bank Police', address: 'River Bank Road, Korumam', phone: '+91 8899 256 602', officer: 'Sub-Inspector', jurisdiction: 'River Banks', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Information Center, Korumam', phone: '+91 8899 256 603', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Kadiyam Police Station', address: 'Main Village Road, Kadiyam, East Godavari District - 533126', phone: '100 / +91 883 245 100', officer: 'Sub-Inspector', jurisdiction: 'Kadiyam Mandal', available24x7: true }
       ]
     },
-    athirappilly: {
-      name: 'Pithampur',
+    kakinada: {
+      name: 'Kakinada (Kakinada District — Regional)',
       services: [
-        { id: 1, station: 'Pithampur Central Police Station', address: 'Town Center, Pithampur', phone: '+91 8810 256 700', officer: 'Circle Inspector', jurisdiction: 'Main Town', available24x7: true },
-        { id: 2, station: 'Forest Edge Police Post', address: 'Forest Road, Pithampur', phone: '+91 8810 256 701', officer: 'Sub-Inspector', jurisdiction: 'Forest Area', available24x7: true },
-        { id: 3, station: 'Market Square Police', address: 'Market Square, Pithampur', phone: '+91 8810 256 702', officer: 'Sub-Inspector', jurisdiction: 'Market Area', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Office, Pithampur', phone: '+91 8810 256 703', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Kakinada Central Police Station', address: 'Main Road, Kakinada - 533001', phone: '100 / +91 884 236 100', officer: 'Circle Inspector', jurisdiction: 'Kakinada City & Coast', available24x7: true }
       ]
     },
-    thattekkad: {
-      name: 'Kadiyam',
+    amalapuram: {
+      name: 'Amalapuram (Konaseema District — Regional)',
       services: [
-        { id: 1, station: 'Kadiyam Central Police Station', address: 'Main Village Road, Kadiyam', phone: '+91 8821 256 800', officer: 'Circle Inspector', jurisdiction: 'Main Village', available24x7: true },
-        { id: 2, station: 'Nursery Area Police Post', address: 'Plant Nursery Road, Kadiyam', phone: '+91 8821 256 801', officer: 'Sub-Inspector', jurisdiction: 'Nursery Area', available24x7: true },
-        { id: 3, station: 'Lake Banks Police', address: 'Lake View Road, Kadiyam', phone: '+91 8821 256 802', officer: 'Sub-Inspector', jurisdiction: 'Lake Area', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Information Center, Kadiyam', phone: '+91 8821 256 803', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Amalapuram Police Station', address: 'Main Road, Amalapuram, Konaseema District - 533201', phone: '100 / +91 8856 232 100', officer: 'Circle Inspector', jurisdiction: 'Amalapuram Town', available24x7: true }
       ]
     },
-    kavvayi: {
-      name: 'Kotipalli River Islands',
+    peddapuram: {
+      name: 'Peddapuram (Kakinada District — Regional)',
       services: [
-        { id: 1, station: 'Kotipalli Central Police Station', address: 'Main Road, Kotipalli', phone: '+91 8855 256 900', officer: 'Circle Inspector', jurisdiction: 'Main Village', available24x7: true },
-        { id: 2, station: 'Jetty Area Police Post', address: 'Jetty Road, Kotipalli', phone: '+91 8855 256 901', officer: 'Sub-Inspector', jurisdiction: 'Jetty Area', available24x7: true },
-        { id: 3, station: 'Island Access Police', address: 'Ferry Point, Kotipalli', phone: '+91 8855 256 902', officer: 'Sub-Inspector', jurisdiction: 'Island Access', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Office, Kotipalli', phone: '+91 8855 256 903', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Peddapuram Police Station', address: 'Main Road, Peddapuram - 533437', phone: '100 / +91 8852 241 100', officer: 'Circle Inspector', jurisdiction: 'Peddapuram Town', available24x7: true }
       ]
     },
-    vagamon: {
-      name: 'Gurunandan',
+    kotipalli: {
+      name: 'Kotipalli (Konaseema District — Regional)',
       services: [
-        { id: 1, station: 'Gurunandan Central Police Station', address: 'Temple Complex Road, Gurunandan', phone: '+91 8866 256 100', officer: 'Circle Inspector', jurisdiction: 'Temple Area', available24x7: true },
-        { id: 2, station: 'Hill View Police Post', address: 'Hill View Road, Gurunandan', phone: '+91 8866 256 101', officer: 'Sub-Inspector', jurisdiction: 'Hill Areas', available24x7: true },
-        { id: 3, station: 'Pilgrimage Police', address: 'Temple Steps, Gurunandan', phone: '+91 8866 256 102', officer: 'Sub-Inspector', jurisdiction: 'Temple Steps', available24x7: true },
-        { id: 4, station: 'Tourist Police Unit', address: 'Tourist Information Center, Gurunandan', phone: '+91 8866 256 103', officer: 'Tourist Police Officer', jurisdiction: 'Tourist Spots', available24x7: true }
+        { id: 1, station: 'Kotipalli Police Outpost', address: 'Kotipalli Road, Konaseema District - 533230', phone: '100', officer: 'Sub-Inspector', jurisdiction: 'Kotipalli Temple & Ferry', available24x7: true }
+      ]
+    },
+    pithapuram: {
+      name: 'Pithapuram (Kakinada District — Regional)',
+      services: [
+        { id: 1, station: 'Pithapuram Police Station', address: 'Main Road, Pithapuram, Kakinada District - 533450', phone: '100 / +91 8869 251 100', officer: 'Circle Inspector', jurisdiction: 'Pithapuram Town', available24x7: true }
       ]
     }
   };
@@ -112,7 +88,7 @@ const PoliceServices = () => {
           </div>
         </section>
         <div className="service-detail-content" style={{ textAlign: 'center' }}>
-          <Link to="/services/munnar" className="service-detail-btn">‹ Back to Services</Link>
+          <Link to="/services/polavaram" className="service-detail-btn">‹ Back to Services</Link>
         </div>
       </div>
     );

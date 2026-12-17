@@ -1,56 +1,62 @@
 import { useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PhotoFeatureCard from '../components/PhotoFeatureCard';
+import godavariGorgeImg from '../assets/images/dest_papi_hills.jpg';
+import rampaTempleImg from '../assets/images/explore-rampa-waterfall.jpg';
+import prabhalaTeerthamImg from '../assets/images/culture-prabhala-teertham.png';
+import churchesFallbackImg from '../assets/images/churches-background.jpeg';
+import masjidsFallbackImg from '../assets/images/masjids-background.jpeg';
+import saraswatiGhatImg from '../assets/images/saraswati-ghat.png';
 import './ReligionPage.css';
-// Main spiritual journey items
+// Main spiritual journey items across Polavaram District & Nearby Godavari Circuit
 const spiritualJourneyItems = [
   {
-    id: 'sabarimala',
-    heading: 'Sabarimala',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/sabarimala-1733907419_763f7221b767262801c3.webp',
-    alt: 'Sabarimala',
-    description: 'The Sabarimala Sree Dharma Sastha Temple is dedicated to Lord Ayyappa. Situated atop a hillock, the temple is surrounded by mountains and dense forests. It is one of the largest annual pilgrimage sites in the world.',
-    link: '#'
+    id: 'godavari-river-shrines',
+    heading: 'Sacred River & Forest Shrines',
+    image: godavariGorgeImg,
+    alt: 'Godavari River Gorge and shrines',
+    description: 'Centuries-old riverside and forest shrines such as Gandi Pochamma Temple (Devipatnam) and Pattiseema (Polavaram Mandal) along the sacred Godavari.',
+    link: '/spirituality/temples'
   },
   {
-    id: 'christianity-in-polavaram',
-    heading: 'Christianity in Polavaram',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/christianity-in-polavaram-1720768586_853cfd2e33356bd8070c.webp',
-    alt: 'Christianity',
-    description: 'Christianity is the third-most practised religion in Polavaram, accounting for 18% of the population according to the Indian census. Although a minority, the Christian population of Polavaram is proportionally much larger than that of India as a whole.',
-    link: '#'
+    id: 'rampa-shiva-traditions',
+    heading: 'Rampa Neelakanteswara Traditions',
+    image: rampaTempleImg,
+    alt: 'Sri Neelakanteswara Swamy Temple at Rampa',
+    description: 'Ancient Shaivite heritage beside Rampa Waterfalls in Rampachodavaram (Polavaram District), renowned for Maha Shivaratri tribal celebrations.',
+    link: '/destination-page/32'
   },
   {
-    id: 'judaism-in-polavaram',
-    heading: 'Judaism in Polavaram',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/judaism-in-polavaram-1720768601_35df04f5d6c3cfffb3d5.webp',
-    alt: 'Judaism',
-    description: 'The history of the first Jewish diaspora in Polavaram or Polavaram\'s exposure to Judaism or, to put it even more differently, the story of the granting of asylum to the Jews in Polavaram is a long and interesting one.',
-    link: '#'
+    id: 'godavari-temples-circuit',
+    heading: 'Nearby Godavari & Delta Temples',
+    image: saraswatiGhatImg,
+    alt: 'Godavari river ghats and regional temples',
+    description: 'Historic pilgrimage sites in neighboring East Godavari, Kakinada, and Konaseema districts including Annavaram, Draksharamam, and Kotipalli.',
+    link: '/spirituality/temples'
   },
   {
-    id: 'temples-of-polavaram',
-    heading: 'Temples of Polavaram',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/temples-of-polavaram-1720718357_d2cca15e105d18523a72.webp',
-    alt: 'Temples',
-    description: 'Here we have curated a set of architecturally unique and iconic temples in Polavaram. Discover 100 of the state\'s temples that are famed for their extraordinary construction and architectural brilliance',
-    link: '#'
+    id: 'regional-festive-processions',
+    heading: 'Prabhala Teertham & Sankranti',
+    image: prabhalaTeerthamImg,
+    alt: 'Prabhala Teertham processions',
+    description: 'Vibrant village processions and seasonal temple utsavalu celebrated across the Godavari basin every winter and spring.',
+    link: '/events'
   },
   {
-    id: 'padayani-festivals',
-    heading: 'Padayani Festivals',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/padayani-festivals-1720718618_b4fab02fd35f8a6766da.webp',
-    alt: 'Padayani',
-    description: 'An art form which is a unique blend of life and myths, Padayani provides a multifaceted view of the cultural richness and unity of the people.',
-    link: '#'
+    id: 'christianity-godavari',
+    heading: 'Christian Heritage (Godavari Gateway)',
+    image: churchesFallbackImg,
+    alt: 'Historic Lutheran churches in Rajamahendravaram',
+    description: 'Historic Lutheran congregations and cathedrals centered around Rajamahendravaram in East Godavari District (Nearby Gateway Circuit).',
+    link: '/spirituality/churches'
   },
   {
-    id: 'theyyam-calendar',
-    heading: 'Theyyam Calendar',
-    image: 'https://www.polavaramtourism.org/ktadmin/img/pages/mobile/theyyam-calendar-1720718632_4bd373db27894a0a8868.webp',
-    alt: 'Theyyam',
-    description: 'A traditional art form which is more than eight centuries old, Theyyam is one of the most spectacular of the ritual arts forms of Northern Polavaram.',
-    link: '#'
+    id: 'islamic-heritage-godavari',
+    heading: 'Masjids of the Godavari Belt',
+    image: masjidsFallbackImg,
+    alt: 'Mosques along the Godavari gateway corridor',
+    description: 'Long-standing mosques such as Pedda Masjid in Rajamahendravaram serving worshippers across the East Godavari gateway corridor.',
+    link: '/spirituality/masjids'
   }
 ];
 
@@ -106,12 +112,11 @@ const ReligionPage = () => {
   return (
     <div className="religion-page">
       <Helmet>
-        <title>Polavaram | Spiritual Journey | Religion</title>
-        <meta name="description" content="Polavaram, often hailed as Land of Riches, is a vibrant mosaic of diverse religions and cultures. This page offers a glimpse into the rich spiritual heritage of this enchanting state." />
-        <meta name="keywords" content="christianity, padayani, islam, judaism, temples, theyyam calendar, polavaram, religious heritage" />
-        <meta property="og:title" content="Polavaram | Spiritual Journey | Religion" />
-        <meta property="og:description" content="Polavaram, often hailed as Land of Riches, is a vibrant mosaic of diverse religions and cultures." />
-        <meta property="og:image" content="https://www.polavaramtourism.org/ktadmin/img/pages/share/polavarams-spiritual-journey-1747234812_083514bf5483a4c8735d.webp" />
+        <title>Polavaram | Spiritual Journey &amp; Godavari Heritage</title>
+        <meta name="description" content="Explore the sacred river shrines of Polavaram District alongside nearby Godavari heritage temples, churches, and mosques in Andhra Pradesh." />
+        <meta name="keywords" content="polavaram temples, gandi pochamma, rampa temple, pattiseema, godavari heritage, andhra pradesh" />
+        <meta property="og:title" content="Polavaram | Spiritual Journey & Godavari Heritage" />
+        <meta property="og:description" content="Explore the spiritual heritage of Polavaram District and the surrounding Godavari circuit." />
       </Helmet>
 
       {/* Hero Section */}
@@ -119,7 +124,7 @@ const ReligionPage = () => {
         <div className="container">
           <div className="hero-content">
             <h1 className="fade-in">Polavaram's Spiritual Journey</h1>
-            <p className="fade-in">Discover the grandeur of Polavaram's ancient temples, delve into the mesmerizing world of Padayani, explore the legacy of Christianity and Judaism, and immerse yourself in the vibrant rituals of Theyyam.</p>
+            <p className="fade-in">Explore sacred river shrines, Eastern Ghats forest temples in Polavaram District, and historic places of worship across the surrounding Godavari circuit.</p>
           </div>
         </div>
       </section>
@@ -127,7 +132,7 @@ const ReligionPage = () => {
       {/* Description Section */}
       <section className="religion-description">
         <div className="container">
-          <p className="fade-in">Polavaram, often hailed as "Land of Riches," is a vibrant mosaic of diverse religions and cultures. This page offers a glimpse into the rich spiritual heritage of this enchanting state. Discover the grandeur of Polavaram's ancient temples, delve into the mesmerizing world of Padayani, explore the legacy of Christianity and Judaism, and immerse yourself in the vibrant rituals of Theyyam.</p>
+          <p className="fade-in">From riverside goddess shrines in Devipatnam and forest Shiva temples near Rampachodavaram to the historic temples, churches, and mosques of neighboring East Godavari, Kakinada, and Konaseema districts, the Godavari belt preserves centuries of living spiritual heritage.</p>
         </div>
       </section>
 
@@ -159,7 +164,7 @@ const ReligionPage = () => {
               textAlign: 'center'
             }}>
               <h4 style={{ fontFamily: 'var(--kt-fonts-heading)', fontSize: '1.25rem', marginBottom: '1rem', color: 'var(--kt-colors-black)' }}>Cultural Festivals</h4>
-              <p style={{ color: 'var(--kt-colors-russian-100)', lineHeight: '1.6' }}>Witness vibrant festivals like Theyyam and Padayani that showcase the living traditions of Polavaram.</p>
+              <p style={{ color: 'var(--kt-colors-russian-100)', lineHeight: '1.6' }}>Experience seasonal celebrations such as Maha Shivaratri fairs at Rampa, Kartika Masam deepotsavams, and Godavari Pushkaralu.</p>
             </div>
             <div className="highlight-card fade-in" style={{ 
               background: 'white', 
@@ -169,7 +174,7 @@ const ReligionPage = () => {
               textAlign: 'center'
             }}>
               <h4 style={{ fontFamily: 'var(--kt-fonts-heading)', fontSize: '1.25rem', marginBottom: '1rem', color: 'var(--kt-colors-black)' }}>Interfaith Harmony</h4>
-              <p style={{ color: 'var(--kt-colors-russian-100)', lineHeight: '1.6' }}>Experience the unique coexistence of temples, churches, mosques, and synagogues in perfect harmony.</p>
+              <p style={{ color: 'var(--kt-colors-russian-100)', lineHeight: '1.6' }}>Discover peaceful temples, churches, and mosques welcoming visitors across the Godavari gateway corridor.</p>
             </div>
           </div>
         </div>

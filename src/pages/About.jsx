@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mail, MapPin, Phone } from 'lucide-react';
+import polavaramDamImage from '../assets/images/polavaram-dam.jpg';
 
 const About = () => {
   return (
@@ -18,7 +19,7 @@ const About = () => {
         }}>
           <div>
             <img
-              src="https://www.polavaramtourism.org/ktadmin/img/pages/large-desktop/polavaram-tourism-1706954189_84294aa1d4d0ce186acc.webp"
+              src={polavaramDamImage}
               alt="Polavaram Tourism"
               decoding="async"
               style={{
@@ -67,7 +68,7 @@ const About = () => {
               </div>
               <div className="pt-meta-row">
                 <Mail size={16} strokeWidth={2} color="#111111" aria-hidden="true" />
-                <span>Email: <a href="mailto:info@polavaramtourism.org" style={{ color: '#111111', fontWeight: '600', textDecoration: 'none' }}>info@polavaramtourism.org</a></span>
+                <span>Email: <a href="mailto:info@polavaramtourism.com" style={{ color: '#111111', fontWeight: '600', textDecoration: 'none' }}>info@polavaramtourism.com</a></span>
               </div>
             </div>
           </div>

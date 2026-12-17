@@ -5,84 +5,60 @@ import '../ServiceDetail.css';
 
 const AllTourGuides = () => {
   const allGuides = {
-    munnar: {
-      place: 'Rajahmundry',
+    polavaram: {
+      place: 'Polavaram (Eluru District — Core)',
       guides: [
-        { id: 1, name: 'Rajesh Kumar', phone: '+91 98765 43201', experience: '8 years', specialty: 'Heritage & Temple Tours' },
-        { id: 2, name: 'Suresh Babu', phone: '+91 98765 43202', experience: '5 years', specialty: 'River & Beach Tours' },
-        { id: 3, name: 'Venkat Rao', phone: '+91 98765 43203', experience: '10 years', specialty: 'Wildlife & Nature' }
+        { id: 1, name: 'K. Satyanarayana', phone: '+91 98765 43101', experience: '8 years', specialty: 'Polavaram Project & Pattiseema Tours' },
+        { id: 2, name: 'P. Ramesh Babu', phone: '+91 98765 43102', experience: '6 years', specialty: 'Godavari Boat Corridor' }
       ]
     },
-    thekkady: {
-      place: 'Kakinada',
+    rampachodavaram: {
+      place: 'Rampachodavaram (Polavaram District HQ — Core)',
       guides: [
-        { id: 1, name: 'K. Srinivas', phone: '+91 98765 43211', experience: '9 years', specialty: 'Beach Tours' },
-        { id: 2, name: 'R. Nageswarao', phone: '+91 98765 43212', experience: '4 years', specialty: 'Port Tours' },
-        { id: 3, name: 'P. Ramesh', phone: '+91 98765 43213', experience: '11 years', specialty: 'Historical Tours' }
+        { id: 1, name: 'M. Srinivasulu', phone: '+91 98765 43111', experience: '10 years', specialty: 'Rampa Waterfalls & Bhupathipalem' },
+        { id: 2, name: 'K. Gopala Rao', phone: '+91 98765 43112', experience: '7 years', specialty: 'Agency Heritage & Trails' }
       ]
     },
-    wayanad: {
-      place: 'Amalapuram',
+    maredumilli: {
+      place: 'Maredumilli (Polavaram District — Core)',
       guides: [
-        { id: 1, name: 'S. Ravi Teja', phone: '+91 98765 43221', experience: '7 years', specialty: 'Market Tours' },
-        { id: 2, name: 'D. Venkat Rao', phone: '+91 98765 43222', experience: '3 years', specialty: 'Temple Tours' },
-        { id: 3, name: 'K. Padma', phone: '+91 98765 43223', experience: '9 years', specialty: 'Village Tours' }
+        { id: 1, name: 'R. Nageswarao', phone: '+91 98765 43121', experience: '9 years', specialty: 'Amruthadhara & Jalatarangini Falls' },
+        { id: 2, name: 'D. Phani Kumar', phone: '+91 98765 43122', experience: '5 years', specialty: 'Gudisa & Vanavihari Eco-Tours' }
       ]
     },
-    kumarakom: {
-      place: 'Ramanayuni',
+    devipatnam: {
+      place: 'Devipatnam (Polavaram District — Core)',
       guides: [
-        { id: 1, name: 'P. Vara Prasad', phone: '+91 98765 43231', experience: '10 years', specialty: 'Temple Tours' },
-        { id: 2, name: 'K. Srinivasa Rao', phone: '+91 98765 43232', experience: '4 years', specialty: 'Village Tours' },
-        { id: 3, name: 'D. Satyanarayana', phone: '+91 98765 43233', experience: '8 years', specialty: 'Lake Tours' }
+        { id: 1, name: 'B. Krishna Murthy', phone: '+91 98765 43131', experience: '10 years', specialty: 'Gandi Pochamma & Papikondalu Gorge' },
+        { id: 2, name: 'T. Vara Lakshmi', phone: '+91 98765 43132', experience: '6 years', specialty: 'Riverfront & Village Heritage' }
       ]
     },
-    kovalam: {
-      place: 'Peddapuram',
+    rajamahendravaram: {
+      place: 'Rajamahendravaram (East Godavari — Nearby)',
       guides: [
-        { id: 1, name: 'L. Narasimha', phone: '+91 98765 43241', experience: '9 years', specialty: 'Fort Tours' },
-        { id: 2, name: 'G. Madhu Babu', phone: '+91 98765 43242', experience: '3 years', specialty: 'Market Tours' },
-        { id: 3, name: 'P. Ramesh Babu', phone: '+91 98765 43243', experience: '11 years', specialty: 'Village Tours' }
+        { id: 1, name: 'Rajesh Kumar', phone: '+91 98765 43201', experience: '8 years', specialty: 'Godavari Ghats & Heritage' },
+        { id: 2, name: 'Venkat Rao', phone: '+91 98765 43203', experience: '10 years', specialty: 'Papikondalu Launch Gateway' }
       ]
     },
-    bekal: {
-      place: 'Korumam Fort',
+    kadiyam: {
+      place: 'Kadiyam (East Godavari — Nearby)',
       guides: [
-        { id: 1, name: 'B. Krishna Murthy', phone: '+91 98765 43251', experience: '10 years', specialty: 'Fort Tours' },
-        { id: 2, name: 'C. Siva Kumar', phone: '+91 98765 43252', experience: '4 years', specialty: 'Village Tours' },
-        { id: 3, name: 'T. Vara Lakshmi', phone: '+91 98765 43253', experience: '8 years', specialty: 'River Tours' }
+        { id: 1, name: 'S. Rama Devi', phone: '+91 98765 43271', experience: '8 years', specialty: 'Nursery & Horticulture Tours' },
+        { id: 2, name: 'P. Nagendra', phone: '+91 98765 43272', experience: '4 years', specialty: 'Flower Festival Guides' }
       ]
     },
-    athirappilly: {
-      place: 'Pithampur',
+    kakinada: {
+      place: 'Kakinada (Kakinada District — Regional)',
       guides: [
-        { id: 1, name: 'K. Gopala Rao', phone: '+91 98765 43261', experience: '9 years', specialty: 'Waterfall Tours' },
-        { id: 2, name: 'D. Phani Kumar', phone: '+91 98765 43262', experience: '3 years', specialty: 'Forest Tours' },
-        { id: 3, name: 'M. Srinivasulu', phone: '+91 98765 43263', experience: '11 years', specialty: 'Market Tours' }
+        { id: 1, name: 'K. Srinivas', phone: '+91 98765 43211', experience: '9 years', specialty: 'Coringa Mangrove & Coast' },
+        { id: 2, name: 'P. Ramesh', phone: '+91 98765 43213', experience: '11 years', specialty: 'Regional Heritage Tours' }
       ]
     },
-    thattekkad: {
-      place: 'Kadiyam',
+    amalapuram: {
+      place: 'Amalapuram (Konaseema District — Regional)',
       guides: [
-        { id: 1, name: 'S. Rama Devi', phone: '+91 98765 43271', experience: '8 years', specialty: 'Bird Watching Tours' },
-        { id: 2, name: 'P. Nagendra', phone: '+91 98765 43272', experience: '4 years', specialty: 'Nursery Tours' },
-        { id: 3, name: 'K. Surya Prakash', phone: '+91 98765 43273', experience: '10 years', specialty: 'Lake Tours' }
-      ]
-    },
-    kavvayi: {
-      place: 'Kotipalli River Islands',
-      guides: [
-        { id: 1, name: 'D. Satyanarayana', phone: '+91 98765 43281', experience: '9 years', specialty: 'River Tours' },
-        { id: 2, name: 'A. Siva Prasad', phone: '+91 98765 43282', experience: '3 years', specialty: 'Island Tours' },
-        { id: 3, name: 'P. Subba Rao', phone: '+91 98765 43283', experience: '11 years', specialty: 'Ferry Tours' }
-      ]
-    },
-    vagamon: {
-      place: 'Gurunandan',
-      guides: [
-        { id: 1, name: 'G. Nageswar Rao', phone: '+91 98765 43291', experience: '10 years', specialty: 'Hill Tours' },
-        { id: 2, name: 'B. Venkatesh', phone: '+91 98765 43292', experience: '4 years', specialty: 'Temple Tours' },
-        { id: 3, name: 'K. Siva Sankar', phone: '+91 98765 43293', experience: '8 years', specialty: 'Meadow Tours' }
+        { id: 1, name: 'S. Ravi Teja', phone: '+91 98765 43221', experience: '7 years', specialty: 'Konaseema Delta & Temples' },
+        { id: 2, name: 'K. Padma', phone: '+91 98765 43223', experience: '9 years', specialty: 'Village & Artisanal Circuits' }
       ]
     }
   };

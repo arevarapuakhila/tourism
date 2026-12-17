@@ -36,6 +36,7 @@ test('DestinationDetail renders balanced Quick Info, preview photos, and opens g
   expect(screen.getByRole('heading', { level: 1, name: /Papi Hills \(Papikondalu\)/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: /Visitor Quick Information/i })).toBeInTheDocument();
   expect(screen.getByText(/October to February/i)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: /Things to Experience/i })).toBeInTheDocument();
 
   // Click preview highlight photo under the heading to open lightbox
   const previewBtn = screen.getByRole('button', { name: /Open Papi Hills \(Papikondalu\) highlight photo 1/i });
@@ -91,6 +92,96 @@ test('Papi Hills displays three balanced homepage-style nearby destination cards
     'href',
     '/nearby-destination/maredumilli-forests'
   );
+});
+
+test('Papi Hills hospitality section filters Resorts, Homestays and Restaurants', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/papi-hills']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  expect(container.querySelector('.hospitality-premium')).toBeInTheDocument();
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(6);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Resort' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Homestay' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Restaurant' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'All stays & dining' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(6);
+});
+
+test('Amruthadhara hospitality section uses only forest- and Maredumilli-area categories', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/amruthadhara-waterfalls']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const section = container.querySelector('.hospitality-premium--forest');
+  expect(section).toBeInTheDocument();
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(5);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Resort' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Homestay' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Restaurant' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Budget Stay' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+  expect(screen.getByRole('heading', { level: 3, name: 'Maredumilli Forest Rest House' })).toBeInTheDocument();
+});
+
+test('Maredumilli Forests hospitality section uses eco-resort, bamboo hut and stay categories', () => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={['/destination/maredumilli-forests']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination/:id" element={<DestinationDetail />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  expect(container.querySelector('.hospitality-premium--eco')).toBeInTheDocument();
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(6);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Eco Resort' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Bamboo Hut' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Homestay' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Restaurant' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Budget Stay' }));
+  expect(container.querySelectorAll('.hospitality-premium__card')).toHaveLength(1);
+  expect(screen.getByRole('heading', { level: 3, name: 'Maredumilli Forest Rest House' })).toBeInTheDocument();
 });
 
 test('Amruthadhara Waterfalls displays three balanced homepage-style nearby destination cards', () => {

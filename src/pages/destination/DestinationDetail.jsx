@@ -4,6 +4,8 @@ import { Ambulance, ArrowRight, Bus, Camera, Car, ChevronRight, Flame, MapPin, P
 import { destinations } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import BannerButterflies, { BUTTERFLY_DESTINATION_IDS } from '../../components/BannerButterflies';
+import HospitalitySection from '../../components/HospitalitySection';
+import { getDestinationHospitality } from '../../data/destinationHospitality';
 import './DestinationDetail.css';
 
 const getNearbyDestinationPath = (nearbyDest) => {
@@ -63,7 +65,14 @@ const DestinationDetail = () => {
     quickInfo: dest.quickInfo || {},
     howToReach: dest.howToReach || {},
     nearbyDestinations: dest.nearbyDestinations || [],
-    hospitalityServices: dest.hospitalityServices || { categories: [], items: [] },
+    hospitalityServices: (() => {
+      if (dest.hospitalityServices?.items?.length) return dest.hospitalityServices;
+      const fallback = getDestinationHospitality(dest.location);
+      return {
+        categories: ['Stay', 'Dining', 'Local Support'],
+        items: fallback.items
+      };
+    })(),
     topLinks: dest.topLinks || []
   };
 
@@ -128,6 +137,19 @@ const DestinationDetail = () => {
                     <div key={key} className="dest-quick-info-item">
                       <span className="dest-quick-info-label">{label}</span>
                       <span className="dest-quick-info-value">{destData.quickInfo[key]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {dest.attractions?.length > 0 && (
+              <div className="dest-quick-info-card" style={{ marginTop: '1rem' }}>
+                <h3 className="dest-quick-info-title">Things to Experience</h3>
+                <div className="dest-attractions-list">
+                  {dest.attractions.map((attraction, index) => (
+                    <div key={index} className="dest-quick-info-item">
+                      <span className="dest-quick-info-value">{attraction}</span>
                     </div>
                   ))}
                 </div>
@@ -417,7 +439,27 @@ const DestinationDetail = () => {
         )}
 
         {/* Hospitality Services */}
-        {destData.hospitalityServices.items.length > 0 && (
+        {id === 'papi-hills' ? (
+          <HospitalitySection
+            destinationName={dest.heading}
+            categories={destData.hospitalityServices.categories}
+            items={destData.hospitalityServices.items}
+          />
+        ) : id === 'amruthadhara-waterfalls' ? (
+          <HospitalitySection
+            destinationName={dest.heading}
+            categories={destData.hospitalityServices.categories}
+            items={destData.hospitalityServices.items}
+            theme="forest"
+          />
+        ) : id === 'maredumilli-forests' ? (
+          <HospitalitySection
+            destinationName={dest.heading}
+            categories={destData.hospitalityServices.categories}
+            items={destData.hospitalityServices.items}
+            theme="eco"
+          />
+        ) : destData.hospitalityServices.items.length > 0 && (
           <div id="hospitality" style={{ marginBottom: '1rem' }}>
             <h2 className="dest-section-heading">Hospitality Services</h2>
             <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.5rem' }}>Here's a wide range of accredited hospitality services available in {dest.heading}.</p>
@@ -430,6 +472,7 @@ const DestinationDetail = () => {
               {destData.hospitalityServices.items.map((item, index) => (
                 <PhotoFeatureCard
                   key={index}
+                  to={item.id ? `/hospitality/${item.id}` : '/living-facilities'}
                   image={item.image}
                   title={item.title}
                   description={item.description || `Accredited hospitality option near ${dest.heading}`}

@@ -2,17 +2,17 @@ import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
 import PhotoFeatureCard from './PhotoFeatureCard';
 import spiritualityFloralBg from '../assets/images/spirituality-floral-bg.jpg';
-import exploreMahakaleshwarTemple from '../assets/images/explore-kotipalli-temple.jpg';
-import exploreRamanayuniTemple from '../assets/images/explore-ramanayuni-temple.jpg';
+import exploreKotipalliTemple from '../assets/images/explore-kotipalli-temple.jpg';
+import exploreRampaTemple from '../assets/images/explore-rampa-waterfall.jpg';
 import exploreKorukondaTemple from '../assets/images/explore-korukonda-temple.jpg';
 import exploreKakindaRamalayam from '../assets/images/explore-kakinda-ramalayam.jpg';
 
 const Spirituality = ({ id }) => {
   const spiritualityItems = [
-    { title: 'Mahakaleshwar Temple', image: exploreMahakaleshwarTemple, description: 'Ancient temple by the river banks', link: '/destination-page/31' },
-    { title: 'Ramanayuni Temple', image: exploreRamanayuniTemple, description: 'Sacred shrine with rich heritage', link: '/destination-page/32' },
-    { title: 'Korukonda Temple', image: exploreKorukondaTemple, description: 'Hilltop temple with panoramic views', link: '/destination-page/33' },
-    { title: 'Mamidada Ramalayam', image: exploreKakindaRamalayam, description: 'Divine temple dedicated to Lord Rama', link: '/destination-page/34' }
+    { title: 'Sri Someswara Swamy Temple, Kotipalli', image: exploreKotipalliTemple, description: 'Ancient riverfront Shiva shrine in Dr. B.R. Ambedkar Konaseema District (Regional Circuit)', link: '/destination-page/31' },
+    { title: 'Sri Neelakanteswara Swamy Temple, Rampa', image: exploreRampaTemple, description: 'Sacred Shiva shrine near Rampa Falls, Rampachodavaram (Polavaram District)', link: '/destination-page/32' },
+    { title: 'Korukonda Temple', image: exploreKorukondaTemple, description: 'Hilltop temple in East Godavari District (Nearby Circuit)', link: '/destination-page/33' },
+    { title: 'Mamidada Ramalayam', image: exploreKakindaRamalayam, description: 'Traditional Rama temple in Kakinada District (Regional Circuit)', link: '/destination-page/34' }
   ];
 
   return (

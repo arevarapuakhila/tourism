@@ -1,6 +1,22 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
+import artKuchipudi from '../../assets/images/art-kuchipudi.jpg';
+import artFolkDance from '../../assets/images/art-folk-dance.jpg';
+import artMusic from '../../assets/images/art-music.jpg';
+import artPuppetry from '../../assets/images/art-puppetry.jpg';
+import responsiblePottery from '../../assets/images/responsible-pottery.jpg';
+import cuisinePesarattu from '../../assets/images/cuisine-pesarattu.jpg';
+import memoriesRiverCruise from '../../assets/images/memories-river c-ruise.jpg';
+import memoriesCuisine from '../../assets/images/memories-cuisine.jpg';
+import cuisineKakinadaKaja from '../../assets/images/cuisine-kakinada-kaja.jpg';
+import ecoWildlife from '../../assets/images/eco-wildlife.jpg';
+import memoriesTrekking from '../../assets/images/memories-trekking-hq.jpg';
+import cuisineRichDishes from '../../assets/images/cuisine-rich-dishes.jpg';
+import cuisineSnacks from '../../assets/images/cuisine-snacks.jpg';
+import cuisineSpices from '../../assets/images/cuisine-spices.jpg';
+import responsibleCoconut from '../../assets/images/responsible-coconut.jpg';
+import responsibleFishing from '../../assets/images/responsible-fishing.webp';
 import './ExperienceDetail.css';
 
 const whereToExperience = {
@@ -56,9 +72,9 @@ const ExperienceDetail = () => {
       duration: '2-3 hours',
       location: 'Rajahmundry, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1594751566205-61a0a3b2c6d4?w=800',
-        'https://images.unsplash.com/photo-1518495978162-3e7a0b20f52b?w=800',
-        'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800'
+        artKuchipudi,
+        artFolkDance,
+        artMusic
       ]
     },
     'artforms-1': {
@@ -71,9 +87,9 @@ const ExperienceDetail = () => {
       duration: '1-2 hours',
       location: 'Kakinada, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1578922746465-d99e9f4aa655?w=800',
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
-        'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800'
+        artFolkDance,
+        memoriesTrekking,
+        ecoWildlife
       ]
     },
     'artforms-2': {
@@ -86,9 +102,8 @@ const ExperienceDetail = () => {
       duration: '2-3 hours',
       location: 'Amalapuram, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
-        'https://images.unsplash.com/photo-1519046904884-53103b34b689?w=800',
-        'https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=800'
+        artMusic,
+        artKuchipudi
       ]
     },
     'artforms-3': {
@@ -101,9 +116,9 @@ const ExperienceDetail = () => {
       duration: '1-1.5 hours',
       location: 'Yanam, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1549366021-9f761d450616?w=800',
-        'https://images.unsplash.com/photo-1575550959106-43697dc5c2f3?w=800',
-        'https://images.unsplash.com/photo-1504173010664-32509aeebb62?w=800'
+        artPuppetry,
+        artFolkDance,
+        artKuchipudi
       ]
     },
     'artforms-4': {
@@ -114,11 +129,11 @@ const ExperienceDetail = () => {
       ],
       bestTime: 'All year round',
       duration: '2-4 hours',
-      location: 'Korumam, Polavaram',
+      location: 'Maredumilli and Rampachodavaram, Polavaram District',
       gallery: [
-        'https://images.unsplash.com/photo-1578655544558-ba6fbfd9b3d9?w=800',
-        'https://images.unsplash.com/photo-1520013415900-f2453a6e6b88?w=800',
-        'https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=800'
+        responsiblePottery,
+        artFolkDance,
+        artPuppetry
       ]
     },
     'cuisine-0': {
@@ -131,9 +146,9 @@ const ExperienceDetail = () => {
       duration: '1-2 hours',
       location: 'Peddapuram, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1559825481-12a05cc00344?w=800',
-        'https://images.unsplash.com/photo-1504006833117-8886a355efbf?w=800',
-        'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800'
+        responsibleFishing,
+        cuisineRichDishes,
+        memoriesRiverCruise
       ]
     },
     'cuisine-1': {
@@ -146,9 +161,9 @@ const ExperienceDetail = () => {
       duration: '1 hour',
       location: 'Rajahmundry, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1517384087698-da6db378eb1a?w=800',
-        'https://images.unsplash.com/photo-1494783367193-149034c05e8f?w=800',
-        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800'
+        cuisinePesarattu,
+        cuisineRichDishes,
+        memoriesCuisine
       ]
     },
     'cuisine-2': {
@@ -161,9 +176,9 @@ const ExperienceDetail = () => {
       duration: '30 minutes',
       location: 'Kakinada, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800',
-        'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800',
-        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800'
+        cuisineSnacks,
+        cuisineKakinadaKaja,
+        cuisinePesarattu
       ]
     },
     'cuisine-3': {
@@ -176,9 +191,9 @@ const ExperienceDetail = () => {
       duration: '30 minutes',
       location: 'Amalapuram, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1558961366-fa8fdf85db65?w=800',
-        'https://images.unsplash.com/photo-1587736836465-1f8b3a5e2e2a?w=800',
-        'https://images.unsplash.com/photo-1565299624946-b9871cb9d620?w=800'
+        cuisineKakinadaKaja,
+        memoriesCuisine,
+        cuisineRichDishes
       ]
     },
     'cuisine-4': {
@@ -191,9 +206,9 @@ const ExperienceDetail = () => {
       duration: '1-2 hours',
       location: 'Kadiyam, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1596040037271-6049900005eb?w=800',
-        'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800',
-        'https://images.unsplash.com/photo-1582653291997-079a1c04e5a1?w=800'
+        cuisineSpices,
+        cuisineRichDishes,
+        cuisinePesarattu
       ]
     },
     'cuisine-5': {
@@ -206,9 +221,9 @@ const ExperienceDetail = () => {
       duration: '1-2 hours',
       location: 'Yanam, Polavaram',
       gallery: [
-        'https://images.unsplash.com/photo-1565299624946-b9871cb9d620?w=800',
-        'https://images.unsplash.com/photo-1558961366-fa8fdf85db65?w=800',
-        'https://images.unsplash.com/photo-1587736836465-1f8b3a5e2e2a?w=800'
+        responsibleCoconut,
+        cuisineRichDishes,
+        cuisinePesarattu
       ]
     }
   };

@@ -45,6 +45,7 @@ const destinationDetails = Object.fromEntries([
       description: d.description,
       fullDescription: d.fullDescription,
       quickInfo: d.quickInfo,
+      attractions: d.attractions,
       gallery: d.gallery,
       location: d.location,
       category: d.category,
@@ -70,7 +71,8 @@ const destinationDetails = Object.fromEntries([
 
 const destinationContent = {
   'papi-hills': { about: 'Papikondalu (Papi Hills) is a forested range where the Godavari runs through the Eastern Ghats. River cruises are a well-known way to experience the hills and gorge.', history: ['The supplied guide connects the region with the 1922 Rampa Rebellion and Alluri Sitarama Raju\'s resistance to British rule. It also recounts Ramayana associations as local religious lore. These historical and traditional accounts refer to the wider forest region, not to a dated event at one hill.'], source: 'https://polavaram.ap.gov.in/eco-tourism/' },
-  'amruthadhara-waterfalls': { about: 'Amruthadhara Falls is a multi-tiered waterfall in the Maredumilli forest range, reached by a steep path through forest.', history: ['The supplied guide records a local belief that the water was sacred and sustained forest communities during dry periods. This is a cultural tradition; the guide does not provide a dated history of the waterfall as a built or formally established site.'] }
+  'amruthadhara-waterfalls': { about: 'Amruthadhara Falls is a seasonal multi-tiered waterfall in the Maredumilli forest range, reached by a steep forest trail. Water flow is strongest during and after the monsoon.', history: ['A local cultural tradition associates the waterfall water with the forest landscape and community life. No separate dated construction history is available for the waterfall itself.'] },
+  'maredumilli-forests': { about: 'Maredumilli Forests form part of the Eastern Ghats semi-evergreen forest belt in Polavaram District. The area is known for bamboo groves, forest streams, birdlife and community eco-tourism.', history: ['The agency forest landscape is associated with the wider Koya and Konda Reddi cultural heritage. Visitors should respect tribal settlements, forest rules and local community guidance.'] }
 };
 
 const destinationEvents = {
@@ -91,35 +93,7 @@ const DestinationDetailPage = () => {
     if (!dest) return undefined;
     const baseGallery = [...new Set([dest.image, ...(dest.gallery || [])].filter(Boolean))];
     setGalleryImages(baseGallery);
-
-    const controller = new AbortController();
-    const searchText = `${destinationMapQueries[id] || `${dest.title}, ${dest.location}`} filetype:bitmap`;
-    const params = new URLSearchParams({
-      action: 'query',
-      generator: 'search',
-      gsrsearch: searchText,
-      gsrnamespace: '6',
-      gsrlimit: '12',
-      prop: 'imageinfo',
-      iiprop: 'url',
-      iiurlwidth: '800',
-      format: 'json',
-      origin: '*'
-    });
-
-    fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`, { signal: controller.signal })
-      .then((response) => response.json())
-      .then((data) => {
-        const commonsImages = Object.values(data.query?.pages || {})
-          .map((page) => page.imageinfo?.[0]?.thumburl)
-          .filter(Boolean);
-        setGalleryImages([...new Set([...baseGallery, ...commonsImages])].slice(0, 10));
-      })
-      .catch((error) => {
-        if (error.name !== 'AbortError') setGalleryImages(baseGallery);
-      });
-
-    return () => controller.abort();
+    return undefined;
   }, [dest, id]);
 
   useEffect(() => {
@@ -211,6 +185,18 @@ const DestinationDetailPage = () => {
             {(content?.history || ['A site-specific chronological history is not available in the travel guide for this destination.']).map((paragraph, index) => (
               <p key={index} style={{ fontSize: '14.5px', color: '#444444', marginBottom: '0.85rem', lineHeight: '1.65' }}>{paragraph}</p>
             ))}
+            {dest.attractions?.length > 0 && (
+              <div className="dest-quick-info-card" style={{ marginTop: '1rem' }}>
+                <h3 className="dest-quick-info-title">Things to Experience</h3>
+                <div className="dest-attractions-list">
+                  {dest.attractions.map((attraction, index) => (
+                    <div key={index} className="dest-quick-info-item">
+                      <span className="dest-quick-info-value">{attraction}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <p style={{ fontSize: '13px', color: '#555555', margin: '0 0 1rem' }}>
               Based on the supplied Godavari &amp; Kakinada Region Travel Guide.
               {content?.source && <> <a href={content.source} target="_blank" rel="noopener noreferrer" style={{ color: '#111111', fontWeight: 600 }}>District reference</a></>}

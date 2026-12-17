@@ -56,6 +56,16 @@ const MemoriesForALifetime = ({ id }) => {
     }
   ];
 
+  const experienceLinks = [
+    '/experiences',
+    '/experiences?category=eco-tourism',
+    '/experiences?category=responsible-tourism',
+    '/experiences?category=cuisine',
+    '/experiences?category=artforms',
+    '/experiences?category=eco-tourism',
+    '/experiences'
+  ];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
@@ -162,7 +172,7 @@ const MemoriesForALifetime = ({ id }) => {
                   {items.map((item, index) => (
                     <Link
                       key={item.heading}
-                      to="/experiences"
+                      to={experienceLinks[index]}
                       className="memories-showcase-slide"
                       aria-hidden={index !== activeIndex}
                       tabIndex={index === activeIndex ? 0 : -1}

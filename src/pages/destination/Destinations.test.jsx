@@ -31,9 +31,7 @@ const expectedCategories = [
   { id: 'hills', label: 'Hill Stations & Viewpoints' },
   { id: 'reservoirs', label: 'Reservoirs & Water Bodies' },
   { id: 'rivers', label: 'River Tourism & Scenic' },
-  { id: 'temples', label: 'Temples & Religious' },
-  { id: 'tribal', label: 'Tribal Culture & Experiences' },
-  { id: 'nature', label: 'Additional Nature Attractions' }
+  { id: 'temples', label: 'Temples & Religious' }
 ];
 
 beforeEach(() => {

@@ -2,6 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
 import { buildYouTubeEmbedUrl } from '../../utils/youtube';
+import responsibleFarm from '../../assets/images/responsible-farm.jpg';
+import memoriesAgriTourism from '../../assets/images/memories-agri-tourism-hq.jpg';
+import memoriesVillageLife from '../../assets/images/memories-village-life-hq.jpg';
+import kadiamNurseries from '../../assets/images/kadiam-nurseries.png';
+import responsibleCoconut from '../../assets/images/responsible-coconut.jpg';
+import responsibleDairy from '../../assets/images/responsible-dairy.jpg';
 
 const FarmVisitDetail = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -27,12 +33,12 @@ const FarmVisitDetail = () => {
 
   // Gallery images
   const galleryImages = farmVisit?.gallery || [
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
-    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
-    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
-    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800",
-    "https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=800",
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
+    responsibleFarm,
+    memoriesAgriTourism,
+    memoriesVillageLife,
+    kadiamNurseries,
+    responsibleCoconut,
+    responsibleDairy
   ];
 
   // YouTube videos about farming
@@ -44,12 +50,12 @@ const FarmVisitDetail = () => {
 
   // Farming villages data
   const farmingVillages = [
-    { name: 'Ramanayuni', district: 'Polavaram', mainCrop: 'Rice', area: '450 hectares', farmers: 120 },
-    { name: 'Korumam', district: 'Polavaram', mainCrop: 'Coconut', area: '320 hectares', farmers: 85 },
-    { name: 'Kakinada', district: 'Polavaram', mainCrop: 'Vegetables', area: '280 hectares', farmers: 95 },
-    { name: 'Kadiyam', district: 'Polavaram', mainCrop: 'Flowers', area: '190 hectares', farmers: 150 },
-    { name: 'Rajahmundry', district: 'Polavaram', mainCrop: 'Pulses', area: '360 hectares', farmers: 110 },
-    { name: 'Peddapuram', district: 'Polavaram', mainCrop: 'Oil Seeds', area: '410 hectares', farmers: 130 }
+    { name: 'Maredumilli', district: 'Polavaram', mainCrop: 'Coffee & spice gardens', area: '450 hectares', farmers: 120 },
+    { name: 'Devipatnam', district: 'Polavaram', mainCrop: 'Coconut & paddy', area: '320 hectares', farmers: 85 },
+    { name: 'Rampachodavaram', district: 'Polavaram', mainCrop: 'Vegetables & millets', area: '280 hectares', farmers: 95 },
+    { name: 'Kadiyam', district: 'East Godavari', mainCrop: 'Flowers & nursery plants', area: '190 hectares', farmers: 150 },
+    { name: 'Rajamahendravaram', district: 'East Godavari', mainCrop: 'Pulses & paddy', area: '360 hectares', farmers: 110 },
+    { name: 'Peddapuram', district: 'Kakinada', mainCrop: 'Oil seeds & vegetables', area: '410 hectares', farmers: 130 }
   ];
 
   if (!farmVisit) {
@@ -377,7 +383,7 @@ const FarmVisitDetail = () => {
               overflow: 'hidden'
             }}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48389.123456789!2d81.7000!3d17.1000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDA4JzQ1LjQiTiA4McKwNDUnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps?q=Maredumilli%2C%20Polavaram%20District%2C%20Andhra%20Pradesh&output=embed"
                 style={{ width: '100%', height: '100%', border: 'none' }}
                 allowFullScreen=""
                 loading="lazy"

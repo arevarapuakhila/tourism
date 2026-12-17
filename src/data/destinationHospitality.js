@@ -89,6 +89,158 @@ export const getDestinationHospitality = (location) => {
 };
 
 export const getHospitalityServiceById = (id) => {
+  const destinationSpecificAliases = {
+    'island-resort': {
+      title: 'Bamboo Eco Camp',
+      type: 'Eco camp',
+      image: resortImage,
+      description: 'Community-oriented river and forest camp near the Papikondalu corridor. Confirm permits and availability locally.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Papikondalu / Polavaram corridor',
+      mapQuery: 'Bamboo Eco Camp, Papikondalu, Andhra Pradesh'
+    },
+    'river-retreat': {
+      title: 'River Retreat',
+      type: 'Resort & restaurant',
+      image: resortImage,
+      description: 'Godavari riverfront accommodation and dining base for guided Papikondalu excursions.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Godavari river corridor',
+      mapQuery: 'Godavari River Retreat, Polavaram, Andhra Pradesh'
+    },
+    'papi-river-resort': {
+      title: 'Godavari River Retreat',
+      type: 'River Resort',
+      image: resortImage,
+      description: 'Comfortable riverfront accommodation close to Papikondalu cruise embarkation points.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Pochavaram Boating Corridor',
+      mapQuery: 'Godavari River Retreat, Pochavaram, Andhra Pradesh'
+    },
+    'papi-homestay': {
+      title: 'Godavari Riverside Homestay',
+      type: 'Nature Homestay',
+      image: hotelImage,
+      description: 'Local riverside hospitality with regional meals and guidance for the Gandi Pochamma area.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Devipatnam / Gandi Pochamma Belt',
+      mapQuery: 'Godavari Riverside Homestay, Devipatnam, Andhra Pradesh'
+    },
+    'papikondalu-eco-stay': {
+      title: 'Papikondalu Forest Homestay',
+      type: 'Eco Homestay',
+      image: roomImage,
+      description: 'Community-led forest accommodation for nature, birding and agency trail visitors.',
+      source: 'https://polavaram.ap.gov.in/tourism/',
+      location: 'Agency Forest Corridor',
+      mapQuery: 'Papikondalu Forest Homestay, Polavaram District, Andhra Pradesh'
+    },
+    'papi-restaurant': {
+      title: 'Godavari Local Kitchen',
+      type: 'Riverfront Dining',
+      image: restaurantImage,
+      description: 'Traditional Andhra and Godavari dishes, including seasonal fish and regional vegetarian meals.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Pochavaram / Polavaram Corridor',
+      mapQuery: 'Godavari Local Kitchen, Pochavaram, Andhra Pradesh'
+    },
+    'papi-tribal-dining': {
+      title: 'Agency Andhra Dining',
+      type: 'Local Restaurant',
+      image: foodImage,
+      description: 'Local restaurant-style dining for fresh Andhra meals, snacks and community specialties.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Polavaram Mandal',
+      mapQuery: 'Agency Andhra Dining, Polavaram Mandal, Andhra Pradesh'
+    },
+    'nature-valley-resort': {
+      title: 'Maredumilli Forest Eco Stay',
+      type: 'Forest stay',
+      image: roomImage,
+      description: 'Forest-edge eco accommodation near Maredumilli, with access to nearby nature and waterfall trails.',
+      source: 'https://polavaram.ap.gov.in/tourism/',
+      location: 'Maredumilli / Rampachodavaram',
+      mapQuery: 'Maredumilli Forest Eco Stay, Andhra Pradesh'
+    },
+    'vanavihari-eco-tourism': {
+      title: 'Vanavihari Eco-Tourism',
+      type: 'Eco-Tourism Resort',
+      image: resortImage,
+      description: 'Forest eco-tourism stay and nature base in Maredumilli. Confirm booking and availability locally.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli, Polavaram District',
+      mapQuery: 'Vanavihari Eco-Tourism, Maredumilli, Andhra Pradesh'
+    },
+    'jungle-star-nature-camp': {
+      title: 'Jungle Star Nature Camp',
+      type: 'Nature Camp',
+      image: roomImage,
+      description: 'Nature-camp accommodation in Maredumilli. Confirm seasonal access, permits and availability.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli, Polavaram District',
+      mapQuery: 'Jungle Star Nature Camp, Maredumilli, Andhra Pradesh'
+    },
+    'maredumilli-forest-edge-stays': {
+      title: 'Forest-Edge Eco Stays',
+      type: 'Forest-Edge Homestay',
+      image: roomImage,
+      description: 'Local forest-edge accommodation options near Maredumilli and Rampachodavaram.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli and Rampachodavaram',
+      mapQuery: 'Forest-edge eco stays, Maredumilli, Andhra Pradesh'
+    },
+    'maredumilli-agency-local-dining': {
+      title: 'Local Dining in Maredumilli',
+      type: 'Local Dining',
+      image: foodImage,
+      description: 'Simple local meals available in Maredumilli and Rampachodavaram.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli and Rampachodavaram',
+      mapQuery: 'Local restaurants, Maredumilli, Andhra Pradesh'
+    },
+    'maredumilli-forest-rest-house': {
+      title: 'Maredumilli Forest Rest House',
+      type: 'Forest Rest House',
+      image: roomImage,
+      description: 'Budget forest-area stay option. Confirm availability and access in advance.',
+      source: 'https://polavaram.ap.gov.in/tourist-place/maredumilli/',
+      location: 'Maredumilli, Polavaram District',
+      mapQuery: 'Maredumilli Forest Rest House, Andhra Pradesh'
+    },
+    'maredumilli-bamboo-hut-stays': {
+      title: 'Bamboo Hut Accommodation Options',
+      type: 'Local Bamboo Accommodation',
+      image: resortImage,
+      description: 'Bamboo-based accommodation may be arranged through local eco-tourism facilities. Availability requires confirmation.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli Forest and Eco-Tourism Area',
+      mapQuery: 'Bamboo accommodation, Maredumilli, Andhra Pradesh'
+    },
+    'maredumilli-forest-homestays': {
+      title: 'Forest-Edge Homestay Options',
+      type: 'Forest Homestay',
+      image: hotelImage,
+      description: 'Local forest-edge homestay options around Maredumilli. Confirm individual property availability locally.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli and Rampachodavaram',
+      mapQuery: 'Homestays, Maredumilli, Andhra Pradesh'
+    },
+    'maredumilli-local-dining': {
+      title: 'Local Dining in Maredumilli',
+      type: 'Local Dining',
+      image: foodImage,
+      description: 'Simple Andhra and local meals available in Maredumilli and Rampachodavaram.',
+      source: 'https://tourism.ap.gov.in/',
+      location: 'Maredumilli and Rampachodavaram',
+      mapQuery: 'Local restaurants, Maredumilli, Andhra Pradesh'
+    }
+  };
+  if (destinationSpecificAliases[id]) {
+    return {
+      ...destinationSpecificAliases[id],
+      id
+    };
+  }
   for (const key of Object.keys(serviceSets)) {
     const hospitality = getDestinationHospitality(serviceSets[key].nearby);
     const service = hospitality.items.find((item) => item.id === id);

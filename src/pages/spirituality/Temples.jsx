@@ -59,8 +59,8 @@ const Temples = () => {
   return (
     <div className="spirituality-page temples-page">
       <Helmet>
-        <title>Temples in Polavaram | Polavaram Tourism</title>
-        <meta name="description" content="Explore the ancient temples of Polavaram - Kotipalli, Ramanayuni, Korukonda, Kakinada Ramalayam and more." />
+        <title>Temples in Polavaram &amp; Godavari Circuit | Polavaram Tourism</title>
+        <meta name="description" content="Explore core temples of Polavaram District alongside nearby Godavari and regional shrines across East Godavari, Kakinada, and Konaseema." />
       </Helmet>
 
       {/* 3D White-Framed Temple Showcase */}

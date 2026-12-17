@@ -28,104 +28,88 @@ const particlePositions = [
 const DestinationServices = () => {
   const { destinationId } = useParams();
 
+  const baseServices = [
+    { type: 'tour-guide', title: 'Tour Guide', description: 'Licensed local guides for forest, river, and regional tours' },
+    { type: 'police-services', title: 'Police Services', description: 'Police assistance and emergency helpdesk services' },
+    { type: 'health-services', title: 'Health Services', description: 'Hospitals, PHCs, and emergency healthcare for visitors' }
+  ];
+
   const allDestinationData = {
-    munnar: {
-      name: 'Rajahmundry',
+    polavaram: {
+      name: 'Polavaram (Eluru District — Core)',
       services: [
-        {
-          type: 'tourist-office',
-          title: 'Tourist Office',
-          description: 'Official tourism information center with travel assistance',
-          address: 'Tourist Complex, Main Road, Rajahmundry - 533101, Near Bus Stand',
-          contact: '+91 99887 76601',
-          email: 'office.rajahmundry@egtourism.org',
-          officer: 'P. Satyanarayana',
-          designation: 'Tourism Officer'
-        },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Visitor assistance for Polavaram Mandal & Papikondalu cruises', address: 'Polavaram Town Road, Eluru District - 534315', contact: '+91 8811 255 101', email: 'help.polavaram@aptourism.gov.in', officer: 'Regional Help Desk', designation: 'Tourism Coordinator' },
+        ...baseServices
       ]
     },
-    thekkady: {
-      name: 'Kakinada',
+    rampachodavaram: {
+      name: 'Rampachodavaram (Polavaram District HQ — Core)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Information Center, Kakinada Beach Road, Kakinada - 533001', contact: '+91 99887 76602', email: 'office.kakinada@egtourism.org', officer: 'V. Ramarao', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'District headquarters visitor help for agency waterfalls and forest trails', address: 'Main Road, Rampachodavaram, Polavaram District - 533288', contact: '+91 8864 242 102', email: 'help.rampachodavaram@aptourism.gov.in', officer: 'Agency Tourism Desk', designation: 'District Coordinator' },
+        ...baseServices
       ]
     },
-    wayanad: {
-      name: 'Amalapuram',
+    maredumilli: {
+      name: 'Maredumilli (Polavaram District — Core)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Office, Market Road, Amalapuram - 533201', contact: '+91 99887 76603', email: 'office.amalapuram@egtourism.org', officer: 'T. Subba Rao', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Eco-tourism assistance for Maredumilli forests, Amruthadhara & Gudisa', address: 'Vanavihari Eco-Tourism Office, Maredumilli, Polavaram District - 533295', contact: '+91 8864 244 103', email: 'help.maredumilli@aptourism.gov.in', officer: 'Eco-Tourism Desk', designation: 'Forest Coordinator' },
+        ...baseServices
       ]
     },
-    kumarakom: {
-      name: 'Ramanayuni',
+    devipatnam: {
+      name: 'Devipatnam (Polavaram District — Core)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', contact: '+91 99887 76604', email: 'office.ramanayuni@egtourism.org', officer: 'M. Suryanarayana', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'River cruise & temple assistance near Gandi Pochamma Ghat', address: 'Gandi Pochamma Road, Devipatnam, Polavaram District - 533354', contact: '+91 8864 245 104', email: 'help.devipatnam@aptourism.gov.in', officer: 'River Tourism Desk', designation: 'Tourism Coordinator' },
+        ...baseServices
       ]
     },
-    kovalam: {
-      name: 'Peddapuram',
+    rajamahendravaram: {
+      name: 'Rajamahendravaram (East Godavari District — Nearby)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Office, Peddapuram Bus Stand Road, Peddapuram - 533437', contact: '+91 99887 76605', email: 'office.peddapuram@egtourism.org', officer: 'L. Narasimha', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Gateway rail, air, and Papikondalu boat boarding assistance', address: 'Pushkar Ghat Road, Rajamahendravaram, East Godavari District - 533101', contact: '+91 883 244 101', email: 'help.rajamahendravaram@aptourism.gov.in', officer: 'P. Satyanarayana', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     },
-    bekal: {
-      name: 'Korumam Fort',
+    kadiyam: {
+      name: 'Kadiyam (East Godavari District — Nearby)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Information Center, Korumam Fort Road, Korumam - 533222', contact: '+91 99887 76606', email: 'office.korumam@egtourism.org', officer: 'B. Krishna Murthy', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Visitor assistance for Kadiyam plant nurseries in East Godavari', address: 'Kadiyam Main Road, East Godavari District - 533126', contact: '+91 883 245 208', email: 'help.kadiyam@aptourism.gov.in', officer: 'S. Rama Devi', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     },
-    athirappilly: {
-      name: 'Pithampur',
+    kakinada: {
+      name: 'Kakinada (Kakinada District — Wider Regional)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Office, Pithampur Town Center, Pithampur - 533250', contact: '+91 99887 76607', email: 'office.pithampur@egtourism.org', officer: 'K. Gopala Rao', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Regional visitor center for Coringa & Kakinada District', address: 'Beach Road, Kakinada, Kakinada District - 533001', contact: '+91 884 236 102', email: 'help.kakinada@aptourism.gov.in', officer: 'V. Ramarao', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     },
-    thattekkad: {
-      name: 'Kadiyam',
+    amalapuram: {
+      name: 'Amalapuram (Konaseema District — Wider Regional)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Information Center, Kadiyam Village, Kadiyam - 533240', contact: '+91 99887 76608', email: 'office.kadiyam@egtourism.org', officer: 'S. Rama Devi', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Regional assistance for Dr. B.R. Ambedkar Konaseema District', address: 'Market Road, Amalapuram, Konaseema District - 533201', contact: '+91 8856 232 103', email: 'help.amalapuram@aptourism.gov.in', officer: 'T. Subba Rao', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     },
-    kavvayi: {
-      name: 'Kotipalli River Islands',
+    peddapuram: {
+      name: 'Peddapuram (Kakinada District — Wider Regional)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Office, Kotipalli Jetty Road, Kotipalli - 533230', contact: '+91 99887 76609', email: 'office.kotipalli@egtourism.org', officer: 'D. Satyanarayana', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Regional assistance in Kakinada District', address: 'Bus Stand Road, Peddapuram, Kakinada District - 533437', contact: '+91 8852 241 105', email: 'help.peddapuram@aptourism.gov.in', officer: 'L. Narasimha', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     },
-    vagamon: {
-      name: 'Gurunandan',
+    kotipalli: {
+      name: 'Kotipalli (Konaseema District — Wider Regional)',
       services: [
-        { type: 'tourist-office', title: 'Tourist Office', description: 'Official tourism information center with travel assistance', address: 'Tourist Information Center, Gurunandan Temple Complex, Gurunandan - 533260', contact: '+91 99887 76610', email: 'office.gurunandan@egtourism.org', officer: 'G. Nageswar Rao', designation: 'Tourism Officer' },
-        { type: 'tour-guide', title: 'Tour Guide', description: 'Professional licensed guides for sightseeing and tours' },
-        { type: 'police-services', title: 'Police Services', description: 'Tourist police assistance and security services' },
-        { type: 'health-services', title: 'Health Services', description: 'Medical facilities and emergency healthcare for tourists' }
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Pilgrimage assistance for Kotipalli Someswara Swamy Temple', address: 'Kotipalli Temple Road, Konaseema District - 533230', contact: '+91 8857 254 109', email: 'help.kotipalli@aptourism.gov.in', officer: 'D. Satyanarayana', designation: 'Tourism Officer' },
+        ...baseServices
+      ]
+    },
+    pithapuram: {
+      name: 'Pithapuram (Kakinada District — Wider Regional)',
+      services: [
+        { type: 'tourist-office', title: 'Tourist Office', description: 'Pilgrimage assistance in Kakinada District', address: 'Town Center, Pithapuram, Kakinada District - 533450', contact: '+91 8869 251 107', email: 'help.pithapuram@aptourism.gov.in', officer: 'K. Gopala Rao', designation: 'Tourism Officer' },
+        ...baseServices
       ]
     }
   };

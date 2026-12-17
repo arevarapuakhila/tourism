@@ -51,6 +51,15 @@ const Footer = () => {
           </div>
         </div>
 
+        <nav className="footer-section-links" aria-label="Polavaram Tourism sections">
+          <Link to="/destinations">Browse Places</Link>
+          <Link to="/photo-gallery">Gallery</Link>
+          <Link to="/events">Events &amp; Festivals</Link>
+          <Link to="/hospitality">Hospitality</Link>
+          <Link to="/experiences">Experiences</Link>
+          <Link to="/plan-trip">Plan Your Trip</Link>
+        </nav>
+
         <div className="footer-bottom">
           <p>© 2026 Department of Tourism, Government of Andhra Pradesh. All rights reserved.</p>
           <p className="footer-bottom-sub">Polavaram Tourism Official Portal</p>

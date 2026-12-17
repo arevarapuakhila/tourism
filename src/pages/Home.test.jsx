@@ -131,8 +131,8 @@ describe('Home hero video view', () => {
     expect(container.querySelector('.home-spirituality-veil')).toBeInTheDocument();
     expect(spiritualityGrid).toBeInTheDocument();
     expect(spiritualityGrid.querySelectorAll('.home-feature-card-link')).toHaveLength(4);
-    expect(screen.getByText('Mahakaleshwar Temple')).toBeInTheDocument();
-    expect(screen.getByText('Ramanayuni Temple')).toBeInTheDocument();
+    expect(screen.getByText('Sri Someswara Swamy Temple, Kotipalli')).toBeInTheDocument();
+    expect(screen.getByText('Sri Neelakanteswara Swamy Temple, Rampa')).toBeInTheDocument();
     expect(screen.getByText('Korukonda Temple')).toBeInTheDocument();
     expect(screen.getByText('Mamidada Ramalayam')).toBeInTheDocument();
     expect(screen.queryByText('Vinayaka Temple')).not.toBeInTheDocument();

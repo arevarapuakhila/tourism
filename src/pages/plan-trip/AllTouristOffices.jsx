@@ -4,16 +4,16 @@ import { Building2, ChevronLeft, Clock, MapPin, Phone } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const allOffices = [
-  { id: 'munnar', place: 'Rajahmundry', address: 'Tourist Complex, Main Road, Rajahmundry - 533101, Near Bus Stand', contact: '+91 99887 76601', officer: 'P. Satyanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#00acc1' },
-  { id: 'thekkady', place: 'Kakinada', address: 'Tourist Information Center, Kakinada Beach Road, Kakinada - 533001', contact: '+91 99887 76602', officer: 'V. Ramarao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff9800' },
-  { id: 'wayanad', place: 'Amalapuram', address: 'Tourist Office, Market Road, Amalapuram - 533201', contact: '+91 99887 76603', officer: 'T. Subba Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#9c27b0' },
-  { id: 'kumarakom', place: 'Ramanayuni', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', contact: '+91 99887 76604', officer: 'M. Suryanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#214E8A' },
-  { id: 'kovalam', place: 'Peddapuram', address: 'Tourist Office, Peddapuram Bus Stand Road, Peddapuram - 533437', contact: '+91 99887 76605', officer: 'L. Narasimha', hours: '9:00 AM - 6:00 PM (Daily)', color: '#2196f3' },
-  { id: 'bekal', place: 'Korumam Fort', address: 'Tourist Information Center, Korumam Fort Road, Korumam - 533222', contact: '+91 99887 76606', officer: 'B. Krishna Murthy', hours: '9:00 AM - 6:00 PM (Daily)', color: '#f44336' },
-  { id: 'athirappilly', place: 'Pithampur', address: 'Tourist Office, Pithampur Town Center, Pithampur - 533250', contact: '+91 99887 76607', officer: 'K. Gopala Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff5722' },
-  { id: 'thattekkad', place: 'Kadiyam', address: 'Tourist Information Center, Kadiyam Village, Kadiyam - 533240', contact: '+91 99887 76608', officer: 'S. Rama Devi', hours: '9:00 AM - 6:00 PM (Daily)', color: '#795548' },
-  { id: 'kavvayi', place: 'Kotipalli River Islands', address: 'Tourist Office, Kotipalli Jetty Road, Kotipalli - 533230', contact: '+91 99887 76609', officer: 'D. Satyanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#607d8b' },
-  { id: 'vagamon', place: 'Gurunandan', address: 'Tourist Information Center, Gurunandan Temple Complex, Gurunandan - 533260', contact: '+91 99887 76610', officer: 'G. Nageswar Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#9e9e9e' }
+  { id: 'polavaram', place: 'Polavaram (Eluru District — Core)', address: 'Polavaram Town Road, Eluru District - 534315', contact: '+91 8811 255 101', officer: 'Regional Help Desk', hours: '9:00 AM - 6:00 PM (Daily)', color: '#214E8A' },
+  { id: 'rampachodavaram', place: 'Rampachodavaram (Polavaram District HQ — Core)', address: 'Main Road, Rampachodavaram, Polavaram District - 533288', contact: '+91 8864 242 102', officer: 'Agency Tourism Desk', hours: '9:00 AM - 6:00 PM (Daily)', color: '#2E7D32' },
+  { id: 'maredumilli', place: 'Maredumilli (Polavaram District — Core)', address: 'Vanavihari Eco-Tourism Office, Maredumilli - 533295', contact: '+91 8864 244 103', officer: 'Eco-Tourism Desk', hours: '9:00 AM - 6:00 PM (Daily)', color: '#388E3C' },
+  { id: 'devipatnam', place: 'Devipatnam (Polavaram District — Core)', address: 'Gandi Pochamma Road, Devipatnam - 533354', contact: '+91 8864 245 104', officer: 'River Tourism Desk', hours: '9:00 AM - 6:00 PM (Daily)', color: '#00897b' },
+  { id: 'rajamahendravaram', place: 'Rajamahendravaram (East Godavari — Nearby)', address: 'Pushkar Ghat Road, Rajamahendravaram - 533101', contact: '+91 883 244 101', officer: 'P. Satyanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#00acc1' },
+  { id: 'kadiyam', place: 'Kadiyam (East Godavari — Nearby)', address: 'Kadiyam Main Road, East Godavari District - 533126', contact: '+91 883 245 208', officer: 'S. Rama Devi', hours: '9:00 AM - 6:00 PM (Daily)', color: '#795548' },
+  { id: 'kakinada', place: 'Kakinada (Kakinada District — Regional)', address: 'Beach Road, Kakinada - 533001', contact: '+91 884 236 102', officer: 'V. Ramarao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff9800' },
+  { id: 'amalapuram', place: 'Amalapuram (Konaseema District — Regional)', address: 'Market Road, Amalapuram - 533201', contact: '+91 8856 232 103', officer: 'T. Subba Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#9c27b0' },
+  { id: 'pithapuram', place: 'Pithapuram (Kakinada District — Regional)', address: 'Town Center, Pithapuram - 533450', contact: '+91 8869 251 107', officer: 'K. Gopala Rao', hours: '9:00 AM - 6:00 PM (Daily)', color: '#ff5722' },
+  { id: 'kotipalli', place: 'Kotipalli (Konaseema District — Regional)', address: 'Kotipalli Temple Road, Konaseema District - 533230', contact: '+91 8857 254 109', officer: 'D. Satyanarayana', hours: '9:00 AM - 6:00 PM (Daily)', color: '#607d8b' }
 ];
 
 const AllTouristOffices = () => {

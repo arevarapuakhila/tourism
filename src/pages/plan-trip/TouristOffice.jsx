@@ -4,38 +4,50 @@ import { Building2, ChevronLeft, Clock, Mail, MapPin, Phone, UserCheck } from 'l
 import '../ServiceDetail.css';
 
 const allDestinationData = {
-  munnar: {
-    name: 'Rajahmundry',
-    touristOffice: {
-      title: 'Tourist Information Center',
-      address: 'Tourist Complex, Main Road, Rajahmundry - 533101, Near Bus Stand',
-      contact: '+91 99887 76601',
-      email: 'office.rajahmundry@egtourism.org',
-      officer: 'P. Satyanarayana',
-      designation: 'Tourism Officer',
-      hours: '9:00 AM - 6:00 PM (Daily)'
-    }
+  polavaram: {
+    name: 'Polavaram (Eluru District — Core)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Polavaram Town Road, Eluru District - 534315', contact: '+91 8811 255 101', email: 'help.polavaram@aptourism.gov.in', officer: 'Regional Help Desk', designation: 'Tourism Coordinator', hours: '9:00 AM - 6:00 PM (Daily)' }
   },
-  thekkady: {
-    name: 'Kakinada',
-    touristOffice: {
-      title: 'Tourist Information Center',
-      address: 'Tourist Information Center, Kakinada Beach Road, Kakinada - 533001',
-      contact: '+91 99887 76602',
-      email: 'office.kakinada@egtourism.org',
-      officer: 'V. Ramarao',
-      designation: 'Tourism Officer',
-      hours: '9:00 AM - 6:00 PM (Daily)'
-    }
+  rampachodavaram: {
+    name: 'Rampachodavaram (Polavaram District HQ — Core)',
+    touristOffice: { title: 'District Tourism Help Desk', address: 'Main Road, Rampachodavaram, Polavaram District - 533288', contact: '+91 8864 242 102', email: 'help.rampachodavaram@aptourism.gov.in', officer: 'Agency Tourism Desk', designation: 'District Coordinator', hours: '9:00 AM - 6:00 PM (Daily)' }
   },
-  wayanad: { name: 'Amalapuram', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Office, Market Road, Amalapuram - 533201', contact: '+91 99887 76603', email: 'office.amalapuram@egtourism.org', officer: 'T. Subba Rao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  kumarakom: { name: 'Ramanayuni', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', contact: '+91 99887 76604', email: 'office.ramanayuni@egtourism.org', officer: 'M. Suryanarayana', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  kovalam: { name: 'Peddapuram', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Office, Peddapuram Bus Stand Road, Peddapuram - 533437', contact: '+91 99887 76605', email: 'office.peddapuram@egtourism.org', officer: 'L. Narasimha', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  bekal: { name: 'Korumam Fort', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Information Center, Korumam Fort Road, Korumam - 533222', contact: '+91 99887 76606', email: 'office.korumam@egtourism.org', officer: 'B. Krishna Murthy', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  athirappilly: { name: 'Pithampur', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Office, Pithampur Town Center, Pithampur - 533250', contact: '+91 99887 76607', email: 'office.pithampur@egtourism.org', officer: 'K. Gopala Rao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  thattekkad: { name: 'Kadiyam', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Information Center, Kadiyam Village, Kadiyam - 533240', contact: '+91 99887 76608', email: 'office.kadiyam@egtourism.org', officer: 'S. Rama Devi', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  kavvayi: { name: 'Kotipalli River Islands', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Office, Kotipalli Jetty Road, Kotipalli - 533230', contact: '+91 99887 76609', email: 'office.kotipalli@egtourism.org', officer: 'D. Satyanarayana', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } },
-  vagamon: { name: 'Gurunandan', touristOffice: { title: 'Tourist Information Center', address: 'Tourist Information Center, Gurunandan Temple Complex, Gurunandan - 533260', contact: '+91 99887 76610', email: 'office.gurunandan@egtourism.org', officer: 'G. Nageswar Rao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' } }
+  maredumilli: {
+    name: 'Maredumilli (Polavaram District — Core)',
+    touristOffice: { title: 'Eco-Tourism Information Desk', address: 'Vanavihari Eco-Tourism Office, Maredumilli - 533295', contact: '+91 8864 244 103', email: 'help.maredumilli@aptourism.gov.in', officer: 'Eco-Tourism Desk', designation: 'Forest Coordinator', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  devipatnam: {
+    name: 'Devipatnam (Polavaram District — Core)',
+    touristOffice: { title: 'River Tourism Information Desk', address: 'Gandi Pochamma Road, Devipatnam - 533354', contact: '+91 8864 245 104', email: 'help.devipatnam@aptourism.gov.in', officer: 'River Tourism Desk', designation: 'Tourism Coordinator', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  rajamahendravaram: {
+    name: 'Rajamahendravaram (East Godavari District — Nearby)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Pushkar Ghat Road, Rajamahendravaram - 533101', contact: '+91 883 244 101', email: 'help.rajamahendravaram@aptourism.gov.in', officer: 'P. Satyanarayana', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  kadiyam: {
+    name: 'Kadiyam (East Godavari District — Nearby)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Kadiyam Main Road, East Godavari District - 533126', contact: '+91 883 245 208', email: 'help.kadiyam@aptourism.gov.in', officer: 'S. Rama Devi', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  kakinada: {
+    name: 'Kakinada (Kakinada District — Regional)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Beach Road, Kakinada - 533001', contact: '+91 884 236 102', email: 'help.kakinada@aptourism.gov.in', officer: 'V. Ramarao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  amalapuram: {
+    name: 'Amalapuram (Konaseema District — Regional)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Market Road, Amalapuram - 533201', contact: '+91 8856 232 103', email: 'help.amalapuram@aptourism.gov.in', officer: 'T. Subba Rao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  peddapuram: {
+    name: 'Peddapuram (Kakinada District — Regional)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Bus Stand Road, Peddapuram - 533437', contact: '+91 8852 241 105', email: 'help.peddapuram@aptourism.gov.in', officer: 'L. Narasimha', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  kotipalli: {
+    name: 'Kotipalli (Konaseema District — Regional)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Kotipalli Temple Road, Konaseema District - 533230', contact: '+91 8857 254 109', email: 'help.kotipalli@aptourism.gov.in', officer: 'D. Satyanarayana', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  },
+  pithapuram: {
+    name: 'Pithapuram (Kakinada District — Regional)',
+    touristOffice: { title: 'Tourist Information Center', address: 'Town Center, Pithapuram - 533450', contact: '+91 8869 251 107', email: 'help.pithapuram@aptourism.gov.in', officer: 'K. Gopala Rao', designation: 'Tourism Officer', hours: '9:00 AM - 6:00 PM (Daily)' }
+  }
 };
 
 const contactInfo = [

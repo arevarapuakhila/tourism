@@ -1,64 +1,64 @@
 import React from 'react';
 import './TrendingPlaces.css';
 import PhotoFeatureCard from '../components/PhotoFeatureCard';
+import papiHillsImg from '../assets/images/dest_papi_hills.jpg';
+import rampachodavaramImg from '../assets/images/rampachodavaram-forest.png';
+import maredumilliImg from '../assets/images/maredumalli-eco-tourism.jpg';
+import rajamahendravaramImg from '../assets/images/heritage-cottonbridge.webp';
 import contactKakinada from '../assets/images/contact-kakinada.jpg';
 import contactAmalapuram from '../assets/images/contact-amalapuram.jpg';
 import contactKadiyam from '../assets/images/contact-kadiyam.jpg';
-import contactKorumamFort from '../assets/images/contact-korumam-fort.jpg';
-import contactRamanayuni from '../assets/images/contact-ramanayuni.jpg';
-import contactGurunandhan from '../assets/images/contact-gurunandhan.jpg';
-import contactPithampur from '../assets/images/contact-pithampur.jpg';
 
 const TrendingPlaces = () => {
   const trendingPlaces = [
     {
-      id: 'thekkady',
-      title: 'Kakinada',
-      description: 'Coastal beauty with pristine beaches and rich history',
-      image: contactKakinada,
-      link: '/services/thekkady'
+      id: 'polavaram',
+      title: 'Polavaram (Core — Eluru District)',
+      description: 'Core Polavaram Mandal & project gateway on the Godavari River',
+      image: papiHillsImg,
+      link: '/services/polavaram'
     },
     {
-      id: 'wayanad',
-      title: 'Amalapuram',
-      description: 'Serene backwaters and traditional village experiences',
-      image: contactAmalapuram,
-      link: '/services/wayanad'
+      id: 'rampachodavaram',
+      title: 'Rampachodavaram (Core — Polavaram District HQ)',
+      description: 'District headquarters for agency waterfalls, Rampa & forest trails',
+      image: rampachodavaramImg,
+      link: '/services/rampachodavaram'
     },
     {
-      id: 'kumarakom',
-      title: 'Ramanayuni',
-      description: 'Peaceful temple town with spiritual significance',
-      image: contactRamanayuni,
-      link: '/services/kumarakom'
+      id: 'maredumilli',
+      title: 'Maredumilli (Core — Polavaram District)',
+      description: 'Eco-tourism hub for forests, waterfalls & Gudisa hill plateaus',
+      image: maredumilliImg,
+      link: '/services/maredumilli'
     },
     {
-      id: 'bekal',
-      title: 'Korumam Fort',
-      description: 'Ancient fort with panoramic river views',
-      image: contactKorumamFort,
-      link: '/services/bekal'
+      id: 'rajamahendravaram',
+      title: 'Rajamahendravaram (Nearby — East Godavari)',
+      description: 'Primary rail, air & Papikondalu launch gateway in East Godavari District',
+      image: rajamahendravaramImg,
+      link: '/services/rajamahendravaram'
     },
     {
-      id: 'athirappilly',
-      title: 'Pithampur',
-      description: 'Natural beauty with waterfalls and wildlife',
-      image: contactPithampur,
-      link: '/services/athirappilly'
-    },
-    {
-      id: 'thattekkad',
-      title: 'Kadiyam',
-      description: 'Famous nurseries and peaceful countryside',
+      id: 'kadiyam',
+      title: 'Kadiyam (Nearby — East Godavari)',
+      description: 'Horticulture & nursery belt in East Godavari District (~42 km from Polavaram)',
       image: contactKadiyam,
-      link: '/services/thattekkad'
+      link: '/services/kadiyam'
     },
     {
-      id: 'vagamon',
-      title: 'Gurunandan',
-      description: 'Scenic hills and tranquil retreats',
-      image: contactGurunandhan,
-      link: '/services/vagamon'
+      id: 'kakinada',
+      title: 'Kakinada (Regional — Kakinada District)',
+      description: 'Regional coastal hub for Coringa mangroves & Kakinada District circuits',
+      image: contactKakinada,
+      link: '/services/kakinada'
+    },
+    {
+      id: 'amalapuram',
+      title: 'Amalapuram (Regional — Konaseema District)',
+      description: 'Godavari delta town in Dr. B.R. Ambedkar Konaseema District',
+      image: contactAmalapuram,
+      link: '/services/amalapuram'
     }
   ];
 
@@ -69,7 +69,7 @@ const TrendingPlaces = () => {
         <div className="trending-hero-content">
           <span className="trending-eyebrow">Department of Tourism · Government of Andhra Pradesh</span>
           <h1>Polavaram Help Center</h1>
-          <p>Discover the most popular destinations in Polavaram that are capturing hearts and creating unforgettable memories.</p>
+          <p>Visitor support hubs across Core Polavaram District, Nearby East Godavari gateways, and the Wider Regional circuit.</p>
         </div>
       </header>
 

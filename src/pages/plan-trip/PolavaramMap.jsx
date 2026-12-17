@@ -55,7 +55,7 @@ const PolavaramMap = () => {
             margin: '0 auto',
             lineHeight: '1.5'
           }}>
-            Interactive map showing all major destinations, temples, and tourist attractions
+            Interactive map showing major destinations, waterfalls, forests, and sacred sites across the Polavaram and Godavari region
           </p>
         </div>
       </div>
@@ -109,7 +109,7 @@ const PolavaramMap = () => {
                 color: '#1a1a1a',
                 marginBottom: '0.25rem'
               }}>
-                Polavaram District Map
+                Polavaram &amp; Agency Circuit Map
               </h2>
               <p style={{
                 fontSize: '1rem',
@@ -117,7 +117,7 @@ const PolavaramMap = () => {
                 margin: 0,
                 lineHeight: '1.5'
               }}>
-                Complete interactive map showing all major destinations, temples, beaches, and tourist attractions
+                Regional reference map covering Polavaram District, Polavaram Mandal, and nearby Godavari gateways
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ const PolavaramMap = () => {
             marginBottom: '2rem'
           }}>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122129.67085908364!2d81.7167!3d17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a395d3341b2b5c1%3A0x81b4b8c4c4c4c4c4!2sEast%20Godavari%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=Polavaram,+Andhra+Pradesh&t=&z=10&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 'none' }}
@@ -152,9 +152,9 @@ const PolavaramMap = () => {
           }}>
             {[
               { icon: '🏛️', title: 'Temples' },
-              { icon: '🏖️', title: 'Beaches' },
-              { icon: '🌳', title: 'Parks' },
-              { icon: '🏨', title: 'Hotels' }
+              { icon: '💧', title: 'Waterfalls' },
+              { icon: '🌳', title: 'Forests & Hills' },
+              { icon: '🏨', title: 'Stays' }
             ].map((item, index) => (
               <div key={index} style={{
                 background: '#f8f9fa',

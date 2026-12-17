@@ -174,7 +174,9 @@ const EventDetail = () => {
 
         {/* Plan Your Visit Button */}
         <div style={{textAlign:'center',marginTop:'2rem'}}>
-          <button style={{
+          <Link to="/plan-trip" style={{
+            display: 'inline-block',
+            textDecoration: 'none',
             padding:'1rem 3rem',
             border:'1px solid rgba(213, 168, 91, 0.55)',
             background:'linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%)',
@@ -185,7 +187,7 @@ const EventDetail = () => {
             fontWeight:'600'
           }}>
             Plan Your Visit
-          </button>
+          </Link>
         </div>
       </div>
     </div>

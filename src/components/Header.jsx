@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Mail } from 'lucide-react';
 
@@ -6,6 +6,16 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [headerOffset, setHeaderOffset] = useState(0);
+  const [isAnimatingHeader, setIsAnimatingHeader] = useState(false);
+
+  const topBarRef = useRef(null);
+  const scrollStateRef = useRef({
+    lastY: 0,
+    mode: 'natural',
+    directionAccum: 0,
+    lastDir: 0
+  });
 
   const location = useLocation();
 
@@ -19,24 +29,109 @@ const Header = () => {
     location.pathname === '/experiences' ||
     location.pathname === '/spirituality';
 
-  // Scroll detection
+  // Two-part scroll behavior: top bar scrolls out naturally until nav hits top: 0,
+  // stays pinned at top: 0 on further downward scroll, and slides back down on any upward scroll.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const syncOnResize = () => {
+      const topHeight = topBarRef.current?.offsetHeight || 0;
+      if (scrollStateRef.current.mode === 'hidden-top') {
+        setHeaderOffset(topHeight > 0 ? -topHeight : 0);
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      const y = Math.max(0, window.scrollY || 0);
+      setScrolled(y > 50);
+
+      const topHeight = topBarRef.current?.offsetHeight || 0;
+      const state = scrollStateRef.current;
+      const delta = y - state.lastY;
+      state.lastY = y;
+
+      if (y <= 0 || topHeight <= 0) {
+        state.mode = 'natural';
+        state.directionAccum = 0;
+        state.lastDir = 0;
+        setIsAnimatingHeader(false);
+        setHeaderOffset(0);
+        return;
+      }
+
+      const dir = delta > 0 ? 1 : delta < 0 ? -1 : state.lastDir;
+      if (dir !== state.lastDir) {
+        state.directionAccum = 0;
+        state.lastDir = dir;
+      }
+      state.directionAccum += Math.abs(delta);
+
+      if (state.mode === 'natural') {
+        if (y >= topHeight) {
+          state.mode = 'hidden-top';
+          state.directionAccum = 0;
+          setIsAnimatingHeader(false);
+          setHeaderOffset(-topHeight);
+        } else {
+          setIsAnimatingHeader(false);
+          setHeaderOffset(-y);
+        }
+        return;
+      }
+
+      if (state.mode === 'hidden-top') {
+        if (dir === -1 && state.directionAccum >= 6) {
+          state.mode = 'revealed';
+          state.directionAccum = 0;
+          setIsAnimatingHeader(true);
+          setHeaderOffset(0);
+        } else {
+          setHeaderOffset(-topHeight);
+        }
+        return;
+      }
+
+      // state.mode === 'revealed'
+      if (dir === 1 && state.directionAccum >= 6 && y >= topHeight) {
+        state.mode = 'hidden-top';
+        state.directionAccum = 0;
+        setIsAnimatingHeader(true);
+        setHeaderOffset(-topHeight);
+      } else {
+        setHeaderOffset(0);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', syncOnResize);
+
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined' && topBarRef.current) {
+      resizeObserver = new ResizeObserver(syncOnResize);
+      resizeObserver.observe(topBarRef.current);
+    }
+
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', syncOnResize);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
     };
   }, []);
 
-  // Close mobile menu and dropdown on navigation
+  // Close mobile menu and dropdown on navigation, and reset header scroll state
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setOpenDropdown(null);
+    scrollStateRef.current = {
+      lastY: 0,
+      mode: 'natural',
+      directionAccum: 0,
+      lastDir: 0
+    };
+    setIsAnimatingHeader(false);
+    setHeaderOffset(0);
   }, [location.pathname]);
 
   // Navigation links (preserving all existing routes with refined dropdown panels)
@@ -97,16 +192,22 @@ const Header = () => {
     return false;
   };
 
+  const headerStyle =
+    isMobileMenuOpen || (headerOffset === 0 && !isAnimatingHeader)
+      ? undefined
+      : { transform: `translate3d(0, ${headerOffset}px, 0)` };
+
   return (
     <header
+      style={headerStyle}
       className={`header ${
         isDestinationPage ? 'destination-header' : ''
       } ${isVideoHeroPage && !scrolled ? 'header--over-video' : ''} ${
         scrolled ? 'header-scrolled' : ''
-      }`}
+      } ${isAnimatingHeader && !isMobileMenuOpen ? 'header--animating' : ''}`}
     >
       {/* TOP HEADER */}
-      <div className="header-top">
+      <div ref={topBarRef} className="header-top">
         <div className="header-container">
 
           {/* LEFT - CHIEF MINISTER */}
@@ -321,7 +422,8 @@ const Header = () => {
                     }`}
                     aria-haspopup={hasChildren ? 'true' : undefined}
                     aria-expanded={hasChildren ? isOpen : undefined}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.currentTarget.blur();
                       setIsMobileMenuOpen(false);
                       setOpenDropdown(null);
                     }}
@@ -341,7 +443,8 @@ const Header = () => {
                             className={`header-dropdown-link ${
                               location.pathname === child.to ? 'active' : ''
                             }`}
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.currentTarget.blur();
                               setIsMobileMenuOpen(false);
                               setOpenDropdown(null);
                             }}

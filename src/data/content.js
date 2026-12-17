@@ -1047,6 +1047,32 @@ export const heroSlides = [
   { heading: "Polavaram", description: "Experience the majestic Polavaram - the lifeline of Polavaram with its serene beauty and cultural significance.", video: "/godavari.mp4" }
 ];
 
+export const exploreMap = {
+  heading: 'Explore Polavaram',
+  intro: 'Choose a place to see it on the map.',
+  selectLabel: 'Places to visit',
+  exploreLabel: 'Explore this place',
+  directionsLabel: 'Get directions',
+  center: [17.439, 81.775],
+  zoom: 9,
+  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  boundaryUrl: `${process.env.PUBLIC_URL}/polavaram-district.geojson`,
+    places: destinations
+    .filter((d) => d.coordinates)
+    .map((d) => ({
+      id: d.id,
+      name: d.heading,
+      category: d.category,
+      lat: d.coordinates.lat,
+      lng: d.coordinates.lng,
+      description: d.description,
+      image: d.image,
+      imageAlt: d.heading,
+      href: `/destination-page/${d.id}`,
+    })),  
+};
+
 export const homeSectionNavigation = [
   { id: "home-hero", label: "Hero" },
   { id: "home-whats-new", label: "What's New" },
@@ -1058,7 +1084,9 @@ export const homeSectionNavigation = [
   { id: "home-popular-destinations", label: "Popular Destinations" },
   { id: "home-spirituality", label: "Spirituality" },
   { id: "home-photo-gallery", label: "Photo Gallery" },
-  { id: "home-video-gallery", label: "Video Gallery" }
+  { id: "home-video-gallery", label: "Video Gallery" },
+  { id: "home-explore-map", label: "Explore Map" },     // new
+
 ];
 
 export const whatsNew = [

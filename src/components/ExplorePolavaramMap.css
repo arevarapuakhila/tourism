@@ -1,0 +1,482 @@
+/* ===== Section ===== */
+.explore-map-section {
+  --em-boundary: #FF2C2C; /* district outline colour (also used by the legend) */
+  --em-selected-bg: rgba(33, 78, 138, 0.09);
+  --em-selected-border: rgba(33, 78, 138, 0.22);
+  background: var(--pt-ivory);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .explore-map-section {
+    --em-selected-bg: color-mix(in srgb, var(--pt-forest-mid) 9%, transparent);
+    --em-selected-border: color-mix(in srgb, var(--pt-forest-mid) 24%, transparent);
+  }
+}
+
+.explore-map-placeholder {
+  min-height: 36rem;
+  display: grid;
+  place-items: center;
+  color: var(--pt-muted);
+  background: var(--pt-sand-soft);
+  border-radius: var(--pt-radius-lg);
+}
+
+/* ===== Layout ===== */
+.explore-map-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch; /* map matches the panel height */
+  margin-top: 1.5rem;
+}
+
+/* ===== Left panel ===== */
+.explore-map-panel {
+  background: var(--pt-white);
+  border: 1px solid var(--pt-border);
+  border-radius: var(--pt-radius-lg);
+  box-shadow: var(--pt-shadow-sm);
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+.explore-map-browser {
+  border-bottom: 1px solid var(--pt-border);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Search */
+.explore-map-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--pt-border);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-white);
+  color: var(--pt-muted);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.explore-map-search:focus-within {
+  border-color: var(--pt-forest-mid);
+  box-shadow: 0 0 0 3px var(--em-selected-bg);
+}
+
+.explore-map-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming into the field */
+}
+
+.explore-map-search input::placeholder { color: var(--pt-muted); }
+
+.explore-map-clear {
+  display: grid;
+  place-items: center;
+  padding: 0.15rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pt-muted);
+  cursor: pointer;
+}
+
+.explore-map-clear:hover { color: var(--pt-ink); background: var(--pt-sand-soft); }
+
+/* Category chips: one row, no scrollbar, fade at the right edge */
+.explore-map-filter {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.75rem 0 0.35rem;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.75rem), transparent);
+}
+
+.explore-map-filter::-webkit-scrollbar { display: none; }
+
+.explore-map-filter::after {
+  content: "";
+  flex: 0 0 1.5rem; /* lets the last chip scroll clear of the fade */
+}
+
+.explore-map-filter button {
+  flex: 0 0 auto;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--pt-border);
+  border-radius: 999px;
+  background: var(--pt-white);
+  color: var(--pt-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-map-filter button:hover { background: var(--pt-sand-soft); color: var(--pt-ink); }
+
+.explore-map-filter button.is-active {
+  background: var(--pt-forest-deep);
+  border-color: var(--pt-forest-deep);
+  color: var(--pt-white);
+}
+
+/* Results list */
+.explore-map-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.55rem 0;
+  color: var(--pt-muted);
+  font-size: 0.78rem;
+}
+
+.explore-map-results-heading button {
+  border: 0;
+  background: transparent;
+  color: var(--pt-forest-mid);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explore-map-results {
+  max-height: 13rem; /* about four rows */
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pt-sand) transparent;
+}
+
+.explore-map-results::-webkit-scrollbar { width: 6px; }
+.explore-map-results::-webkit-scrollbar-thumb { background: var(--pt-sand); border-radius: 999px; }
+.explore-map-results::-webkit-scrollbar-track { background: transparent; }
+
+.explore-map-results > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.65rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-sm);
+  background: transparent;
+  color: var(--pt-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-map-results > button:hover { background: var(--pt-sand-soft); }
+
+.explore-map-results > button.is-selected {
+  background: var(--em-selected-bg);
+  border-color: var(--em-selected-border);
+}
+
+.explore-map-result-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pt-forest-deep);
+  color: var(--pt-white);
+}
+
+.explore-map-results > button.is-selected .explore-map-result-icon {
+  background: var(--pt-gold);
+  color: var(--pt-forest-deep);
+}
+
+.explore-map-results strong,
+.explore-map-results small { display: block; }
+
+.explore-map-results strong { font-size: 0.85rem; line-height: 1.25; }
+
+.explore-map-results small {
+  margin-top: 0.12rem;
+  color: var(--pt-muted);
+  font-size: 0.72rem;
+  text-transform: capitalize;
+}
+
+.explore-map-empty {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  color: var(--pt-muted);
+  text-align: center;
+}
+
+.explore-map-empty strong { color: var(--pt-ink); }
+
+/* Focus rings */
+.explore-map-panel button:focus-visible,
+.explore-map-btn:focus-visible,
+.explore-map-search input:focus-visible {
+  outline: 2px solid var(--pt-forest-mid);
+  outline-offset: 2px;
+}
+
+/* ===== Selected place card ===== */
+.explore-map-card { margin-top: 0; }
+
+.explore-map-photo {
+  display: block;
+  width: 100%;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: var(--pt-radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.explore-map-photo.is-placeholder {
+  background: linear-gradient(135deg, var(--pt-forest-deep), var(--pt-forest-mid));
+}
+
+.explore-map-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.explore-map-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: var(--pt-forest-deep);
+  color: var(--pt-white);
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* If the tag is not inside .explore-map-card-heading, keep it spaced */
+.explore-map-card > .explore-map-tag { margin-bottom: 0.5rem; }
+
+.explore-map-selected-label {
+  color: var(--pt-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.explore-map-card h3 {
+  font-family: var(--pt-font-display);
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--pt-ink);
+}
+
+.explore-map-card p { margin: 0 0 1rem; color: var(--pt-muted); }
+
+/* Buttons: two equal columns, stack only when very narrow */
+.explore-map-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.explore-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--pt-forest-deep);
+  border-radius: var(--pt-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, filter 0.2s ease;
+}
+
+.explore-map-btn.is-primary {
+  background: var(--pt-gold);
+  border-color: var(--pt-gold);
+  color: var(--pt-forest-deep);
+}
+
+.explore-map-btn.is-primary:hover { filter: brightness(1.06); }
+
+.explore-map-btn.is-outline { color: var(--pt-forest-deep); background: transparent; }
+.explore-map-btn.is-outline:hover { background: var(--pt-sand-soft); }
+
+/* ===== Map ===== */
+/* The stage fills its column; the canvas grows to fill the stage */
+.explore-map-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 32rem;
+}
+
+.explore-map-canvas {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 32rem; /* Leaflet needs a real height, or the map is invisible */
+  border: 1px solid var(--pt-border);
+  border-radius: var(--pt-radius-lg);
+  z-index: 0;
+}
+
+.explore-map-canvas.leaflet-container { font-family: var(--pt-font-body); }
+
+/* Soften the base map so pins and the outline stand out */
+.explore-map-canvas .leaflet-tile-pane {
+  filter: saturate(0.8) contrast(0.96) brightness(1.04);
+}
+
+/* Overlays (outside the Leaflet container, so they must sit above its z-index: 0) */
+.explore-map-legend,
+.explore-map-zoom-hint {
+  position: absolute;
+  z-index: 500;
+  border: 1px solid var(--pt-border-subtle);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--pt-shadow-sm);
+  color: var(--pt-ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Top right, so it never covers the zoom buttons (top left) */
+.explore-map-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: auto;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.explore-map-legend-line {
+  width: 1.5rem;
+  border-top: 3px solid var(--em-boundary);
+}
+
+.explore-map-zoom-hint {
+  right: 0.75rem;
+  bottom: 1.75rem;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.explore-map-note {
+  position: relative;
+  z-index: 501;
+  margin: 0.6rem 0 0;
+  color: var(--pt-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Pins ===== */
+.explore-pin { background: none; border: 0; }
+
+.explore-pin span {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  background: var(--pt-forest-deep);
+  border: 3px solid var(--pt-gold);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.explore-pin span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--pt-white);
+}
+
+.explore-pin:hover span { transform: rotate(-45deg) scale(1.12); }
+
+.explore-pin.is-active span {
+  background: var(--pt-gold);
+  border-color: var(--pt-forest-deep);
+  transform: rotate(-45deg) scale(1.25);
+}
+
+.explore-pin.is-active span::after { background: var(--pt-forest-deep); }
+
+/* ===== Leaflet controls and tooltips in the site style ===== */
+.explore-map-canvas .leaflet-bar {
+  border: 1px solid var(--pt-border);
+  border-radius: var(--pt-radius-sm);
+  box-shadow: var(--pt-shadow-sm);
+  overflow: hidden;
+}
+
+.explore-map-canvas .leaflet-bar a {
+  color: var(--pt-forest-deep);
+  border-bottom-color: var(--pt-border);
+}
+
+.explore-map-canvas .leaflet-bar a:hover { background: var(--pt-sand-soft); }
+
+.explore-map-canvas .leaflet-tooltip {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--pt-gold);
+  border-radius: 0.4rem;
+  background: var(--pt-forest-deep);
+  color: var(--pt-white);
+  font-family: var(--pt-font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: var(--pt-shadow-md);
+}
+
+.explore-map-canvas .leaflet-tooltip-top::before { border-top-color: var(--pt-forest-deep); }
+
+/* ===== Tablet / mobile ===== */
+@media (max-width: 820px) {
+  .explore-map-layout { grid-template-columns: 1fr; }
+  .explore-map-stage { min-height: 24rem; }
+  .explore-map-canvas { min-height: 24rem; }
+  .explore-map-results { max-height: 12rem; }
+  .explore-map-zoom-hint { display: none; }
+  .explore-map-placeholder { min-height: 30rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-pin span,
+  .explore-map-search,
+  .explore-map-filter button,
+  .explore-map-results > button,
+  .explore-map-btn { transition: none; }
+  .explore-pin:hover span { transform: rotate(-45deg); }
+}

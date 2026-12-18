@@ -20,7 +20,7 @@ describe('Header two-part scroll behavior', () => {
 
   test('scrolls top bar naturally until navbar reaches top 0, then slides back on scroll up and hides on scroll down', () => {
     const { container } = render(
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header />
       </MemoryRouter>
     );

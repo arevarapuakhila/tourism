@@ -141,9 +141,9 @@ const Contact = () => {
                     <br />
                     Government of Andhra Pradesh
                     <br />
-                    Tourism Bhavan, Kakinada
+                    Regional Tourism Bhavan, Kakinada
                     <br />
-                    Polavaram District, Andhra Pradesh
+                    Serving Polavaram Tourism Circuit, Andhra Pradesh
                   </div>
                 </div>
               </div>

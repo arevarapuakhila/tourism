@@ -1,61 +1,16 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronLeft, Clock, Phone, Star, UserCheck } from 'lucide-react';
+import { ChevronLeft, Clock, Globe, Phone, Star, UserCheck } from 'lucide-react';
+import { getVisitorHubById } from '../../data/visitorDirectory';
 import '../ServiceDetail.css';
+
+const HERO_PARTICLES = [14, 32, 54, 72, 86];
 
 const TourGuide = () => {
   const { destinationId } = useParams();
-
-  const allGuides = {
-    polavaram: [
-      { id: 1, name: 'K. Satyanarayana', phone: '+91 98765 43101', experience: '8 years', rating: 5, specialty: 'Polavaram Project & Pattiseema Tours' },
-      { id: 2, name: 'P. Ramesh Babu', phone: '+91 98765 43102', experience: '6 years', rating: 4, specialty: 'Godavari Boat Corridor' }
-    ],
-    rampachodavaram: [
-      { id: 1, name: 'M. Srinivasulu', phone: '+91 98765 43111', experience: '10 years', rating: 5, specialty: 'Rampa Waterfalls & Bhupathipalem' },
-      { id: 2, name: 'K. Gopala Rao', phone: '+91 98765 43112', experience: '7 years', rating: 4, specialty: 'Agency Heritage & Trails' }
-    ],
-    maredumilli: [
-      { id: 1, name: 'R. Nageswarao', phone: '+91 98765 43121', experience: '9 years', rating: 5, specialty: 'Amruthadhara & Jalatarangini Falls' },
-      { id: 2, name: 'D. Phani Kumar', phone: '+91 98765 43122', experience: '5 years', rating: 4, specialty: 'Gudisa & Vanavihari Eco-Tours' }
-    ],
-    devipatnam: [
-      { id: 1, name: 'B. Krishna Murthy', phone: '+91 98765 43131', experience: '10 years', rating: 5, specialty: 'Gandi Pochamma & Papikondalu Gorge' },
-      { id: 2, name: 'T. Vara Lakshmi', phone: '+91 98765 43132', experience: '6 years', rating: 4, specialty: 'Riverfront & Village Heritage' }
-    ],
-    rajamahendravaram: [
-      { id: 1, name: 'Rajesh Kumar', phone: '+91 98765 43201', experience: '8 years', rating: 5, specialty: 'Godavari Ghats & Heritage' },
-      { id: 2, name: 'Venkat Rao', phone: '+91 98765 43203', experience: '10 years', rating: 5, specialty: 'Papikondalu Launch Gateway' }
-    ],
-    kadiyam: [
-      { id: 1, name: 'S. Rama Devi', phone: '+91 98765 43271', experience: '8 years', rating: 5, specialty: 'Nursery & Horticulture Tours' },
-      { id: 2, name: 'P. Nagendra', phone: '+91 98765 43272', experience: '4 years', rating: 4, specialty: 'Flower Festival Guides' }
-    ],
-    kakinada: [
-      { id: 1, name: 'K. Srinivas', phone: '+91 98765 43211', experience: '9 years', rating: 5, specialty: 'Coringa Mangrove & Coast' },
-      { id: 2, name: 'P. Ramesh', phone: '+91 98765 43213', experience: '11 years', rating: 5, specialty: 'Regional Heritage Tours' }
-    ],
-    amalapuram: [
-      { id: 1, name: 'S. Ravi Teja', phone: '+91 98765 43221', experience: '7 years', rating: 5, specialty: 'Konaseema Delta & Temples' },
-      { id: 2, name: 'K. Padma', phone: '+91 98765 43223', experience: '9 years', rating: 5, specialty: 'Village & Artisanal Circuits' }
-    ]
-  };
-
-  const destinationNames = {
-    polavaram: 'Polavaram',
-    rampachodavaram: 'Rampachodavaram',
-    maredumilli: 'Maredumilli',
-    devipatnam: 'Devipatnam',
-    rajamahendravaram: 'Rajamahendravaram',
-    kadiyam: 'Kadiyam',
-    kakinada: 'Kakinada',
-    amalapuram: 'Amalapuram'
-  };
-
-  const guides = allGuides[destinationId] || [];
-  const getDestinationName = (id) => destinationNames[id] || 'Polavaram Tourism Circuit';
-
-  const destName = getDestinationName(destinationId);
+  const hub = getVisitorHubById(destinationId);
+  const guides = hub ? hub.guides : [];
+  const destName = hub ? hub.shortName : 'Polavaram Tourism Circuit';
 
   const renderStars = (rating) => {
     const stars = [];
@@ -71,24 +26,32 @@ const TourGuide = () => {
         />
       );
     }
-    return <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} aria-label={`${rating} out of 5 stars`}>{stars}</span>;
+    return (
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} aria-label={`${rating} out of 5 stars`}>
+        {stars}
+      </span>
+    );
   };
 
   return (
     <div className="service-detail-page" style={{ paddingTop: '0', minHeight: '100vh' }}>
       <section className="service-detail-hero">
         <div className="service-detail-particles" aria-hidden="true">
-          {[14, 32, 54, 72, 86].map((left, i) => (
-            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
+          {HERO_PARTICLES.map((left, i) => (
+            <div
+              key={left}
+              className="service-detail-particle"
+              style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }}
+            />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
             <UserCheck size={15} strokeWidth={2} aria-hidden="true" />
-            <span>Licensed Guides</span>
+            <span>{hub ? `${hub.zoneLabel} · Licensed Guides` : 'Licensed Guides'}</span>
           </div>
           <h1>{destName} - Tour Guides</h1>
-          <p>Professional licensed guides for sightseeing and tours in {destName}</p>
+          <p>Official local guides for trails, river excursions, and heritage tours in {destName}</p>
         </div>
       </section>
 
@@ -128,15 +91,25 @@ const TourGuide = () => {
                   <Clock size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{guide.experience} experience</span>
                 </div>
+                {guide.languages && (
+                  <div className="pt-meta-row">
+                    <Globe size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
+                    <span>Languages: {guide.languages}</span>
+                  </div>
+                )}
               </div>
 
               <div style={{ marginBottom: '1rem' }}>
                 {renderStars(guide.rating)}
               </div>
 
-              <a href={`tel:${guide.phone}`} className="service-card-btn" style={{ textDecoration: 'none' }}>
+              <a
+                href={`tel:${guide.phone.replace(/[^+\d]/g, '')}`}
+                className="service-card-btn"
+                style={{ textDecoration: 'none' }}
+              >
                 <Phone size={14} strokeWidth={2} aria-hidden="true" />
-                <span>Call Now</span>
+                <span>Call Guide Desk</span>
               </a>
             </div>
           ))}

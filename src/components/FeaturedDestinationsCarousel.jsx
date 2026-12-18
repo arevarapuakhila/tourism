@@ -150,12 +150,12 @@ const FeaturedDestinationsCarousel = ({ items = [] }) => {
                     className="gallery-slide destinations-gallery-slide"
                     aria-label={`${item.heading}: ${item.description}`}
                     aria-hidden={!isActive}
-                    tabIndex={isActive ? 0 : -1}
+                    inert={!isActive}
                   >
                     <img
                       src={item.image}
                       alt={item.heading}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading="eager"
                       decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;

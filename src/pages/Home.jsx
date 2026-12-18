@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import WhatsNew from '../components/WhatsNew';
 import StunningWonders from '../components/StunningWonders';
 import CulturePolavaram from '../components/CulturePolavaram';
@@ -31,8 +31,13 @@ const getIntroTitlePhase = (currentTime = 0) => {
 
 const HomeVideoBackdrop = ({ status, onReady, onError }) => {
   const videoRef = useRef(null);
-  const hasAttemptedAudio = useRef(false);
+  const hasStartedMutedPlayback = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [isPaused, setIsPaused] = useState(() => (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ));
   const [introPhase, setIntroPhase] = useState('idle');
 
   useEffect(() => {
@@ -54,24 +59,32 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
 
   const startVideo = () => {
     const video = videoRef.current;
-    if (!video || hasAttemptedAudio.current) return;
-    hasAttemptedAudio.current = true;
+    if (!video || hasStartedMutedPlayback.current) return;
+    hasStartedMutedPlayback.current = true;
 
-    video.muted = false;
-    Promise.resolve(video.play?.())
-      .then(() => {
-        if (videoRef.current && !videoRef.current.muted) {
-          videoRef.current.volume = 1;
-          setIsMuted(false);
-        }
-      })
-      .catch(() => {
-        // Browsers and shared tunnels block unmuted autoplay without interaction.
-        // Keep the video running silently until the visitor enables sound.
-        video.muted = true;
-        setIsMuted(true);
-        Promise.resolve(video.play?.()).catch(() => {});
-      });
+    // WCAG 1.4.2: background video must never autoplay with sound; require explicit user action to unmute.
+    video.defaultMuted = true;
+    video.muted = true;
+    setIsMuted(true);
+    if (isPaused) {
+      video.pause?.();
+      return;
+    }
+    Promise.resolve(video.play?.()).catch(() => {});
+  };
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isPaused) {
+      setIsPaused(false);
+      Promise.resolve(video.play?.()).catch(() => {});
+      return;
+    }
+
+    video.pause?.();
+    setIsPaused(true);
   };
 
   const toggleSound = () => {
@@ -107,20 +120,29 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
           preload="auto"
           playsInline
           muted={isMuted}
-          autoPlay
+          autoPlay={!isPaused}
           loop
           onLoadedData={onReady}
           onCanPlay={() => {
             onReady();
             startVideo();
           }}
+          onPlay={() => setIsPaused(false)}
+          onPause={() => setIsPaused(true)}
           onVolumeChange={syncMuteState}
           onTimeUpdate={syncIntroPhase}
           onSeeked={syncIntroPhase}
           onError={onError}
           aria-hidden="true"
-          tabIndex="-1"
-        />
+        >
+          <track
+            kind="captions"
+            src="/godavari-captions.vtt"
+            srcLang="en"
+            label="English captions"
+            default
+          />
+        </video>
         <div
           className={`home-video-intro-layer phase-${status === 'ready' ? introPhase : 'idle'}`}
           aria-hidden="true"
@@ -141,16 +163,28 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
           </div>
         )}
       </div>
-      <button
-        type="button"
-        className="home-video-sound-toggle"
-        onClick={toggleSound}
-        aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
-        aria-pressed={!isMuted}
-      >
-        {isMuted ? <VolumeX size={16} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={2} aria-hidden="true" />}
-        <span>{isMuted ? 'Sound on' : 'Mute'}</span>
-      </button>
+      <div className="home-video-controls" role="group" aria-label="Hero video controls">
+        <button
+          type="button"
+          className="home-video-control-btn home-video-playback-toggle"
+          onClick={togglePlayback}
+          aria-label={isPaused ? 'Play background video' : 'Pause background video'}
+          aria-pressed={isPaused}
+        >
+          {isPaused ? <Play size={15} strokeWidth={2} aria-hidden="true" /> : <Pause size={15} strokeWidth={2} aria-hidden="true" />}
+          <span>{isPaused ? 'Play video' : 'Pause video'}</span>
+        </button>
+        <button
+          type="button"
+          className="home-video-control-btn home-video-sound-toggle"
+          onClick={toggleSound}
+          aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
+          aria-pressed={!isMuted}
+        >
+          {isMuted ? <VolumeX size={16} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={2} aria-hidden="true" />}
+          <span>{isMuted ? 'Sound on' : 'Mute'}</span>
+        </button>
+      </div>
     </>
   );
 };
@@ -187,12 +221,30 @@ const Home = () => {
     return () => observer.disconnect();
   }, []);
 
+  const siteOrigin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://polavaramtourism.ap.gov.in';
+  const canonicalUrl = `${siteOrigin}/`;
+  const pageTitle = 'Polavaram Tourism | Official AP Tourism Portal';
+  const pageDescription =
+    'Explore Polavaram Tourism: Papikondalu hills, Godavari river cruises, waterfalls, temples, culture, and travel planning in Andhra Pradesh.';
+
   return (
     <div className="home-experience" ref={homeContentRef}>
       <Helmet>
-        <title>Welcome to Polavaram - Official Website of Department of Tourism, Government of Andhra Pradesh</title>
-        <meta name="description" content="Polavaram Tourism official website provides text, photos, video, on travel destinations, hotels, accommodation, culture, heritage, art forms and people of God's own Country" />
-        <meta property="og:title" content="Welcome to Polavaram Tourism - Official Website of Department of Tourism, Government of Andhra Pradesh" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta
+          name="keywords"
+          content="Polavaram Tourism, Papikondalu, Godavari River, Andhra Pradesh Tourism, Maredumilli, Eco Tourism, Temples"
+        />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={`${siteOrigin}/est-logo.png`} />
+        <meta property="og:url" content={canonicalUrl} />
       </Helmet>
       <HomeVideoBackdrop
         status={videoStatus}

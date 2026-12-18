@@ -180,7 +180,7 @@ const Header = () => {
         { to: '/all-tourist-offices', label: 'Tourist Offices' }
       ]
     },
-    { to: '/trending-places', label: 'Help' },
+    { to: '/help', label: 'Help' },
     { to: '/contact', label: 'Emergency' }
   ];
 
@@ -239,9 +239,9 @@ const Header = () => {
               />
 
               <div className="header-brand-text">
-                <h1 className="header-title">
+                <span className="header-title">
                   Polavaram Tourism
-                </h1>
+                </span>
 
                 <p className="header-subtitle">
                   Government of Andhra Pradesh
@@ -364,9 +364,9 @@ const Header = () => {
                 className="header-emblem"
               />
 
-              <h1 className="header-title">
+              <span className="header-title">
                 Polavaram Tourism
-              </h1>
+              </span>
 
               <span className="header-subtitle-mobile">
                 Department of Tourism,

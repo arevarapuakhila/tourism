@@ -106,7 +106,7 @@ const PopularDestinations = ({ id }) => {
               <img
                 src={prevDest.image || fallbackCardImage}
                 alt={prevDest.heading}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 onError={handleImgError}
               />
@@ -161,7 +161,7 @@ const PopularDestinations = ({ id }) => {
               <img
                 src={nextDest.image || fallbackCardImage}
                 alt={nextDest.heading}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 onError={handleImgError}
               />

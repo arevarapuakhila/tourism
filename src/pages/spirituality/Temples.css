@@ -76,7 +76,8 @@
 }
 
 .temples-search-input:focus {
-  outline: none;
+  outline: 2px solid #214E8A;
+  outline-offset: 2px;
   border-color: #214E8A;
   box-shadow: 0 0 0 3px rgba(213, 168, 91, 0.25);
 }

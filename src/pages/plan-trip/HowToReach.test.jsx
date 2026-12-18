@@ -19,12 +19,13 @@ test('HowToReach renders responsive transport cards and centered valid YouTube v
     expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
   });
 
-  // Centered video uses verified live YouTube embed (not broken X0Lg9E0Z0kA)
+  // Centered video uses verified live Polavaram YouTube embed (not East Godavari a-qUweS6-1I or broken X0Lg9E0Z0kA)
   const iframe = screen.getByTitle('How to Reach Polavaram');
-  expect(iframe).toHaveAttribute('src', expect.stringContaining('a-qUweS6-1I'));
+  expect(iframe).toHaveAttribute('src', expect.stringContaining('Y_qgOOOb29U'));
+  expect(iframe.getAttribute('src')).not.toContain('a-qUweS6-1I');
   expect(iframe.getAttribute('src')).not.toContain('X0Lg9E0Z0kA');
   expect(screen.getByRole('link', { name: /Open video on YouTube/i })).toHaveAttribute(
     'href',
-    'https://www.youtube.com/watch?v=a-qUweS6-1I'
+    'https://www.youtube.com/watch?v=Y_qgOOOb29U'
   );
 });

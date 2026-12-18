@@ -1,202 +1,330 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BedDouble,
+  Building2,
+  Compass,
+  Home,
+  MapPin,
+  Phone,
+  Tent,
+  Trees,
+  Waves
+} from 'lucide-react';
 import './LivingFacilities.css';
 
-const livingFacilities = [
+const FILTER_OPTIONS = [
+  { id: 'all', label: 'All Stays' },
+  { id: 'forests', label: 'Maredumilli & Forests' },
+  { id: 'river', label: 'Papikondalu & River' },
+  { id: 'gateway', label: 'Gateway Hubs' }
+];
+
+const HERO_PARTICLES = [
+  { left: '12%', top: '22%', size: 5, delay: '0s' },
+  { left: '26%', top: '68%', size: 4, delay: '1.1s' },
+  { left: '42%', top: '30%', size: 6, delay: '2.2s' },
+  { left: '58%', top: '74%', size: 4, delay: '0.7s' },
+  { left: '74%', top: '26%', size: 5, delay: '1.8s' },
+  { left: '88%', top: '60%', size: 4, delay: '2.9s' }
+];
+
+const STAY_FACILITIES = [
   {
-    name: 'Hotel Rajahmundry Inn',
-    location: 'Rajahmundry',
-    type: 'Luxury Hotel',
-    rating: '4.5',
-    features: ['AC Rooms', 'Restaurant', 'Pool', 'Free WiFi'],
-    contact: '+91 98765 43210',
-    gradient: 'linear-gradient(135deg, #e0f7f9 0%, #b2ebf2 100%)'
+    id: 'vanavihari-eco-tourism',
+    zone: 'forests',
+    zoneLabel: 'Core Polavaram · Maredumilli',
+    name: 'Vanavihari Eco-Tourism',
+    location: 'Maredumilli, Polavaram District',
+    type: 'Eco-Tourism Resort',
+    features: ['Cottages', 'Community Run', 'Forest Trails', 'Local Cuisine'],
+    contact: '+91 8864 244 103',
+    contactLabel: 'Maredumilli Eco Desk',
+    gradient: 'linear-gradient(135deg, #eef7f1 0%, #d4ebd9 100%)',
+    Icon: Trees
   },
   {
-    name: 'River View Residency',
-    location: 'Rajahmundry',
-    type: 'Premium Hotel',
-    rating: '4.3',
-    features: ['Godavari View', 'Restaurant', 'Parking'],
-    contact: '+91 98765 43211',
-    gradient: 'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)'
+    id: 'jungle-star-nature-camp',
+    zone: 'forests',
+    zoneLabel: 'Core Polavaram · Maredumilli',
+    name: 'Jungle Star Nature Camp',
+    location: 'Maredumilli, Polavaram District',
+    type: 'Nature Camp',
+    features: ['Valamuru Stream', 'Campfire Area', 'Guided Walks', 'Eco Tents'],
+    contact: '+91 8864 244 103',
+    contactLabel: 'Maredumilli Eco Desk',
+    gradient: 'linear-gradient(135deg, #f3f7ee 0%, #dce8cc 100%)',
+    Icon: Tent
   },
   {
-    name: 'Kakinada Beach Resort',
-    location: 'Kakinada',
-    type: 'Beach Resort',
-    rating: '4.4',
-    features: ['Beach Access', 'AC Rooms', 'Restaurant'],
-    contact: '+91 98765 43212',
-    gradient: 'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'
+    id: 'maredumilli-forest-rest-house',
+    zone: 'forests',
+    zoneLabel: 'Core Polavaram · Maredumilli',
+    name: 'Maredumilli Forest Rest House',
+    location: 'Maredumilli, Polavaram District',
+    type: 'Forest Rest House',
+    features: ['Forest Check-Post Access', 'Budget Rooms', 'Daytime Trails'],
+    contact: '+91 8864 244 103',
+    contactLabel: 'Forest Coordinator',
+    gradient: 'linear-gradient(135deg, #f4f7f4 0%, #dde8df 100%)',
+    Icon: Home
   },
   {
-    name: 'Grand Amalapuram Hotel',
-    location: 'Amalapuram',
-    type: 'Budget Hotel',
-    rating: '4.0',
-    features: ['AC/Non-AC', 'Restaurant', 'Parking'],
-    contact: '+91 98765 43213',
-    gradient: 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)'
+    id: 'maredumilli-bamboo-hut-stays',
+    zone: 'forests',
+    zoneLabel: 'Core Polavaram · Maredumilli',
+    name: 'Bamboo Hut Accommodation Options',
+    location: 'Maredumilli Forest & Eco-Tourism Area',
+    type: 'Local Bamboo Stay',
+    features: ['Bamboo Cottages', 'Waterfall Proximity', 'Eco Zone'],
+    contact: '+91 8864 244 103',
+    contactLabel: 'Maredumilli Eco Desk',
+    gradient: 'linear-gradient(135deg, #fbf7ee 0%, #f1e3c4 100%)',
+    Icon: Tent
   },
   {
-    name: 'Hotel Pithapuram Palace',
-    location: 'Pithapuram',
-    type: 'Heritage Hotel',
-    rating: '4.2',
-    features: ['Heritage Rooms', 'Restaurant', 'Garden'],
-    contact: '+91 98765 43214',
-    gradient: 'linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%)'
+    id: 'maredumilli-forest-edge-stays',
+    zone: 'forests',
+    zoneLabel: 'Core Polavaram · Agency Belt',
+    name: 'Forest-Edge Eco Stays',
+    location: 'Maredumilli & Rampachodavaram',
+    type: 'Forest-Edge Homestay',
+    features: ['Hill Views', 'Village Hospitality', 'Waterfall Base'],
+    contact: '+91 8864 242 102',
+    contactLabel: 'Rampachodavaram Desk',
+    gradient: 'linear-gradient(135deg, #f2f6fa 0%, #dce7f2 100%)',
+    Icon: Home
   },
   {
-    name: 'Papikondalu Houseboat Stay',
-    location: 'Papikondalu',
-    type: 'Houseboat',
-    rating: '4.6',
-    features: ['River Cruise', 'Meals', 'AC Rooms'],
-    contact: '+91 98765 43215',
-    gradient: 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)'
+    id: 'island-resort',
+    zone: 'river',
+    zoneLabel: 'Core Polavaram · Papikondalu',
+    name: 'Bamboo Eco Camp',
+    location: 'Papikondalu / Polavaram River Corridor',
+    type: 'River Eco Camp',
+    features: ['Bamboo Huts', 'Gorge Scenery', 'Night Camp'],
+    contact: '+91 8811 255 101',
+    contactLabel: 'Polavaram Help Desk',
+    gradient: 'linear-gradient(135deg, #edf6fa 0%, #cde6f2 100%)',
+    Icon: Waves
   },
   {
-    name: 'Coringa Eco Lodge',
-    location: 'Coringa',
-    type: 'Eco Stay',
-    rating: '4.1',
-    features: ['Nature Walk', 'Bird Watching', 'Meals'],
-    contact: '+91 98765 43216',
-    gradient: 'linear-gradient(135deg, #f1f8e9 0%, #c5e1a5 100%)'
+    id: 'papi-river-resort',
+    zone: 'river',
+    zoneLabel: 'Core Polavaram · Pochavaram',
+    name: 'Godavari River Retreat',
+    location: 'Pochavaram Boating Corridor',
+    type: 'River Resort',
+    features: ['Boat Jetty Access', 'Riverfront Rooms', 'Andhra Meals'],
+    contact: '+91 8864 245 104',
+    contactLabel: 'Devipatnam River Desk',
+    gradient: 'linear-gradient(135deg, #e8f4f8 0%, #cbe4ed 100%)',
+    Icon: Waves
   },
   {
-    name: 'Hotel Pushpak',
-    location: 'Rajahmundry',
-    type: 'Budget Hotel',
-    rating: '4.0',
-    features: ['AC/Non-AC', '24hr Check-in', 'Restaurant'],
-    contact: '+91 98765 43217',
-    gradient: 'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)'
+    id: 'papi-homestay',
+    zone: 'river',
+    zoneLabel: 'Core Polavaram · Devipatnam',
+    name: 'Godavari Riverside Homestay',
+    location: 'Devipatnam / Gandi Pochamma Belt',
+    type: 'Nature Homestay',
+    features: ['Riverfront', 'Home-Cooked Meals', 'Boat Guidance'],
+    contact: '+91 8864 245 104',
+    contactLabel: 'Devipatnam River Desk',
+    gradient: 'linear-gradient(135deg, #f8f5ef 0%, #ebdfc8 100%)',
+    Icon: Home
   },
   {
-    name: 'Delta River Resort',
-    location: 'Kakinada',
-    type: 'Premium Resort',
-    rating: '4.5',
-    features: ['Pool', 'Spa', 'Restaurant', 'River View'],
-    contact: '+91 98765 43218',
-    gradient: 'linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%)'
+    id: 'papikondalu-eco-stay',
+    zone: 'river',
+    zoneLabel: 'Core Polavaram · Agency Gorge',
+    name: 'Papikondalu Forest Homestay',
+    location: 'Agency Forest Corridor, Polavaram District',
+    type: 'Eco Homestay',
+    features: ['Community Led', 'Bird Watching', 'Guided Trails'],
+    contact: '+91 8811 255 101',
+    contactLabel: 'Polavaram Help Desk',
+    gradient: 'linear-gradient(135deg, #eef6f4 0%, #d1e8e2 100%)',
+    Icon: Trees
+  },
+  {
+    id: 'rajahmundry-hospitality-0',
+    zone: 'gateway',
+    zoneLabel: 'Gateway Transit · Rajamahendravaram',
+    name: 'River Bay Resorts',
+    location: 'Gautama Ghat, Rajamahendravaram',
+    type: 'Resort & Dining',
+    features: ['Godavari Front', 'In-House Dining', 'Cruise Transfer Base'],
+    contact: '+91 883 244 101',
+    contactLabel: 'Gateway Tourism Desk',
+    gradient: 'linear-gradient(135deg, #edf3fa 0%, #d4e2f2 100%)',
+    Icon: Building2
+  },
+  {
+    id: 'rajahmundry-hospitality-1',
+    zone: 'gateway',
+    zoneLabel: 'Gateway Transit · Rajamahendravaram',
+    name: 'Hotel Shelton Rajamahendri',
+    location: 'Rajamahendravaram Gateway',
+    type: 'City Hotel',
+    features: ['Rail & Air Access', 'AC Rooms', '24hr Check-in'],
+    contact: '+91 883 244 101',
+    contactLabel: 'Gateway Tourism Desk',
+    gradient: 'linear-gradient(135deg, #f5f5fa 0%, #e0e2f0 100%)',
+    Icon: BedDouble
+  },
+  {
+    id: 'rajahmundry-hospitality-2',
+    zone: 'gateway',
+    zoneLabel: 'Gateway Transit · Rajamahendravaram',
+    name: 'Anand Regency',
+    location: 'Rajamahendravaram Gateway',
+    type: 'Hotel & Dining',
+    features: ['Family Rooms', 'Restaurant', 'Travel Assistance'],
+    contact: '+91 883 244 101',
+    contactLabel: 'Gateway Tourism Desk',
+    gradient: 'linear-gradient(135deg, #faf5ef 0%, #ede0d1 100%)',
+    Icon: Building2
   }
 ];
 
-const typeIcons = {
-  'Luxury Hotel': '🌴',
-  'Premium Hotel': '🏨',
-  'Beach Resort': '🏖️',
-  'Budget Hotel': '🛏️',
-  'Heritage Hotel': '🏛️',
-  'Houseboat': '🚢',
-  'Eco Stay': '🌿',
-  'Premium Resort': '🌟'
-};
-
-const ArrowLeft = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M19 12H5M12 19l-7-7 7-7" />
-  </svg>
-);
-
 const LivingFacilities = () => {
+  const [activeZone, setActiveZone] = useState('all');
+
+  const visibleFacilities = useMemo(() => (
+    activeZone === 'all'
+      ? STAY_FACILITIES
+      : STAY_FACILITIES.filter((item) => item.zone === activeZone)
+  ), [activeZone]);
+
   return (
     <div className="living-facilities-page">
       {/* Hero Section */}
       <section className="living-hero">
-        <div className="living-hero-particles">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="living-hero-particle" style={{
-              left: `${10 + Math.random() * 80}%`,
-              top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              width: `${3 + Math.random() * 5}px`,
-              height: `${3 + Math.random() * 5}px`,
-            }} />
+        <div className="living-hero-particles" aria-hidden="true">
+          {HERO_PARTICLES.map((particle, i) => (
+            <div
+              key={i}
+              className="living-hero-particle"
+              style={{
+                left: particle.left,
+                top: particle.top,
+                animationDelay: particle.delay,
+                width: `${particle.size}px`,
+                height: `${particle.size}px`
+              }}
+            />
           ))}
         </div>
 
         <div className="living-hero-content">
           <div className="living-hero-badge">
-            <span>🏡</span>
+            <BedDouble size={15} strokeWidth={2} aria-hidden="true" />
             <span>Where to Stay</span>
           </div>
-          <h1>Accommodations</h1>
-          <p>Discover the perfect accommodation for your Polavaram journey</p>
+          <h1>Polavaram Living Facilities</h1>
+          <p>
+            Eco-camps, forest rest houses, Godavari riverside stays, and nearby transit bases
+            across Maredumilli, Devipatnam, Rampachodavaram, and Papikondalu.
+          </p>
         </div>
       </section>
 
       <div className="container">
         {/* Accommodation Section */}
-        <section className="accommodation-section">
+        <section className="accommodation-section" aria-labelledby="living-facilities-heading">
           <div className="accommodation-header">
-            <div className="accommodation-badge">Stay Options</div>
-            <h2>Where to Stay</h2>
-            <p>From luxury resorts to cozy homestays, find the perfect place to rest</p>
+            <div className="accommodation-badge">Verified Stays</div>
+            <h2 id="living-facilities-heading">Stays Across the Polavaram Circuit</h2>
+            <p>
+              Confirm seasonal forest access and Papikondalu boating schedules in advance with the
+              local tourism desk before travel.
+            </p>
+
+            <div className="living-filter-bar" role="group" aria-label="Filter accommodations by region">
+              {FILTER_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`living-filter-btn${activeZone === option.id ? ' is-active' : ''}`}
+                  aria-pressed={activeZone === option.id}
+                  onClick={() => setActiveZone(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Facilities Grid */}
           <div className="facilities-grid">
-            {livingFacilities.map((facility, index) => (
-              <div
-                key={index}
-                className="facility-card"
-                style={{ '--card-gradient': facility.gradient }}
-              >
-                <div className="facility-card-bg">
-                  <div className="facility-icon-wrapper">
-                    {typeIcons[facility.type] || '🏨'}
+            {visibleFacilities.map((facility) => {
+              const IconComponent = facility.Icon;
+              return (
+                <article
+                  key={facility.id}
+                  className="facility-card"
+                  style={{ '--card-gradient': facility.gradient }}
+                >
+                  <div className="facility-card-bg">
+                    <span className="facility-zone-pill">{facility.zoneLabel}</span>
+                    <div className="facility-icon-wrapper" aria-hidden="true">
+                      <IconComponent size={26} strokeWidth={1.85} />
+                    </div>
                   </div>
-                </div>
-                <div className="facility-card-content">
-                  <div className="facility-type">{facility.type}</div>
-                  <h3 className="facility-name">{facility.name}</h3>
-                  
-                  <div className="facility-location">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span>{facility.location}</span>
-                  </div>
-                  
-                  <div className="facility-rating">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#D5A85B" stroke="#D5A85B" strokeWidth="1">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
-                    <span>{facility.rating}/5 Rating</span>
-                  </div>
+                  <div className="facility-card-content">
+                    <div className="facility-type">{facility.type}</div>
+                    <h3 className="facility-name">{facility.name}</h3>
 
-                  {/* Features as Tags */}
-                  <div className="facility-features">
-                    {facility.features.map((feature, i) => (
-                      <span key={i} className="facility-feature-tag">
-                        {feature}
-                      </span>
-                    ))}
-                  </div>
+                    <div className="facility-location">
+                      <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                      <span>{facility.location}</span>
+                    </div>
 
-                  {/* Contact */}
-                  <div className="facility-contact">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.5 19.5 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                    </svg>
-                    <span>{facility.contact}</span>
+                    <div className="facility-features">
+                      {facility.features.map((feature) => (
+                        <span key={feature} className="facility-feature-tag">
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="facility-card-actions">
+                      <a
+                        href={`tel:${facility.contact.replace(/[^+\d]/g, '')}`}
+                        className="facility-contact"
+                        aria-label={`Call ${facility.contactLabel} for ${facility.name} on ${facility.contact}`}
+                      >
+                        <Phone size={15} strokeWidth={2} aria-hidden="true" />
+                        <span>{facility.contactLabel}: {facility.contact}</span>
+                      </a>
+
+                      <Link to={`/hospitality/${facility.id}`} className="facility-detail-link">
+                        <span>View Stay Details &amp; Map</span>
+                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
 
-          {/* Back Button */}
+          {/* Advisory Note & Navigation */}
+          <div className="living-advisory-note">
+            <Compass size={18} strokeWidth={2} aria-hidden="true" />
+            <span>
+              Looking for forest check-post timings or river cruise rules? Check the{' '}
+              <Link to="/help">Polavaram Help Center</Link>.
+            </span>
+          </div>
+
           <div className="back-button-wrapper">
             <Link to="/plan-trip" className="living-back-button">
-              <ArrowLeft />
-              Back to Plan Trip
+              <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />
+              <span>Back to Plan Trip</span>
             </Link>
           </div>
         </section>

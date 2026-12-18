@@ -1088,7 +1088,7 @@ export const exploreMap = {
   tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   boundaryUrl: `${process.env.PUBLIC_URL}/polavaram-district.geojson`,
-    places: destinations
+  places: destinations
     .filter((d) => d.coordinates)
     .map((d) => ({
       id: d.id,
@@ -1100,7 +1100,7 @@ export const exploreMap = {
       image: d.image,
       imageAlt: d.heading,
       href: `/destination-page/${d.id}`,
-    })),  
+    })),
 };
 
 export const homeSectionNavigation = [
@@ -1115,8 +1115,7 @@ export const homeSectionNavigation = [
   { id: "home-spirituality", label: "Spirituality" },
   { id: "home-photo-gallery", label: "Photo Gallery" },
   { id: "home-video-gallery", label: "Video Gallery" },
-  { id: "home-explore-map", label: "Explore Map" },     // new
-
+  { id: "home-explore-map", label: "Explore Map" }
 ];
 
 export const whatsNew = [

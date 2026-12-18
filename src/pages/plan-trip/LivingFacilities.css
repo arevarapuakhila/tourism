@@ -151,6 +151,48 @@
   line-height: 1.7;
 }
 
+.living-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.living-filter-btn {
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.living-filter-btn:hover {
+  background: #EEF5FD;
+  border-color: #214E8A;
+}
+
+.living-filter-btn.is-active {
+  background: linear-gradient(135deg, #1B3B6F 0%, #214E8A 100%);
+  border-color: #1B3B6F;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(27, 59, 111, 0.22);
+}
+
+.living-filter-btn:focus-visible,
+.facility-contact:focus-visible,
+.facility-detail-link:focus-visible,
+.living-advisory-note a:focus-visible,
+.living-back-button:focus-visible {
+  outline: 2px solid #214E8A;
+  outline-offset: 2px;
+}
+
 /* ===== FACILITY CARDS GRID ===== */
 .facilities-grid {
   display: grid;
@@ -162,13 +204,14 @@
 }
 
 .facility-card {
+  display: flex;
+  flex-direction: column;
   background: white;
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   position: relative;
 }
 
@@ -198,10 +241,24 @@
 
 .facility-card-bg {
   background: var(--card-gradient, linear-gradient(135deg, #f8f9fc 0%, #f0f4f8 100%));
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.25rem 1.25rem;
   text-align: center;
   position: relative;
   overflow: hidden;
+}
+
+.facility-zone-pill {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1B3B6F;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 1;
 }
 
 .facility-card-bg::after {
@@ -227,13 +284,13 @@
   width: 56px;
   height: 56px;
   background: white;
+  color: #1B3B6F;
   border-radius: 50%;
-  margin-bottom: 0.75rem;
+  margin: 0 auto 0.25rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
   z-index: 1;
-  font-size: 1.75rem;
 }
 
 .facility-card:hover .facility-icon-wrapper {
@@ -242,9 +299,13 @@
 }
 
 .facility-card-content {
-  padding: 0 1rem 1.25rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.25rem 1.35rem;
   position: relative;
   z-index: 1;
+  text-align: center;
 }
 
 .facility-type {
@@ -333,30 +394,79 @@
   transform: translateY(-2px);
 }
 
-/* Contact Section */
+/* Contact & Actions */
+.facility-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
 .facility-contact {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 12px;
-  margin-top: auto;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.facility-contact svg {
-  color: #111111;
-  flex-shrink: 0;
-}
-
-.facility-contact span {
+  gap: 0.45rem;
+  padding: 0.62rem 0.75rem;
+  background: #F8FAFC;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  color: #111827;
+  font-size: 0.83rem;
   font-weight: 600;
-  color: #111111;
-  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.facility-contact:hover {
+  background: #EEF5FD;
+  border-color: rgba(33, 78, 138, 0.3);
+}
+
+.facility-detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #F7C95E 0%, #F2B53F 52%, #E59B24 100%);
+  border: 1px solid rgba(196, 130, 20, 0.42);
+  color: #0F2340;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 5px 14px rgba(180, 118, 16, 0.18);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.facility-detail-link:hover {
+  background: linear-gradient(135deg, #FAD67A 0%, #F5BE4F 52%, #EA9E26 100%);
+  color: #0F2340;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px rgba(180, 118, 16, 0.26);
+  transform: translateY(-1px);
+}
+
+.living-advisory-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 720px;
+  margin: 2.25rem auto 0;
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  background: #EEF5FD;
+  border: 1px solid rgba(33, 78, 138, 0.18);
+  color: #1E293B;
+  font-size: 0.92rem;
+}
+
+.living-advisory-note a {
+  color: #1B3B6F;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 /* ===== BACK BUTTON ===== */
@@ -370,22 +480,24 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, #163663 0%, #214E8A 100%);
-  color: white;
-  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #F7C95E 0%, #F2B53F 52%, #E59B24 100%);
+  border: 1px solid rgba(196, 130, 20, 0.42);
+  color: #0F2340;
+  padding: 0.95rem 2.35rem;
   border-radius: 100px;
   text-decoration: none;
   font-size: 1rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(22, 54, 99, 0.25);
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(180, 118, 16, 0.22);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  letter-spacing: 0.3px;
 }
 
 .living-back-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(22, 54, 99, 0.35);
-  color: white;
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #FAD67A 0%, #F5BE4F 52%, #EA9E26 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 24px rgba(180, 118, 16, 0.3);
+  color: #0F2340;
   text-decoration: none;
 }
 

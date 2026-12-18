@@ -15,7 +15,7 @@ const whatsNewItems = [
     heading: 'Polavaram Project',
     description: 'Learn about the Polavaram Project and its setting along the Godavari River.',
     image: polavaramDam,
-    btnText: 'Learn More',
+    btnText: 'Explore Polavaram Project',
     link: '/about'
   },
   {
@@ -215,6 +215,7 @@ const WhatsNew = ({ id }) => {
                   key={item.trackKey}
                   className={`whats-new-item ${isVisible ? 'active' : ''}`}
                   aria-hidden={!isVisible}
+                  inert={!isVisible}
                 >
                   <div className="whats-new-image">
                     {item.video ? (
@@ -223,19 +224,18 @@ const WhatsNew = ({ id }) => {
                       <img
                         src={item.image}
                         alt={item.heading}
-                        loading={i === 1 ? 'eager' : 'lazy'}
+                        loading="eager"
                         decoding="async"
                       />
                     )}
                     <div className="whats-new-overlay" />
                   </div>
                   <div className="whats-new-text">
-                    <h4>{item.heading}</h4>
+                    <h3>{item.heading}</h3>
                     <p>{item.description}</p>
                     <Link
                       to={item.link}
                       className="whats-new-btn"
-                      tabIndex={isVisible ? 0 : -1}
                     >
                       <span>{item.btnText}</span>
                       <ArrowIcon color="currentColor" />

@@ -79,7 +79,11 @@
   border-color: #214e8a;
   color: #163663;
   transform: translateY(-1px);
-  outline: none;
+}
+
+.rt-control-btn:focus-visible {
+  outline: 2px solid #214e8a;
+  outline-offset: 2px;
 }
 
 .rt-control-btn.is-active {
@@ -228,7 +232,11 @@
   background: #214e8a;
   color: #ffffff;
   transform: scale(1.06);
-  outline: none;
+}
+
+.rt-nav-arrow:focus-visible {
+  outline: 2px solid #214e8a;
+  outline-offset: 2px;
 }
 
 .rt-nav-dots {

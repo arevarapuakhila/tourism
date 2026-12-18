@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, GeoJSON, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { MapPin, Navigation, Search, X } from 'lucide-react';
@@ -19,9 +20,9 @@ const pinIcon = (active) =>
 
 function FlyTo({ place }) {
   const map = useMap();
-  const lastId = useRef(place.id);
+  const lastId = useRef(place?.id ?? null);
   useEffect(() => {
-    if (lastId.current === place.id) return; // nothing selected yet, keep the initial view
+    if (!place || lastId.current === place.id) return; // nothing selected yet, keep the initial view
     lastId.current = place.id;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) map.setView([place.lat, place.lng], 12);
@@ -55,13 +56,13 @@ function CtrlZoom() {
 }
 
 const ExplorePolavaramMap = () => {
-  const [selectedId, setSelectedId] = useState(m.places[0].id);
+  const [selectedId, setSelectedId] = useState(() => m.places?.[0]?.id ?? null);
   const [border, setBorder] = useState(null);
   const [boundaryError, setBoundaryError] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
-  const selected = m.places.find((p) => p.id === selectedId);
+  const selected = m.places.find((p) => p.id === selectedId) ?? m.places[0] ?? null;
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(m.places.map((p) => p.category))).sort()],
     []
@@ -170,36 +171,38 @@ const ExplorePolavaramMap = () => {
             </div>
           </div>
 
-          <article className="explore-map-card" aria-live="polite">
-            {selected.image ? (
-              <img
-                className="explore-map-photo"
-                src={selected.image}
-                alt={selected.imageAlt || selected.name}
-                loading="lazy"
-              />
-            ) : (
-              <div className="explore-map-photo is-placeholder" aria-hidden="true" />
-            )}
-            <div className="explore-map-card-heading">
-              <span className="explore-map-tag">{selected.category}</span>
-              <span className="explore-map-selected-label">Selected place</span>
-            </div>
-            <h3>{selected.name}</h3>
-            <p>{selected.description}</p>
-            <div className="explore-map-actions">
-              <a className="explore-map-btn is-primary" href={selected.href}>{m.exploreLabel}</a>
-              <a
-                className="explore-map-btn is-outline"
-                href={`https://www.google.com/maps/dir/?api=1&destination=${selected.lat},${selected.lng}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Navigation size={16} aria-hidden="true" />
-                {m.directionsLabel}
-              </a>
-            </div>
-          </article>
+          {selected && (
+            <article className="explore-map-card" aria-live="polite">
+              {selected.image ? (
+                <img
+                  className="explore-map-photo"
+                  src={selected.image}
+                  alt={selected.imageAlt || selected.name}
+                  loading="eager"
+                />
+              ) : (
+                <div className="explore-map-photo is-placeholder" aria-hidden="true" />
+              )}
+              <div className="explore-map-card-heading">
+                <span className="explore-map-tag">{selected.category}</span>
+                <span className="explore-map-selected-label">Selected place</span>
+              </div>
+              <h3>{selected.name}</h3>
+              <p>{selected.description}</p>
+              <div className="explore-map-actions">
+                <Link className="explore-map-btn is-primary" to={selected.href}>{m.exploreLabel}</Link>
+                <a
+                  className="explore-map-btn is-outline"
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${selected.lat},${selected.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Navigation size={16} aria-hidden="true" />
+                  {m.directionsLabel}
+                </a>
+              </div>
+            </article>
+          )}
         </div>
 
         <div className="explore-map-stage">
@@ -231,7 +234,7 @@ const ExplorePolavaramMap = () => {
                 <FitBorder data={border} />
               </>
             )}
-            {m.places.map((p) => (
+            {filteredPlaces.map((p) => (
               <Marker
                 key={p.id}
                 position={[p.lat, p.lng]}
@@ -240,7 +243,7 @@ const ExplorePolavaramMap = () => {
                 eventHandlers={{ click: () => setSelectedId(p.id) }}
               />
             ))}
-            <FlyTo place={selected} />
+            {selected && <FlyTo place={selected} />}
             <CtrlZoom />
           </MapContainer>
           <div className="explore-map-legend" aria-label="Map legend">

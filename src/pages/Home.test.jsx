@@ -5,8 +5,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
-jest.mock('../components/LazyExplorePolavaramMap', () => () => (
-  <div data-testid="lazy-explore-polavaram-map" />
+jest.mock('../components/LazyExplorePolavaramMap', () => ({ id }) => (
+  <section id={id} data-testid="lazy-explore-polavaram-map" />
 ));
 
 describe('Home hero video view', () => {
@@ -65,13 +65,7 @@ describe('Home hero video view', () => {
     expect(introLayer).toHaveClass('phase-idle');
   });
 
-  test('toggles hero video sound cleanly even when unmuted autoplay is blocked and renders Home VideoGallery with referrerPolicy', async () => {
-    // First play() call (unmuted autoplay attempt) rejects like on shared Dev Tunnel origins;
-    // subsequent muted/user-triggered play() calls resolve.
-    HTMLMediaElement.prototype.play
-      .mockImplementationOnce(() => Promise.reject(new Error('NotAllowedError')))
-      .mockImplementation(() => Promise.resolve());
-
+  test('autoplays hero video muted by default (WCAG 1.4.2), toggles sound only on user click, and renders Home VideoGallery with referrerPolicy', async () => {
     const { container } = render(
       <HelmetProvider>
         <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -83,18 +77,30 @@ describe('Home hero video view', () => {
     const video = container.querySelector('video.home-background-video');
     const backdrop = container.querySelector('.home-video-backdrop');
     const soundToggle = screen.getByRole('button', { name: /hero video sound/i });
+    const playbackToggle = screen.getByRole('button', { name: /pause background video/i });
 
-    // Sound toggle must live outside .home-video-backdrop (z-index: 0) so .hero-section never blocks clicks
+    // Video controls must live outside .home-video-backdrop (z-index: 0) so .hero-section never blocks clicks
     expect(backdrop).not.toContainElement(soundToggle);
+    expect(backdrop).not.toContainElement(playbackToggle);
+    expect(video.muted).toBe(true);
+    expect(video).not.toHaveAttribute('tabindex', '-1');
+    expect(video.querySelector('track[kind="captions"]')).toHaveAttribute('src', '/godavari-captions.vtt');
 
     await act(async () => {
       fireEvent.canPlay(video);
       await Promise.resolve();
     });
 
+    // Must remain muted after autoplay begins until the user explicitly enables sound
     expect(video.muted).toBe(true);
     expect(soundToggle).toHaveTextContent('Sound on');
     expect(soundToggle).toHaveAttribute('aria-pressed', 'false');
+
+    // User can pause and resume the background hero video (WCAG 2.2.2)
+    fireEvent.click(playbackToggle);
+    expect(screen.getByRole('button', { name: /play background video/i })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: /play background video/i }));
+    expect(screen.getByRole('button', { name: /pause background video/i })).toHaveAttribute('aria-pressed', 'false');
 
     await act(async () => {
       fireEvent.click(soundToggle);
@@ -271,5 +277,35 @@ describe('Home hero video view', () => {
     );
     expect(within(grid).queryByText('Godavari Bridges')).not.toBeInTheDocument();
     expect(within(grid).queryByText('Coringa Wildlife Sanctuary')).not.toBeInTheDocument();
+  });
+
+  test('maintains single H1, sequential headings (no H2 to H4 skips), descriptive links, and no tabindex=-1 on links', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    expect(container.querySelectorAll('h1')).toHaveLength(1);
+    expect(container.querySelectorAll('h4')).toHaveLength(0);
+    expect(container.querySelectorAll('a[tabindex="-1"]')).toHaveLength(0);
+    expect(screen.queryByRole('link', { name: /^learn more$/i })).not.toBeInTheDocument();
+  });
+
+  test('loads all Home page and carousel images eagerly without loading="lazy" deferral', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    const images = Array.from(container.querySelectorAll('img'));
+    expect(images.length).toBeGreaterThan(0);
+    const lazyImages = images.filter((img) => img.getAttribute('loading') === 'lazy');
+    expect(lazyImages).toEqual([]);
   });
 });

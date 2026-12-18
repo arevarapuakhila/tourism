@@ -146,8 +146,8 @@ const DestinationServices = () => {
             <Compass size={15} strokeWidth={2} aria-hidden="true" />
             <span>Travel Smart</span>
           </div>
-          <h1>Polavaram Service Center</h1>
-          <p>Everything you need for your Polavaram adventure</p>
+          <h1>{destinationData.name ? `${destinationData.name} Services` : 'Polavaram Service Center'}</h1>
+          <p>Official visitor offices, licensed tour guides, police helpdesks, and healthcare support</p>
         </div>
       </section>
 
@@ -209,9 +209,9 @@ const DestinationServices = () => {
 
         {/* Back Button */}
         <div className="back-button-wrapper">
-          <Link to="/trending-places" className="services-back-button">
+          <Link to="/help" className="services-back-button">
             <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
-            <span>Back to Destinations</span>
+            <span>Back to Help Center</span>
           </Link>
         </div>
       </div>

@@ -151,7 +151,7 @@ const EventDetail = () => {
                     <img 
                       src={relatedEvent.image} 
                       alt={relatedEvent.heading} 
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       style={{width:'150px',height:'150px',objectFit:'cover',borderRadius:'8px',boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}}
                     />

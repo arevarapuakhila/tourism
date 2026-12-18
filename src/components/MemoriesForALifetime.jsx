@@ -136,8 +136,9 @@ const MemoriesForALifetime = ({ id }) => {
             key={item.heading}
             src={item.image}
             alt=""
+            role="presentation"
             className={`memories-ambient-layer${index === activeIndex ? ' is-active' : ''}`}
-            loading={index === 0 ? 'eager' : 'lazy'}
+            loading="eager"
             decoding="async"
           />
         ))}
@@ -175,13 +176,13 @@ const MemoriesForALifetime = ({ id }) => {
                       to={experienceLinks[index]}
                       className="memories-showcase-slide"
                       aria-hidden={index !== activeIndex}
-                      tabIndex={index === activeIndex ? 0 : -1}
+                      inert={index !== activeIndex}
                     >
                       <img
                         src={item.image}
                         alt={item.heading}
                         className="memories-showcase-img"
-                        loading={index === 0 ? 'eager' : 'lazy'}
+                        loading="eager"
                         decoding="async"
                       />
                       <div className="memories-showcase-overlay" aria-hidden="true" />

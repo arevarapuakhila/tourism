@@ -27,7 +27,7 @@ const GatewayToPolavaram = ({ id }) => (
           <img
             src={jack_fruit}
             alt="Fresh golden jackfruit bulbs and whole jackfruit from Polavaram"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>

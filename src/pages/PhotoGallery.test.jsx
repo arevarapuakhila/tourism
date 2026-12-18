@@ -7,7 +7,7 @@ import PhotoGallery from './PhotoGallery';
 describe('PhotoGallery', () => {
   test('keeps the fixed feature layout and opens photos in the lightbox', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <PhotoGallery />
       </MemoryRouter>
     );

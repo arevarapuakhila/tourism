@@ -21,7 +21,7 @@ const PhotoFeatureCard = ({
       <img
         src={image || fallbackCardImage}
         alt={title}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="pt-photo-card__img"
         onError={(event) => {

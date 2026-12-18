@@ -63,7 +63,7 @@ const HospitalitySection = ({ destinationName, categories = [], items = [], them
                     <img
                       src={item.image || fallbackCardImage}
                       alt={item.title}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       onError={(event) => {
                         event.currentTarget.onerror = null;

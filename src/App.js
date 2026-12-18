@@ -71,11 +71,15 @@ function AppContent() {
   
   return (
     <div className="App">
+      <a href="#main-content" className="skip-to-main">
+        Skip to main content
+      </a>
       <Header />
       <ScrollToTop />
       <ScrollToTopButton />
       <BackButton />
       <main
+        id="main-content"
         key={hasPageLoadingEffects ? location.pathname : undefined}
         className={[
           location.pathname === '/' ? 'home-page' : '',
@@ -86,6 +90,7 @@ function AppContent() {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
           <Route path="/" element={<Home />} />
+                    <Route path="/help" element={<PageImports.TrendingPlaces />} />
                     <Route path="/trending-places" element={<PageImports.TrendingPlaces />} />
                     <Route path="/where-to-go" element={<PageImports.WhereToGo />} />
                     <Route path="/destinations" element={<PageImports.Destinations />} />
@@ -106,7 +111,7 @@ function AppContent() {
                     <Route path="/plan-trip" element={<PageImports.PlanTrip />} />          
                     <Route path="/photo-gallery" element={<PageImports.PhotoGallery />} />
                     <Route path="/gallery" element={<PageImports.PhotoGallery />} />
-                    <Route path="/video-gallery" element={<PageImports.PhotoGallery />} />
+                    <Route path="/video-gallery" element={<PageImports.VideoGalleryPage />} />
                     <Route path="/about" element={<PageImports.About />} />
                     <Route path="/contact" element={<PageImports.Contact />} />
                     <Route path="/services/:destinationId" element={<PageImports.DestinationServices />} />
@@ -145,7 +150,7 @@ function AppWrapper() {
 function App() {
   return (
     <HelmetProvider>
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AppWrapper />
       </Router>
     </HelmetProvider>

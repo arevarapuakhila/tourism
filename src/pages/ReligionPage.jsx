@@ -4,8 +4,8 @@ import PhotoFeatureCard from '../components/PhotoFeatureCard';
 import godavariGorgeImg from '../assets/images/dest_papi_hills.jpg';
 import rampaTempleImg from '../assets/images/explore-rampa-waterfall.jpg';
 import prabhalaTeerthamImg from '../assets/images/culture-prabhala-teertham.png';
-import churchesFallbackImg from '../assets/images/churches-background.jpeg';
-import masjidsFallbackImg from '../assets/images/masjids-background.jpeg';
+import christianHeritageImg from '../assets/images/church-st-pauls-lutheran.jpg';
+import islamicHeritageImg from '../assets/images/masjid-royal-pedda.jpg';
 import saraswatiGhatImg from '../assets/images/saraswati-ghat.png';
 import './ReligionPage.css';
 // Main spiritual journey items across Polavaram District & Nearby Godavari Circuit
@@ -45,7 +45,7 @@ const spiritualJourneyItems = [
   {
     id: 'christianity-godavari',
     heading: 'Christian Heritage (Godavari Gateway)',
-    image: churchesFallbackImg,
+    image: christianHeritageImg,
     alt: 'Historic Lutheran churches in Rajamahendravaram',
     description: 'Historic Lutheran congregations and cathedrals centered around Rajamahendravaram in East Godavari District (Nearby Gateway Circuit).',
     link: '/spirituality/churches'
@@ -53,7 +53,7 @@ const spiritualJourneyItems = [
   {
     id: 'islamic-heritage-godavari',
     heading: 'Masjids of the Godavari Belt',
-    image: masjidsFallbackImg,
+    image: islamicHeritageImg,
     alt: 'Mosques along the Godavari gateway corridor',
     description: 'Long-standing mosques such as Pedda Masjid in Rajamahendravaram serving worshippers across the East Godavari gateway corridor.',
     link: '/spirituality/masjids'

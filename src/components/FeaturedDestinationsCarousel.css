@@ -187,7 +187,11 @@
   background: #214E8A;
   border-color: #F2B53F;
   color: #FFFFFF;
-  outline: none;
+}
+
+.destinations-gallery-slider .gallery-slide-control:focus-visible {
+  outline: 2px solid #F2B53F;
+  outline-offset: 2px;
 }
 
 .destinations-gallery-counter {
@@ -247,7 +251,11 @@
   border-color: #214E8A;
   color: #111111;
   background: rgba(33, 78, 138, 0.06);
-  outline: none;
+}
+
+.destinations-gallery-autoplay:focus-visible {
+  outline: 2px solid #214E8A;
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {

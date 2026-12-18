@@ -269,7 +269,7 @@ const PlanTrip = () => {
       </div>
     </section>
 
-    <main className="trip-planner container">
+    <div className="trip-planner container">
       <section className="trip-planner-form-section" aria-labelledby="trip-planner-heading">
         <div className="trip-planner-intro">
           <span className="trip-planner-eyebrow">Start planning</span>
@@ -503,7 +503,7 @@ const PlanTrip = () => {
           </section>
         </div>
       )}
-    </main>
+    </div>
   </div>
   );
 };

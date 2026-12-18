@@ -305,7 +305,7 @@ const EventsPage = () => {
                           <img
                             src={event.image || fallbackCardImage}
                             alt={event.heading}
-                            loading={index < 6 ? 'eager' : 'lazy'}
+                            loading="eager"
                             decoding="async"
                             draggable={false}
                             className="events-showcase-card__img"
@@ -448,7 +448,7 @@ const EventsPage = () => {
                     <img
                       src={event.image || fallbackCardImage}
                       alt=""
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       className="events-calendar-item__thumb"
                       onError={(errEvent) => {

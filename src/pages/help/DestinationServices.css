@@ -285,9 +285,10 @@
 }
 
 .service-card:hover .service-card-btn {
-  background: #214E8A;
-  color: #FFFFFF;
-  border-color: #214E8A;
+  background: linear-gradient(135deg, #F7C95E 0%, #F2B53F 52%, #E59B24 100%);
+  color: #0F2340;
+  border-color: rgba(196, 130, 20, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 5px 14px rgba(180, 118, 16, 0.2);
 }
 
 /* ===== BACK BUTTON ===== */
@@ -300,24 +301,31 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: #214E8A;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #F7C95E 0%, #F2B53F 52%, #E59B24 100%);
+  color: #0F2340;
   padding: 0.9rem 2.25rem;
   border-radius: 999px;
   text-decoration: none;
   font-size: 0.96rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(22, 54, 99, 0.2);
-  transition: background-color 0.25s ease, transform 0.25s ease;
-  border: none;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(180, 118, 16, 0.22);
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  border: 1px solid rgba(196, 130, 20, 0.42);
   cursor: pointer;
 }
 
 .services-back-button:hover {
-  background: #163663;
+  background: linear-gradient(135deg, #FAD67A 0%, #F5BE4F 52%, #EA9E26 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 24px rgba(180, 118, 16, 0.3);
   transform: translateY(-2px);
-  color: #FFFFFF;
+  color: #0F2340;
   text-decoration: none;
+}
+
+.service-card:focus-visible,
+.services-back-button:focus-visible {
+  outline: 2px solid #214E8A;
+  outline-offset: 2px;
 }
 
 /* ===== RESPONSIVE ===== */

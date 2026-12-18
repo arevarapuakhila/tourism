@@ -42,14 +42,14 @@ const VideoGallery = ({ id }) => (
         margin: '0 auto',
         padding: '2rem 1.5rem'
       }}>
-        <h4 style={{
+        <h3 style={{
           fontFamily: 'Georgia, serif',
           fontSize: '1.75rem',
           fontWeight: '700',
           color: '#1a1a2e',
           marginBottom: '1rem',
           lineHeight: '1.3'
-        }}>Polavaram Tourism Video</h4>
+        }}>Polavaram Tourism Video</h3>
         <p style={{
           fontSize: '1.1rem',
           color: '#6b7280',

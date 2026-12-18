@@ -9,6 +9,7 @@ export const ExperienceDetail = lazy(() => import('./experience/ExperienceDetail
 export const DestinationDetailPage = lazy(() => import('./destination/DestinationDetailPage'));
 export const PlanTrip = lazy(() => import('./plan-trip/PlanTrip'));
 export const PhotoGallery = lazy(() => import('./PhotoGallery'));
+export const VideoGalleryPage = lazy(() => import('./VideoGalleryPage'));
 export const About = lazy(() => import('./About'));
 export const Contact = lazy(() => import('./plan-trip/Contact'));
 export const WhereToGo = lazy(() => import('./WhereToGo'));

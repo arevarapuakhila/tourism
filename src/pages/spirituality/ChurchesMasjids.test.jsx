@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Churches from './Churches';
 import Masjids from './Masjids';
 import DestinationDetailPage from '../destination/DestinationDetailPage';
+import { churchItems, masjidItems } from '../../data/spiritualityPlaces';
 
 const CurrentPath = () => {
   const { pathname } = useLocation();
@@ -97,4 +98,21 @@ test('Masjids page displays only the interactive 3D carousel and navigates to ma
   expect(screen.getByTestId('current-path')).toHaveTextContent('/destination-page/masjid-4');
   expect(screen.queryByText(/Destination not found/i)).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: /Noor Masjid/i })).toBeInTheDocument();
+});
+
+test('Every Church and Masjid item uses a distinct real photograph instead of backdrop or mismatched images', () => {
+  const churchImages = churchItems.map((item) => item.image);
+  expect(new Set(churchImages).size).toBe(churchItems.length);
+  churchImages.forEach((src) => {
+    expect(src).toBeTruthy();
+    expect(src).not.toContain('churches-background');
+  });
+
+  const masjidImages = masjidItems.map((item) => item.image);
+  expect(new Set(masjidImages).size).toBe(masjidItems.length);
+  masjidImages.forEach((src) => {
+    expect(src).toBeTruthy();
+    expect(src).not.toContain('masjids-background');
+    expect(src).not.toContain('saraswati-ghat');
+  });
 });

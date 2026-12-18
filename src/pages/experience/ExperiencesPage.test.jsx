@@ -17,7 +17,7 @@ describe('ExperiencesPage hero video and Responsible Tourism 3D interactivity', 
 
   test('renders enhanced banner video with high-res poster, preload auto, and smooth reveal', () => {
     render(
-      <MemoryRouter initialEntries={['/experiences']}>
+      <MemoryRouter initialEntries={['/experiences']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ExperiencesPage />
       </MemoryRouter>
     );
@@ -38,7 +38,7 @@ describe('ExperiencesPage hero video and Responsible Tourism 3D interactivity', 
 
   test('animates Responsible Tourism cards from 3D orbit into interactive 3D scroll and grid without altering card routes', () => {
     const { container } = render(
-      <MemoryRouter initialEntries={['/experiences']}>
+      <MemoryRouter initialEntries={['/experiences']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ExperiencesPage />
       </MemoryRouter>
     );

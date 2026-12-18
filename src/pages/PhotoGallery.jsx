@@ -45,7 +45,7 @@ const PhotoGallery = () => {
                 <img
                   src={photo.image || fallbackGalleryImage}
                   alt={photo.heading}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   onError={(event) => {
                     event.currentTarget.onerror = null;

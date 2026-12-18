@@ -202,3 +202,24 @@ test('renders interactive left-to-right butterfly animation layer on Featured De
   fireEvent.click(flights[0]);
   expect(flights[0]).toHaveClass('is-boosted');
 });
+
+test('Featured Destinations carousel loads all slide images eagerly and uses inert on offscreen slides', () => {
+  const { container } = renderDestinationsPage();
+  const slides = Array.from(container.querySelectorAll('.destinations-gallery-slide'));
+
+  expect(slides).toHaveLength(9);
+
+  const chavadikotaImg = container.querySelector('.destinations-gallery-slide img[alt="Chavadikota Viewpoint"]');
+  const jungleStarImg = container.querySelector('.destinations-gallery-slide img[alt="Jungle Star Nature Camp"]');
+  expect(chavadikotaImg).toBeInTheDocument();
+  expect(jungleStarImg).toBeInTheDocument();
+
+  slides.forEach((slide, index) => {
+    const img = slide.querySelector('img');
+    expect(img).toBeInTheDocument();
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(img.getAttribute('src')).toBeTruthy();
+    expect(slide).not.toHaveAttribute('tabindex', '-1');
+    expect(Boolean(slide.inert || slide.hasAttribute('inert'))).toBe(index !== 0);
+  });
+});

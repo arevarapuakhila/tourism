@@ -4,9 +4,16 @@ import exploreKorukondaTemple from '../assets/images/explore-korukonda-temple.jp
 import exploreKakindaRamalayam from '../assets/images/explore-kakinda-ramalayam.jpg';
 import exploreVinayakaTemple from '../assets/images/explore-vinayaka-temple.jpg';
 import exploreDeviChowk from '../assets/images/spirituality-devichowk.webp';
-import churchesFallbackImage from '../assets/images/churches-background.jpeg';
-import masjidsFallbackImage from '../assets/images/masjids-background.jpeg';
-import saraswatiGhatImage from '../assets/images/saraswati-ghat.png';
+import churchGloriaDeiImage from '../assets/images/church-gloria-dei-lutheran.jpg';
+import churchStPaulsImage from '../assets/images/church-st-pauls-lutheran.jpg';
+import churchBibleMissionImage from '../assets/images/church-bible-mission-cathedral.jpg';
+import churchNmeLutheranImage from '../assets/images/church-nme-lutheran.jpg';
+import churchEvangelicalImage from '../assets/images/church-evangelical-fellowship.jpg';
+import masjidRoyalPeddaImage from '../assets/images/masjid-royal-pedda.jpg';
+import masjidGhaziSyedImage from '../assets/images/masjid-ghazi-syed.jpg';
+import masjidAhlEHadeesImage from '../assets/images/masjid-ahl-e-hadees.jpg';
+import masjidNoorImage from '../assets/images/masjid-noor.jpg';
+import masjidDalGalliImage from '../assets/images/masjid-dal-galli.jpg';
 import annavaramTempleImage from '../assets/images/annavaram-satyanarayana-temple.png';
 import draksharamamTempleImage from '../assets/images/draksharamam-bhimeswara-temple.png';
 import antarvediTempleImage from '../assets/images/antarvedi-lakshmi-narasimha-temple.png';
@@ -165,7 +172,7 @@ export const churchItems = [
   {
     id: 'church-1',
     title: 'Gloria Dei Parish Lutheran Church',
-    image: churchesFallbackImage,
+    image: churchGloriaDeiImage,
     description: 'AELC Lutheran church serving the Christian community in Rajamahendravaram (Nearby Godavari Circuit).',
     location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
     district: 'East Godavari District',
@@ -176,7 +183,7 @@ export const churchItems = [
   {
     id: 'church-2',
     title: "St. Paul's Lutheran Church",
-    image: churchesFallbackImage,
+    image: churchStPaulsImage,
     description: 'Historic Lutheran church in Church Peta, Rajamahendravaram (Nearby Godavari Circuit).',
     location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
     district: 'East Godavari District',
@@ -187,7 +194,7 @@ export const churchItems = [
   {
     id: 'church-3',
     title: 'Bible Mission Cathedral',
-    image: churchesFallbackImage,
+    image: churchBibleMissionImage,
     description: 'Regional Christian worship centre along the Godavari corridor (Nearby Godavari Circuit).',
     location: 'Rajamahendravaram / East Godavari Belt (Nearby Circuit)',
     district: 'East Godavari District',
@@ -198,7 +205,7 @@ export const churchItems = [
   {
     id: 'church-4',
     title: 'NME Lutheran Church',
-    image: churchesFallbackImage,
+    image: churchNmeLutheranImage,
     description: 'Community church offering quiet prayer and fellowship in the nearby Godavari corridor.',
     location: 'East Godavari & Polavaram Gateway Belt (Nearby Circuit)',
     district: 'East Godavari District',
@@ -209,7 +216,7 @@ export const churchItems = [
   {
     id: 'church-5',
     title: "Laymen's Evangelical Fellowship",
-    image: churchesFallbackImage,
+    image: churchEvangelicalImage,
     description: 'Local evangelical fellowship serving congregations in the surrounding Godavari gateway towns.',
     location: 'East Godavari Gateway Circuit (Nearby Circuit)',
     district: 'East Godavari District',
@@ -223,7 +230,7 @@ export const masjidItems = [
   {
     id: 'masjid-1',
     title: 'Royal Mosque (Pedda Masjid)',
-    image: saraswatiGhatImage,
+    image: masjidRoyalPeddaImage,
     description: 'Historic Pedda Masjid in Mangalavaripeta, Rajamahendravaram (Nearby Godavari Gateway).',
     location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
     district: 'East Godavari District',
@@ -234,7 +241,7 @@ export const masjidItems = [
   {
     id: 'masjid-2',
     title: 'Ghazi Syed Ababakarsha Masjid',
-    image: masjidsFallbackImage,
+    image: masjidGhaziSyedImage,
     description: 'Community masjid serving worshippers in the surrounding Godavari belt (Nearby Circuit).',
     location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
     district: 'East Godavari District',
@@ -245,7 +252,7 @@ export const masjidItems = [
   {
     id: 'masjid-3',
     title: 'Masjid-E-Ahl-E-Hadees',
-    image: masjidsFallbackImage,
+    image: masjidAhlEHadeesImage,
     description: 'Serene masjid for daily prayers in the surrounding Godavari corridor (Nearby Circuit).',
     location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
     district: 'East Godavari District',
@@ -256,7 +263,7 @@ export const masjidItems = [
   {
     id: 'masjid-4',
     title: 'Noor Masjid',
-    image: masjidsFallbackImage,
+    image: masjidNoorImage,
     description: 'Neighbourhood mosque serving local families in the surrounding Godavari belt (Nearby Circuit).',
     location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
     district: 'East Godavari District',
@@ -267,7 +274,7 @@ export const masjidItems = [
   {
     id: 'masjid-5',
     title: 'Dal Galli Masjid',
-    image: masjidsFallbackImage,
+    image: masjidDalGalliImage,
     description: 'Community mosque offering peaceful prayer space in the Godavari gateway region.',
     location: 'Godavari Gateway Belt, East Godavari District (Nearby Circuit)',
     district: 'East Godavari District',

@@ -5,7 +5,7 @@ import { buildYouTubeEmbedUrl } from '../../utils/youtube';
 import './PlanTrip.css';
 import './HowToReach.css';
 
-const HOW_TO_REACH_VIDEO_ID = 'a-qUweS6-1I';
+const HOW_TO_REACH_VIDEO_ID = 'Y_qgOOOb29U';
 
 const transportOptions = [
   {

@@ -199,7 +199,7 @@ const SacredShowcaseCarousel = ({
                           src={item.image}
                           alt={item.title}
                           className="sacred-showcase__img"
-                          loading={isVisible ? 'eager' : 'lazy'}
+                          loading="eager"
                           decoding="async"
                           onError={(event) => {
                             if (backdropImage) {
@@ -223,7 +223,7 @@ const SacredShowcaseCarousel = ({
                           src={item.image}
                           alt={item.title}
                           className="sacred-showcase__img"
-                          loading={isVisible ? 'eager' : 'lazy'}
+                          loading="eager"
                           decoding="async"
                           onError={(event) => {
                             if (backdropImage) {

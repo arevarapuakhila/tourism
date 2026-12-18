@@ -5,6 +5,10 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
+jest.mock('../components/LazyExplorePolavaramMap', () => () => (
+  <div data-testid="lazy-explore-polavaram-map" />
+));
+
 describe('Home hero video view', () => {
   beforeEach(() => {
     jest.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());

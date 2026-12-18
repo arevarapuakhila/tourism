@@ -150,13 +150,24 @@
   box-shadow: 0 6px 16px rgba(242, 139, 56, 0.28);
 }
 
-/* Grid & Card Refinements */
+/* ===== ALTERNATING BENTO / MOSAIC GRID (1 Large 2x2 + 4 Small 1x1) ===== */
 .destinations-menu-page .destination-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 235px;
+  grid-auto-flow: dense;
+  gap: 1.5rem;
   margin-bottom: 1.5rem;
+}
+
+.destinations-menu-page .pt-photo-card-link {
+  display: block;
+  height: 100%;
 }
 
 .destinations-menu-page .pt-photo-card {
   position: relative;
+  height: 100%;
   border-radius: 14px;
   border: 1px solid rgba(217, 199, 163, 0.45);
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
@@ -166,6 +177,56 @@
     border-color 350ms ease;
 }
 
+/* Block A (Items 1, 19, 37...): large card top LEFT, 4 small on the right, 4 small below */
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(18n + 1) {
+  grid-column: 1 / span 2;
+  grid-row: span 2;
+}
+
+/* Block B (Items 10, 28, 46...): large card top RIGHT, 4 small on the left, 4 small below */
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(18n + 10) {
+  grid-column: 3 / span 2;
+  grid-row: span 2;
+}
+
+/* Typography & Spacing for Large 2x2 Cards */
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 1) .pt-photo-card__content,
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 10) .pt-photo-card__content {
+  padding: 1.85rem;
+}
+
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 1) .pt-photo-card__title,
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 10) .pt-photo-card__title {
+  font-size: 1.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 1) .pt-photo-card__desc,
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 10) .pt-photo-card__desc {
+  font-size: 0.96rem;
+  -webkit-line-clamp: 3;
+}
+
+/* Typography & Spacing for Compact 1x1 Cards */
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:not(:nth-child(10n + 1)):not(:nth-child(10n + 10)) .pt-photo-card__content {
+  padding: 1rem 1.05rem 0.95rem;
+}
+
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:not(:nth-child(10n + 1)):not(:nth-child(10n + 10)) .pt-photo-card__title {
+  font-size: 1.08rem;
+  margin-bottom: 0.25rem;
+}
+
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:not(:nth-child(10n + 1)):not(:nth-child(10n + 10)) .pt-photo-card__desc {
+  display: none;
+}
+
+.destinations-menu-page .destination-menu-grid > .pt-photo-card-link:not(:nth-child(10n + 1)):not(:nth-child(10n + 10)) .pt-photo-card__explore {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+}
+
+/* Card Shimmer, Hover & Gallery Refinements */
 .destinations-menu-page .pt-photo-card::after {
   position: absolute;
   top: -35%;
@@ -439,6 +500,21 @@
   outline-offset: 2px;
 }
 
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .destinations-menu-page .destination-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 1.1rem;
+  }
+
+  .destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 1),
+  .destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 10) {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+}
+
 @media (max-width: 767px) {
   .destinations-explore-section {
     padding-top: 0.85rem;
@@ -449,6 +525,25 @@
     margin-bottom: 1rem;
     padding-bottom: 0.9rem;
     gap: 0.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .destinations-menu-page .destination-menu-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 250px;
+    gap: 0.9rem;
+  }
+
+  .destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 1),
+  .destinations-menu-page .destination-menu-grid > .pt-photo-card-link:nth-child(10n + 10) {
+    grid-column: 1 / -1;
+    grid-row: span 1;
+  }
+
+  .destinations-menu-page .destination-menu-grid > .pt-photo-card-link:not(:nth-child(10n + 1)):not(:nth-child(10n + 10)) .pt-photo-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
   }
 }
 

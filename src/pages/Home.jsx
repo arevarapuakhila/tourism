@@ -14,6 +14,7 @@ import VideoGallery from '../components/VideoGallery';
 import SectionDots from '../components/SectionDots';
 import { heroSlides } from '../data/content';
 import heroPoster from '../assets/images/dest_papi_hills.jpg';
+import LazyExplorePolavaramMap from '../components/LazyExplorePolavaramMap';
 
 const Hero = () => (
   <section id="home-hero" className="hero-section" aria-label="Polavaram showcase">
@@ -210,6 +211,7 @@ const Home = () => {
       <div className="home-scroll-section"><Spirituality id="home-spirituality" /></div>
       <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery id="home-photo-gallery" /></div>
       <div className="home-scroll-section"><VideoGallery id="home-video-gallery" /></div>
+      <div className="home-scroll-section"><LazyExplorePolavaramMap id="home-explore-map" /></div>
     </div>
   );
 };

@@ -2274,20 +2274,37 @@
       }
 
       .gallery-slide-indicator {
-        width: 10px;
-        height: 10px;
+        position: relative;
+        width: 24px;
+        height: 24px;
         padding: 0;
         border: 0;
-        border-radius: 50%;
-        background: #c8c8c8;
+        border-radius: 999px;
+        background: transparent;
         cursor: pointer;
-        transition: width 180ms ease, border-radius 180ms ease, background 180ms ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gallery-slide-indicator::after {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #94A3B8;
+        transition: transform 180ms ease, background-color 180ms ease;
       }
 
       .gallery-slide-indicator.active {
+        width: 36px;
+        background: transparent;
+      }
+
+      .gallery-slide-indicator.active::after {
         width: 28px;
         border-radius: 8px;
-        background: #ff9d00;
+        background: #B45309;
       }
 
       @media (max-width: 600px) {
@@ -2743,6 +2760,10 @@
        text-decoration: none;
        font-size: 0.88rem;
        font-weight: 600;
+       min-height: 28px;
+       padding: 2px 4px;
+       display: inline-flex;
+       align-items: center;
      }
 
      .footer-section-links a:hover,
@@ -2787,7 +2808,7 @@
      }
 
      .footer-btn-secondary {
-       background: rgba(57, 169, 232, 0.16);
+       background: linear-gradient(135deg, rgba(57, 169, 232, 0.24) 0%, rgba(33, 78, 138, 0.38) 100%);
        color: #FFFFFF !important;
        border: 1px solid rgba(184, 229, 255, 0.42);
      }
@@ -3385,8 +3406,8 @@
      /* ===== SCROLL TO TOP ===== */
      .scroll-to-top {
        position: fixed;
-       bottom: 1.75rem;
-       right: 1.75rem;
+       bottom: 1.55rem;
+       right: 16.5rem;
        width: 46px;
        height: 46px;
        background: #214E8A;
@@ -3395,7 +3416,7 @@
        border-radius: 50%;
        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
        cursor: pointer;
-       z-index: 40;
+       z-index: 940;
        opacity: 0;
        visibility: hidden;
        transform: translateY(8px);
@@ -3428,6 +3449,29 @@
      .scroll-to-top svg.progress-circle path {
        stroke: #D5A85B;
        stroke-width: 6px;
+     }
+
+     @media (max-width: 991px) {
+       .scroll-to-top {
+         right: 13.4rem;
+         bottom: 1.35rem;
+         width: 42px;
+         height: 42px;
+       }
+     }
+
+     @media (max-width: 639px) {
+       .scroll-to-top {
+         right: 10.2rem;
+         bottom: 1.15rem;
+         width: 40px;
+         height: 40px;
+       }
+     }
+
+     /* Keep scroll-to-top neatly beside the minimized guide pill */
+     .App:has(.tgc-root--minimized) .scroll-to-top {
+       right: 7.5rem;
      }
 
      /* ===== HERO DOTS ===== */
@@ -3486,7 +3530,7 @@
        height: 10px;
        border-radius: 9999px;
        background: #C4CCD4;
-       transition: width 0.25s ease, background-color 0.25s ease;
+       transition: transform 0.25s ease, background-color 0.25s ease;
      }
 
      .whats-new-dot.active {
@@ -3545,7 +3589,7 @@
 
       .route-loading {
         display: grid;
-        min-height: 45vh;
+        min-height: 100vh;
         place-items: center;
         color: #111111;
         font-weight: 600;
@@ -4586,7 +4630,7 @@
        justify-content: center;
        padding-inline-start: 0.36em;
        color: rgba(255, 255, 255, 0.96);
-       font-family: 'Montserrat', 'Inter', 'IBM Plex Sans', sans-serif;
+       font-family: 'Inter', 'IBM Plex Sans', sans-serif;
        font-size: clamp(1.25rem, min(4.3vh, 6.2vw), 3.1rem);
        font-weight: 800;
        line-height: 1;
@@ -4659,20 +4703,17 @@
      @keyframes home-video-word-resolve {
        0% {
          opacity: 0;
-         letter-spacing: 0.56em;
-         filter: blur(4px);
+         transform: scale(1.08) translateY(8px);
        }
        38% {
-         opacity: 0.35;
+         opacity: 0.45;
        }
        72% {
-         opacity: 0.92;
-         filter: blur(0.6px);
+         opacity: 0.94;
        }
        100% {
          opacity: 1;
-         letter-spacing: 0.36em;
-         filter: blur(0);
+         transform: scale(1) translateY(0);
        }
      }
 
@@ -4735,8 +4776,8 @@
      .home-video-controls {
        position: fixed;
        z-index: 45;
-       right: 1.5rem;
-       bottom: 1.5rem;
+       right: 16.5rem;
+       bottom: 1.65rem;
        display: inline-flex;
        align-items: center;
        gap: 0.5rem;
@@ -4745,7 +4786,7 @@
      }
 
      .App:has(.scroll-to-top.visible) .home-video-controls {
-       right: 5.5rem;
+       right: 20.25rem;
      }
 
      .home-video-control-btn,
@@ -4784,8 +4825,14 @@
          bottom: 0.9rem;
        }
 
+       .home-video-controls {
+         right: 10.2rem;
+         bottom: 1rem;
+       }
+
        .App:has(.scroll-to-top.visible) .home-video-controls {
-         right: 4.5rem;
+         right: 10.2rem;
+         bottom: 4.1rem;
        }
 
        .home-video-control-btn,
@@ -5179,7 +5226,7 @@
        border-radius: 50%;
        background: rgba(255, 255, 255, 0.42);
        cursor: pointer;
-       transition: width 240ms ease, border-radius 240ms ease, background-color 240ms ease;
+       transition: transform 240ms ease, background-color 240ms ease;
      }
 
      .memories-carousel-dot.active {

@@ -1,18 +1,18 @@
-import papi_hills from "../assets/images/dest_papi_hills.jpg";
+import papi_hills from "../assets/images/dest_papi_hills.webp";
 import amruthadhara_waterfall from "../assets/images/dest_amruthadhara_waterfall.jpg";
 import peddapuram from "../assets/images/dest_peddapuram.jpg";
-import jalataranginiWaterfallsImage from "../assets/images/jalatarangini-waterfalls.png";
+import jalataranginiWaterfallsImage from "../assets/images/jalatarangini-waterfalls.webp";
 import swarnadharaWaterfallsImage from "../assets/images/Swarnadhara-Waterfalls.webp";
-import bhupathipalemReservoirImage from "../assets/images/bhupathipalem-reservoir.png";
+import bhupathipalemReservoirImage from "../assets/images/bhupathipalem-reservoir.webp";
 import sokuleruVaguViewpointImage from "../assets/images/sokuleru-vagu-viewpoint.png";
 import pinjarakondaImage from "../assets/images/pinjarakonda.png";
 import seethapalliImage from "../assets/images/seethapalli.png";
-import rampachodavaramForestImage from "../assets/images/rampachodavaram-forest.png";
+import rampachodavaramForestImage from "../assets/images/rampachodavaram-forest.webp";
 import addateegalaForestImage from "../assets/images/addateegala-forest.png";
 import addateegalaForestRoadImage from "../assets/images/addateegala-forest.jpg";
 import jungleStarNatureCampImage from "../assets/images/jungle-star-nature-camp.jpg";
 import maredumalliEcoTourismImage from "../assets/images/maredumalli-eco-tourism.jpg";
-import chinturuForestRegionImage from "../assets/images/chinturu-forest-region.jpg";
+import chinturuForestRegionImage from "../assets/images/chinturu-forest-region.webp";
 import mothugudemForestRegionImage from "../assets/images/mothugudem-forest-region.jpg";
 import gudisaHillImage from "../assets/images/gudisa-hill.jpg";
 import chavadikotaImage from "../assets/images/chavadikota.jpg";
@@ -24,8 +24,8 @@ import valasaWaterfallsImage from "../assets/images/valasa-waterfalls.jpg";
 import rampaWaterfallsImage from "../assets/images/rampa-waterfalls.jpg";
 import rakotaWaterfallsImage from "../assets/images/rakota-waterfalls.jpg";
 import godavari_pushkaram from "../assets/images/event-godavari-pushkaram.jpg";
-import godavari_river from "../assets/images/event-godavari-river.jpg";
-import kadiyam_flower_festival from "../assets/images/event-kadiyam-flower-festival.png";
+import godavari_river from "../assets/images/event-godavari-river.webp";
+import kadiyam_flower_festival from "../assets/images/event-kadiyam-flower-festival.webp";
 import prabhala_teertham from "../assets/images/event-prabhala-teertham.png";
 import veerallamma_jatara from "../assets/images/event-veerallamma-jatara.png";
 import bapanamma_jatara from "../assets/images/event-bapanamma-jatara.png";
@@ -36,24 +36,24 @@ import satyanarayana_swamy_kalyanotsavam from "../assets/images/event-satyanaray
 import kukkuteswara_swamy_utsavalu from "../assets/images/event-kukkuteswara-swamy-utsavalu.png";
 import samarlakota_temple_utsavalu from "../assets/images/event-samarlakota-temple-utsavalu.png";
 import muramalla_kalyanotsavam from "../assets/images/event-muramalla-kalyanotsavam.png";
-import konaseema_sankranti_sambaralu from "../assets/images/event-konaseema-sankranti-sambaralu.png";
+import konaseema_sankranti_sambaralu from "../assets/images/event-konaseema-sankranti-sambaralu.webp";
 import godavari_pushkaralu from "../assets/images/event-godavari-pushkaralu.png";
 import karthika_deepotsavam from "../assets/images/event-karthika-deepotsavam.png";
 import sri_rama_navami from "../assets/images/event-sri-rama-navami.png";
 import devi_navaratri_mahotsavam from "../assets/images/event-devi-navaratri-mahotsavam.png";
 import brochure_amalapuram from "../assets/images/brochure-amalapuram-brochure.jpg";
-import exploreCoringaWildlife from "../assets/images/explore-coringa-willdlife.jpg";
-import explorePapiHill from "../assets/images/explore-papi-hill.jpg";
-import exploreMaridimilliHill from "../assets/images/explore-maredimilli-hill.jpg";
+import exploreCoringaWildlife from "../assets/images/explore-coringa-willdlife.webp";
+import explorePapiHill from "../assets/images/explore-papi-hill.webp";
+import exploreMaridimilliHill from "../assets/images/explore-maredimilli-hill.webp";
 import heritageCottonBridge from "../assets/images/heritage-cottonbridge.webp";
-import jack_fruit from "../assets/images/jack-fruit.jpg";
-import memories_village_life from "../assets/images/memories-village-life-hq.jpg";
-import memories_trekking from "../assets/images/memories-trekking-hq.jpg";
-import memories_agri_tourism from "../assets/images/memories-agri-tourism-hq.jpg";
-import memories_cuisine from "../assets/images/memories-cuisine.jpg";
+import jack_fruit from "../assets/images/jack-fruit.webp";
+import memories_village_life from "../assets/images/memories-village-life-hq.webp";
+import memories_trekking from "../assets/images/memories-trekking-hq.webp";
+import memories_agri_tourism from "../assets/images/memories-agri-tourism-hq.webp";
+import memories_cuisine from "../assets/images/memories-cuisine.webp";
 import memories_artforms from "../assets/images/memories-artforms.jpg";
 import memories_monsoon from "../assets/images/memories-monsoon-hq.jpg";
-import memories_river_cruise from "../assets/images/memories-river c-ruise.jpg";
+import memories_river_cruise from "../assets/images/memories-river c-ruise.webp";
 import responsible_farm from "../assets/images/responsible-farm.jpg";
 import responsible_pottery from "../assets/images/responsible-pottery.jpg";
 import responsible_coconut from "../assets/images/responsible-coconut.jpg";
@@ -92,7 +92,7 @@ import yeleruReservoirImage from "../assets/images/yeleru-reservoir.png";
 import polavaramDamImage from "../assets/images/polavaram-dam.jpg";
 import saraswatiGhatImage from "../assets/images/saraswati-ghat.png";
 import cuisine_cheera_menu from "../assets/images/cuisine-cheera-menu.jpg";
-import culture_festivities from "../assets/images/culture-festivities.png";
+import culture_festivities from "../assets/images/culture-festivities.webp";
 
 const BREADCRUMB_CATEGORY_MAP = {
   'river islands': 'rivers',
@@ -1114,8 +1114,7 @@ export const homeSectionNavigation = [
   { id: "home-popular-destinations", label: "Popular Destinations" },
   { id: "home-spirituality", label: "Spirituality" },
   { id: "home-photo-gallery", label: "Photo Gallery" },
-  { id: "home-video-gallery", label: "Video Gallery" },
-  { id: "home-explore-map", label: "Explore Map" }
+  { id: "home-video-gallery", label: "Video Gallery" }
 ];
 
 export const whatsNew = [

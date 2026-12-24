@@ -3,6 +3,9 @@ import { useParams, Link } from 'react-router-dom';
 import { Ambulance, ArrowRight, Bus, Camera, ChevronRight, Flame, MapPin, Phone, Plane, Siren, TrainFront } from 'lucide-react';
 import { destinations } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
+import HospitalitySection, { getHospitalityTheme } from '../../components/HospitalitySection';
+import { getDestinationHospitality } from '../../data/destinationHospitality';
 import './DestinationDetail.css';
 
 const getNearbyDestinationPath = (nearbyDest) => {
@@ -38,7 +41,9 @@ const NearbyDestinationDetail = () => {
     quickInfo: dest.quickInfo || {},
     howToReach: dest.howToReach || {},
     nearbyDestinations: dest.nearbyDestinations || [],
-    hospitalityServices: dest.hospitalityServices || { categories: [], items: [] },
+    hospitalityServices: dest.hospitalityServices?.items?.length
+      ? dest.hospitalityServices
+      : getDestinationHospitality(dest.location),
     topLinks: dest.topLinks || []
   };
 
@@ -193,27 +198,19 @@ const NearbyDestinationDetail = () => {
                 width: '100%',
                 height: '220px',
                 borderRadius: '12px',
-                overflow: 'hidden',
-                cursor: 'pointer'
+                overflow: 'hidden'
               }}>
                 {dest.coordinates ? (
-                  <a
-                    href={`https://www.google.com/maps?q=${dest.coordinates.lat},${dest.coordinates.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ display: 'block', width: '100%', height: '100%' }}
-                  >
-                    <iframe
-                      src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${dest.coordinates.lat},${dest.coordinates.lng}&center=${dest.coordinates.lat},${dest.coordinates.lng}&zoom=14`}
-                      width="100%"
-                      height="100%"
-                      style={{ border: 'none', pointerEvents: 'none' }}
-                      allowFullScreen=""
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title={`Map of ${dest.heading}`}
-                    />
-                  </a>
+                  <LocationMapEmbed
+                    lat={dest.coordinates.lat}
+                    lng={dest.coordinates.lng}
+                    title={dest.heading}
+                    location={dest.location}
+                    externalUrl={`https://www.google.com/maps?q=${dest.coordinates.lat},${dest.coordinates.lng}`}
+                    zoom={13}
+                    height={220}
+                    compact
+                  />
                 ) : (
                   <div style={{
                     width: '100%',
@@ -769,66 +766,14 @@ const NearbyDestinationDetail = () => {
         ) : null)}
 
         {/* Hospitality Services */}
-        <div id="hospitality" style={{ marginBottom: '4rem' }}>
-          <h2 style={{
-            fontSize: '3rem',
-            fontFamily: 'Georgia, serif',
-            fontWeight: '400',
-            textAlign: 'center',
-            marginBottom: '1rem',
-            color: '#333'
-          }}>
-            Hospitality Services
-          </h2>
-          <p style={{
-            textAlign: 'center',
-            fontSize: '16px',
-            color: '#666',
-            marginBottom: '2rem'
-          }}>
-            Here's a wide range of accredited hospitality services available in {dest.heading}.
-          </p>
-
-          {/* Category Tabs */}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '1rem',
-            marginBottom: '2rem',
-            flexWrap: 'wrap'
-          }}>
-            {destData.hospitalityServices.categories.map((category, index) => (
-              <button
-                key={index}
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  border: '1px solid #214E8A',
-                  background: 'white',
-                  color: '#111111',
-                  borderRadius: '25px',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: '500'
-                }}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* Hospitality Grid */}
-          <div className="pt-photo-grid">
-            {destData.hospitalityServices.items.map((item, index) => (
-              <PhotoFeatureCard
-                key={index}
-                image={item.image}
-                title={item.title}
-                description={item.description || `Accredited hospitality option near ${dest.heading}`}
-                showExplore={false}
-              />
-            ))}
-          </div>
-        </div>
+        {destData.hospitalityServices.items.length > 0 && (
+          <HospitalitySection
+            destinationName={dest.heading}
+            categories={destData.hospitalityServices.categories}
+            items={destData.hospitalityServices.items}
+            theme={getHospitalityTheme(id, dest.category)}
+          />
+        )}
       </div>
 
       {/* Scroll to Top Button */}

@@ -119,7 +119,7 @@
 
 .destination-search-clear:hover,
 .destination-search-clear:focus-visible {
-  background: #F28B38;
+  background: #B45309;
   color: #FFFFFF;
 }
 
@@ -144,10 +144,10 @@
 }
 
 .destinations-menu-page .destination-category-menu-button.active {
-  background: #F28B38;
-  border-color: #F28B38;
+  background: #B45309;
+  border-color: #B45309;
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(242, 139, 56, 0.28);
+  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
 }
 
 /* Grid & Card Refinements */
@@ -361,8 +361,8 @@
 
 .destinations-row-reset-btn:hover,
 .destinations-row-reset-btn:focus-visible {
-  background: #F28B38;
-  border-color: #F28B38;
+  background: #B45309;
+  border-color: #B45309;
   color: #FFFFFF;
 }
 
@@ -418,8 +418,8 @@
   gap: 0.4rem;
   padding: 0.6rem 1.35rem;
   border-radius: 999px;
-  border: 1px solid #F28B38;
-  background: #F28B38;
+  border: 1px solid #B45309;
+  background: #B45309;
   color: #FFFFFF;
   font-size: 0.88rem;
   font-weight: 600;

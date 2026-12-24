@@ -97,4 +97,53 @@ describe('App root', () => {
 
     expect(mainSources).toEqual(['src/App.js']);
   });
+
+  test('setupProxy prevents cache-write errors on MP4 byte-range streams and public/_headers is configured', () => {
+    const setupProxy = require('./setupProxy');
+    let registeredMiddleware = null;
+    setupProxy({
+      use: (fn) => { registeredMiddleware = fn; }
+    });
+    expect(typeof registeredMiddleware).toBe('function');
+
+    // Simulate a Range request for godavari.mp4 where downstream serve-static tries to overwrite Cache-Control
+    const req = {
+      url: '/godavari.mp4',
+      headers: { range: 'bytes=0-1023', 'if-none-match': '"abc"', 'if-range': '"abc"' }
+    };
+    const headers = {};
+    const res = {
+      setHeader: (k, v) => { headers[k.toLowerCase()] = v; },
+      removeHeader: (k) => { delete headers[k.toLowerCase()]; },
+      writeHead: () => {}
+    };
+    registeredMiddleware(req, res, () => {
+      res.setHeader('Cache-Control', 'public, max-age=0');
+      res.setHeader('ETag', 'W/"abc"');
+      res.writeHead(206);
+    });
+
+    expect(req.headers['if-none-match']).toBeUndefined();
+    expect(req.headers['if-range']).toBeUndefined();
+    expect(headers['cache-control']).toBe('no-store, no-transform');
+    expect(headers['accept-ranges']).toBe('bytes');
+    expect(headers.etag).toBeUndefined();
+
+    // Non-media routes pass through untouched
+    const htmlHeaders = {};
+    const htmlRes = {
+      setHeader: (k, v) => { htmlHeaders[k.toLowerCase()] = v; },
+      removeHeader: () => {},
+      writeHead: () => {}
+    };
+    let nextCalled = false;
+    registeredMiddleware({ url: '/destinations', headers: {} }, htmlRes, () => { nextCalled = true; });
+    expect(nextCalled).toBe(true);
+    expect(htmlHeaders['cache-control']).toBeUndefined();
+
+    // Production static hosting header file exists
+    const headersFile = fs.readFileSync(path.join(process.cwd(), 'public', '_headers'), 'utf8');
+    expect(headersFile).toContain('/*.mp4');
+    expect(headersFile).toContain('Cache-Control: no-store, no-transform');
+  });
 });

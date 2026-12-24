@@ -62,8 +62,37 @@ describe('Polavaram Tour Guides & Tourist Offices directories', () => {
     fireEvent.click(screen.getByRole('button', { name: 'All Polavaram Places' }));
     fireEvent.click(screen.getByRole('link', { name: /View Guides for Pochavaram/i }));
     expect(screen.getByRole('heading', { level: 1, name: /Pochavaram - Tour Guides/i })).toBeInTheDocument();
-    expect(screen.getByText('N. Suryanarayana')).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Call Guide Desk/i })[0]).toHaveAttribute('href', 'tel:+918864246105');
+    expect(screen.getByRole('heading', { level: 2, name: /Available Tour Guides/i })).toBeInTheDocument();
+
+    const guideGrid = container.querySelector('.service-detail-grid');
+    expect(guideGrid).toBeInTheDocument();
+    expect(guideGrid.querySelectorAll('.service-detail-card')).toHaveLength(2);
+    expect(guideGrid.querySelectorAll('.service-card-btn')).toHaveLength(2);
+
+    // Verify rendered guide details, accessible ratings, and clickable tel: actions
+    expect(screen.getByRole('heading', { level: 3, name: 'N. Suryanarayana' })).toBeInTheDocument();
+    expect(screen.getByText(/Papikondalu & Perantalapalli/i)).toBeInTheDocument();
+    expect(screen.getByText('9 years experience')).toBeInTheDocument();
+    expect(screen.getByText('Languages: Telugu, English')).toBeInTheDocument();
+    expect(screen.getByLabelText('5 out of 5 stars')).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 3, name: 'G. Veerraju' })).toBeInTheDocument();
+    expect(screen.getByText('6 years experience')).toBeInTheDocument();
+    expect(screen.getByText('Languages: Telugu, Hindi')).toBeInTheDocument();
+    expect(screen.getByLabelText('4 out of 5 stars')).toBeInTheDocument();
+
+    const callLinks = screen.getAllByRole('link', { name: /Call Guide Desk/i });
+    expect(callLinks).toHaveLength(2);
+    expect(callLinks[0]).toHaveAttribute('href', 'tel:+918864246105');
+    expect(callLinks[1]).toHaveAttribute('href', 'tel:+918864246106');
+
+    // Verify top and bottom "Back to All Guides" navigation links
+    const backLinks = screen.getAllByRole('link', { name: /Back to All Guides/i });
+    expect(backLinks).toHaveLength(2);
+    expect(backLinks[0]).toHaveClass('service-detail-back');
+    expect(backLinks[0]).toHaveAttribute('href', '/all-tour-guides');
+    expect(container.querySelector('.service-detail-bottom-back .service-detail-btn')).toBe(backLinks[1]);
+    expect(backLinks[1]).toHaveAttribute('href', '/all-tour-guides');
   });
 
   test('AllTouristOffices renders strictly the 8 Polavaram desks with uniform cards and clickable contact details', () => {

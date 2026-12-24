@@ -5,10 +5,6 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
-jest.mock('../components/LazyExplorePolavaramMap', () => ({ id }) => (
-  <section id={id} data-testid="lazy-explore-polavaram-map" />
-));
-
 describe('Home hero video view', () => {
   beforeEach(() => {
     jest.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
@@ -116,9 +112,15 @@ describe('Home hero video view', () => {
     expect(soundToggle).toHaveTextContent('Sound on');
     expect(soundToggle).toHaveAttribute('aria-pressed', 'false');
 
+    // Click-to-play facade avoids loading third-party YouTube trackers before user interaction
+    expect(screen.queryByTitle('Polavaram Tourism Video')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Play Polavaram Tourism Video/i }));
+
     const ytIframe = screen.getByTitle('Polavaram Tourism Video');
     expect(ytIframe).toHaveAttribute('referrerPolicy', 'strict-origin-when-cross-origin');
+    expect(ytIframe).toHaveAttribute('src', expect.stringContaining('https://www.youtube-nocookie.com/embed/mGWv6dpM7Xc'));
     expect(ytIframe).toHaveAttribute('src', expect.stringContaining('enablejsapi=1'));
+    expect(ytIframe).toHaveAttribute('src', expect.stringContaining('autoplay=1'));
     expect(screen.getByRole('link', { name: /Open video on YouTube/i })).toHaveAttribute(
       'href',
       'https://www.youtube.com/watch?v=mGWv6dpM7Xc'
@@ -307,5 +309,21 @@ describe('Home hero video view', () => {
     expect(images.length).toBeGreaterThan(0);
     const lazyImages = images.filter((img) => img.getAttribute('loading') === 'lazy');
     expect(lazyImages).toEqual([]);
+  });
+
+  test('renders map promotional section linking to /polavaram-map without embedding full Leaflet map', () => {
+    const { container } = render(
+      <HelmetProvider>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Home />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+
+    expect(container.querySelector('.map-promo-section')).toBeInTheDocument();
+    expect(container.querySelector('.leaflet-container')).not.toBeInTheDocument();
+    expect(container.querySelector('#home-explore-map')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore Interactive Map/i })).toHaveAttribute('href', '/polavaram-map');
+    expect(screen.queryByRole('button', { name: /Go to Explore Map/i })).not.toBeInTheDocument();
   });
 });

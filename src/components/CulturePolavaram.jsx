@@ -2,10 +2,10 @@ import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
 import PhotoFeatureCard from './PhotoFeatureCard';
 import cultureBackdropImage from '../assets/images/culture-polavaram-bg.jpg';
-import performingArtsImage from '../assets/images/culture-performing-arts.png';
-import handloomWeavingImage from '../assets/images/culture-handloom-weaving.png';
-import festivitiesImage from '../assets/images/culture-festivities.png';
-import prabhalaTeerthamImage from '../assets/images/culture-prabhala-teertham.png';
+import performingArtsImage from '../assets/images/culture-performing-arts.webp';
+import handloomWeavingImage from '../assets/images/culture-handloom-weaving.webp';
+import festivitiesImage from '../assets/images/culture-festivities.webp';
+import prabhalaTeerthamImage from '../assets/images/culture-prabhala-teertham.webp';
 import './CulturePolavaram.css';
 
 const cultureCards = [

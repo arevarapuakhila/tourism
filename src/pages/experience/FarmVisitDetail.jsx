@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
 import { buildYouTubeEmbedUrl } from '../../utils/youtube';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
 import responsibleFarm from '../../assets/images/responsible-farm.jpg';
-import memoriesAgriTourism from '../../assets/images/memories-agri-tourism-hq.jpg';
-import memoriesVillageLife from '../../assets/images/memories-village-life-hq.jpg';
+import memoriesAgriTourism from '../../assets/images/memories-agri-tourism-hq.webp';
+import memoriesVillageLife from '../../assets/images/memories-village-life-hq.webp';
 import kadiamNurseries from '../../assets/images/kadiam-nurseries.png';
 import responsibleCoconut from '../../assets/images/responsible-coconut.jpg';
 import responsibleDairy from '../../assets/images/responsible-dairy.jpg';
@@ -382,12 +383,13 @@ const FarmVisitDetail = () => {
               borderRadius: '12px',
               overflow: 'hidden'
             }}>
-              <iframe
-                src="https://www.google.com/maps?q=Maredumilli%2C%20Polavaram%20District%2C%20Andhra%20Pradesh&output=embed"
-                style={{ width: '100%', height: '100%', border: 'none' }}
-                allowFullScreen=""
-                loading="lazy"
-                title="Farm Locations Map"
+              <LocationMapEmbed
+                lat={17.59}
+                lng={81.71}
+                title="Maredumilli Farming Region"
+                location="Maredumilli, Polavaram District, Andhra Pradesh"
+                zoom={12}
+                height={400}
               />
             </div>
           </div>

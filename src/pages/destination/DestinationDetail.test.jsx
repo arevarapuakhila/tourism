@@ -3,7 +3,29 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import DestinationDetail from './DestinationDetail';
+import DestinationDetailPage from './DestinationDetailPage';
+import NearbyDestinationDetail from './NearbyDestinationDetail';
 import { destinations } from '../../data/content';
+import { getHospitalityServiceById } from '../../data/destinationHospitality';
+import { DESTINATION_VIDEO_MAP, getDestinationVideo } from '../../data/destinationVideos';
+
+jest.mock('leaflet', () => ({
+  divIcon: (opts) => opts,
+}));
+
+jest.mock('react-leaflet', () => {
+  const container = { addEventListener: jest.fn(), removeEventListener: jest.fn() };
+  return {
+    MapContainer: ({ children, ...props }) => <div data-testid="leaflet-location-map" aria-label={props['aria-label']}>{children}</div>,
+    TileLayer: () => null,
+    Marker: ({ title }) => <div data-testid="leaflet-location-marker">{title}</div>,
+    useMap: () => ({
+      setView: jest.fn(),
+      scrollWheelZoom: { disable: jest.fn(), enable: jest.fn() },
+      getContainer: () => container,
+    }),
+  };
+});
 
 test('All destinations have local, non-placeholder gallery and hospitality images', () => {
   destinations.forEach((dest) => {
@@ -246,4 +268,148 @@ test('does not render butterfly overlay on non-featured destination banners', ()
   );
 
   expect(container.querySelector('.banner-butterflies-layer')).not.toBeInTheDocument();
+});
+
+test('all 29 destination detail pages render the unified HospitalitySection with working category tabs and valid links', () => {
+  destinations.forEach((dest) => {
+    const { container, unmount } = render(
+      <MemoryRouter
+        initialEntries={[`/destination/${dest.id}`]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="/destination/:id" element={<DestinationDetail />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const section = container.querySelector('#hospitality.hospitality-premium');
+    expect(section).toBeInTheDocument();
+
+    const allCards = section.querySelectorAll('.hospitality-premium__card');
+    expect(allCards.length).toBeGreaterThanOrEqual(3);
+
+    // Every hospitality link resolves to an existing detail record
+    section.querySelectorAll('.hospitality-premium__link').forEach((link) => {
+      const id = link.getAttribute('href').replace('/hospitality/', '');
+      expect(getHospitalityServiceById(id)).not.toBeNull();
+    });
+
+    // Every tab filters to >= 1 card and never leaves an empty result
+    const tabs = Array.from(section.querySelectorAll('[role="tab"]'));
+    expect(tabs.length).toBeGreaterThanOrEqual(2);
+    tabs.forEach((tab) => {
+      fireEvent.click(tab);
+      expect(tab).toHaveAttribute('aria-selected', 'true');
+      expect(section.querySelectorAll('.hospitality-premium__card').length).toBeGreaterThan(0);
+    });
+
+    unmount();
+  });
+});
+
+test('DestinationDetailPage and NearbyDestinationDetail render the same interactive HospitalitySection', () => {
+  ['papi-hills', 'jalatarangini-waterfalls', 'godavari-river-gorge', 'gandi-pochamma-temple'].forEach((destId) => {
+    const { container: pageContainer, unmount: unmountPage } = render(
+      <MemoryRouter
+        initialEntries={[`/destination-page/${destId}`]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="/destination-page/:id" element={<DestinationDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    const pageSection = pageContainer.querySelector('#hospitality.hospitality-premium');
+    expect(pageSection).toBeInTheDocument();
+    expect(pageSection.querySelectorAll('.hospitality-premium__card').length).toBeGreaterThanOrEqual(3);
+    const pageTabs = Array.from(pageSection.querySelectorAll('[role="tab"]'));
+    fireEvent.click(pageTabs[1]);
+    expect(pageSection.querySelectorAll('.hospitality-premium__card').length).toBeGreaterThan(0);
+    unmountPage();
+
+    const { container: nearbyContainer, unmount: unmountNearby } = render(
+      <MemoryRouter
+        initialEntries={[`/nearby-destination/${destId}`]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="/nearby-destination/:id" element={<NearbyDestinationDetail />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    const nearbySection = nearbyContainer.querySelector('#hospitality.hospitality-premium');
+    expect(nearbySection).toBeInTheDocument();
+    expect(nearbySection.querySelectorAll('.hospitality-premium__card').length).toBeGreaterThanOrEqual(3);
+    const nearbyTabs = Array.from(nearbySection.querySelectorAll('[role="tab"]'));
+    fireEvent.click(nearbyTabs[1]);
+    expect(nearbySection.querySelectorAll('.hospitality-premium__card').length).toBeGreaterThan(0);
+    unmountNearby();
+  });
+});
+
+test('all 29 destination pages map to verified, relevant video entries without misassigned vlogs', () => {
+  destinations.forEach((dest) => {
+    expect(DESTINATION_VIDEO_MAP[dest.id]).toBeDefined();
+    const video = getDestinationVideo(dest.id, dest.category, dest.heading);
+    expect(video.title).toBeTruthy();
+    expect(video.sourceLabel).toBeTruthy();
+    if (video.type === 'youtube') {
+      expect(video.youtubeId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+    } else {
+      expect(video.type).toBe('local');
+      expect(video.src).toMatch(/^\/.+\.mp4$/);
+    }
+  });
+
+  // River, boating, and temple pages must NOT fall back to the Maredumilli vlog (x8yHvtl6dGc)
+  ['papi-hills', 'godavari-river-gorge', 'pochavaram-boating-point', 'gandi-pochamma-temple', 'sri-neelakanteswara-temple'].forEach((id) => {
+    const video = getDestinationVideo(id);
+    expect(video.youtubeId).not.toBe('x8yHvtl6dGc');
+  });
+
+  expect(getDestinationVideo('papi-hills').youtubeId).toBe('26VKFb1F-wY');
+  expect(getDestinationVideo('pochavaram-boating-point').youtubeId).toBe('LauN2ZA3q40');
+  expect(getDestinationVideo('jalatarangini-waterfalls').youtubeId).toBe('WT2vjal1-mo');
+  expect(getDestinationVideo('gudisa-hill-station').youtubeId).toBe('Qtq3xuoKyh0');
+  expect(getDestinationVideo('polluru-waterfalls').youtubeId).toBe('5AqDE3I6h0A');
+  expect(getDestinationVideo('gandi-pochamma-temple').src).toBe('/spirit.mp4');
+  expect(getDestinationVideo('sri-neelakanteswara-temple').src).toBe('/spirit.mp4');
+});
+
+test('DestinationDetailPage renders clean light video card for YouTube and local portal films', () => {
+  // YouTube-backed exact destination video
+  const { container: ytContainer, unmount: unmountYt } = render(
+    <MemoryRouter
+      initialEntries={['/destination-page/papi-hills']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination-page/:id" element={<DestinationDetailPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+  const ytIframe = ytContainer.querySelector('.destination-video-frame iframe');
+  expect(ytIframe).toHaveAttribute('src', expect.stringContaining('26VKFb1F-wY'));
+  expect(screen.getByRole('link', { name: /Open on YouTube/i })).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/watch?v=26VKFb1F-wY'
+  );
+  unmountYt();
+
+  // Local portal MP4 film for riverfront temple
+  const { container: localContainer, unmount: unmountLocal } = render(
+    <MemoryRouter
+      initialEntries={['/destination-page/gandi-pochamma-temple']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination-page/:id" element={<DestinationDetailPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+  const videoEl = localContainer.querySelector('.destination-video-frame video');
+  expect(videoEl).toHaveAttribute('src', '/spirit.mp4');
+  expect(screen.getByRole('link', { name: /Browse All Videos/i })).toHaveAttribute('href', '/video-gallery');
+  unmountLocal();
 });

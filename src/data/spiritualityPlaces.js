@@ -1,7 +1,7 @@
 import exploreKotipalliTemple from '../assets/images/explore-kotipalli-temple.jpg';
 import exploreRampaWaterfall from '../assets/images/explore-rampa-waterfall.jpg';
 import exploreKorukondaTemple from '../assets/images/explore-korukonda-temple.jpg';
-import exploreKakindaRamalayam from '../assets/images/explore-kakinda-ramalayam.jpg';
+import mamidadaGopuramImage from '../assets/images/mamidada-ramalayam-gopuram.jpg';
 import exploreVinayakaTemple from '../assets/images/explore-vinayaka-temple.jpg';
 import exploreDeviChowk from '../assets/images/spirituality-devichowk.webp';
 import churchGloriaDeiImage from '../assets/images/church-gloria-dei-lutheran.jpg';
@@ -14,13 +14,13 @@ import masjidGhaziSyedImage from '../assets/images/masjid-ghazi-syed.jpg';
 import masjidAhlEHadeesImage from '../assets/images/masjid-ahl-e-hadees.jpg';
 import masjidNoorImage from '../assets/images/masjid-noor.jpg';
 import masjidDalGalliImage from '../assets/images/masjid-dal-galli.jpg';
-import annavaramTempleImage from '../assets/images/annavaram-satyanarayana-temple.png';
-import draksharamamTempleImage from '../assets/images/draksharamam-bhimeswara-temple.png';
-import antarvediTempleImage from '../assets/images/antarvedi-lakshmi-narasimha-temple.png';
-import ainavilliTempleImage from '../assets/images/ainavilli-siddhi-vinayaka-temple.png';
-import bikkavoluTempleImage from '../assets/images/bikkavolu-golingeswara-temple.png';
-import pithapuramTempleImage from '../assets/images/pithapuram-kukkuteswara-temple.png';
-import iskconTempleImage from '../assets/images/iskcon-rajamahendravaram.png';
+import annavaramTempleImage from '../assets/images/annavaram-satyanarayana-temple.webp';
+import draksharamamTempleImage from '../assets/images/draksharamam-bhimeswara-temple.webp';
+import antarvediTempleImage from '../assets/images/antarvedi-lakshmi-narasimha-temple.webp';
+import ainavilliTempleImage from '../assets/images/ainavilli-siddhi-vinayaka-temple.webp';
+import bikkavoluTempleImage from '../assets/images/bikkavolu-golingeswara-temple.webp';
+import pithapuramTempleImage from '../assets/images/pithapuram-kukkuteswara-temple.webp';
+import iskconTempleImage from '../assets/images/iskcon-rajamahendravaram.webp';
 
 export const templeItems = [
   {
@@ -59,9 +59,9 @@ export const templeItems = [
   {
     id: '34',
     title: 'Mamidada Ramalayam',
-    image: exploreKakindaRamalayam,
-    description: 'Revered Rama temple heritage in the nearby Godavari–Kakinada regional circuit.',
-    location: 'Mamidada, Kakinada District (Wider Regional Circuit)',
+    image: mamidadaGopuramImage,
+    description: 'Sri Kodanda Rama Swamy Temple in Gollala Mamidada ("Chinna Bhadradri"), renowned for its towering sculpted Rajagopurams dating back to 1889.',
+    location: 'Gollala Mamidada, Pedapudi Mandal, Kakinada District',
     district: 'Kakinada District',
     regionTier: 'regional',
     category: 'spirituality',

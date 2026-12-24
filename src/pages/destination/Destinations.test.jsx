@@ -211,8 +211,10 @@ test('Featured Destinations carousel loads all slide images eagerly and uses ine
 
   const chavadikotaImg = container.querySelector('.destinations-gallery-slide img[alt="Chavadikota Viewpoint"]');
   const jungleStarImg = container.querySelector('.destinations-gallery-slide img[alt="Jungle Star Nature Camp"]');
+  const jalataranginiImg = container.querySelector('.destinations-gallery-slide img[alt="Jalatarangini Waterfalls"]');
   expect(chavadikotaImg).toBeInTheDocument();
   expect(jungleStarImg).toBeInTheDocument();
+  expect(jalataranginiImg).toHaveStyle({ objectPosition: 'center 64%' });
 
   slides.forEach((slide, index) => {
     const img = slide.querySelector('img');
@@ -221,5 +223,20 @@ test('Featured Destinations carousel loads all slide images eagerly and uses ine
     expect(img.getAttribute('src')).toBeTruthy();
     expect(slide).not.toHaveAttribute('tabindex', '-1');
     expect(Boolean(slide.inert || slide.hasAttribute('inert'))).toBe(index !== 0);
+    expect(slide.classList.contains('is-active')).toBe(index === 0);
   });
+
+  // Verify slide counter updates with Home / End keyboard navigation
+  const slider = screen.getByRole('region', { name: /Featured Destinations gallery/i });
+  const counter = container.querySelector('.destinations-gallery-counter');
+  expect(counter).toHaveTextContent('01 / 09');
+
+  fireEvent.keyDown(slider, { key: 'End' });
+  expect(counter).toHaveTextContent('09 / 09');
+  expect(slides[8]).toHaveClass('is-active');
+  expect(slides[0]).not.toHaveClass('is-active');
+
+  fireEvent.keyDown(slider, { key: 'Home' });
+  expect(counter).toHaveTextContent('01 / 09');
+  expect(slides[0]).toHaveClass('is-active');
 });

@@ -6,15 +6,29 @@ import './HospitalitySection.css';
 
 const CATEGORY_ICONS = {
   Resort: Building2,
+  Hotel: Building2,
+  'Guest House': BedDouble,
   Homestay: BedDouble,
+  Stay: BedDouble,
   Restaurant: UtensilsCrossed,
+  Dining: UtensilsCrossed,
   'Budget Stay': WalletCards,
   'Eco Resort': Building2,
   'Bamboo Hut': Trees
 };
 
+export const getHospitalityTheme = (id = '', category = '') => {
+  if (id === 'amruthadhara-waterfalls') return 'forest';
+  if (id === 'maredumilli-forests' || id === 'rampa-waterfalls' || category === 'forests') return 'eco';
+  if (category === 'waterfalls') return 'forest';
+  return 'river';
+};
+
 const HospitalitySection = ({ destinationName, categories = [], items = [], theme = 'river' }) => {
-  const normalizedCategories = categories.length > 0 ? categories : ['Resort', 'Homestay', 'Restaurant'];
+  const derivedCategories = categories.length > 0
+    ? categories
+    : [...new Set(items.map((item) => item.category).filter(Boolean))];
+  const normalizedCategories = derivedCategories.length > 0 ? derivedCategories : ['Resort', 'Homestay', 'Restaurant'];
   const [activeCategory, setActiveCategory] = useState('All');
 
   useEffect(() => {
@@ -49,11 +63,12 @@ const HospitalitySection = ({ destinationName, categories = [], items = [], them
       </div>
 
       {visibleItems.length > 0 ? (
-        <div className="hospitality-premium__grid">
-          {visibleItems.map((item) => {
-            const CategoryIcon = CATEGORY_ICONS[item.category] || Building2;
+        <div className="hospitality-premium__grid" role="tabpanel">
+          {visibleItems.map((item, index) => {
+            const badgeLabel = item.category || item.type || 'Stay';
+            const CategoryIcon = CATEGORY_ICONS[badgeLabel] || Building2;
             return (
-              <article className="hospitality-premium__card" key={item.id}>
+              <article className="hospitality-premium__card" key={item.id || `${item.title}-${index}`}>
                 <Link
                   to={item.id ? `/hospitality/${item.id}` : '/hospitality'}
                   className="hospitality-premium__link"
@@ -72,7 +87,7 @@ const HospitalitySection = ({ destinationName, categories = [], items = [], them
                     />
                     <span className="hospitality-premium__badge">
                       <CategoryIcon size={14} strokeWidth={2} aria-hidden="true" />
-                      {item.category}
+                      {badgeLabel}
                     </span>
                   </div>
                   <div className="hospitality-premium__body">

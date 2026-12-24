@@ -1,9 +1,9 @@
 import { useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PhotoFeatureCard from '../components/PhotoFeatureCard';
-import godavariGorgeImg from '../assets/images/dest_papi_hills.jpg';
+import godavariGorgeImg from '../assets/images/dest_papi_hills.webp';
 import rampaTempleImg from '../assets/images/explore-rampa-waterfall.jpg';
-import prabhalaTeerthamImg from '../assets/images/culture-prabhala-teertham.png';
+import prabhalaTeerthamImg from '../assets/images/culture-prabhala-teertham.webp';
 import christianHeritageImg from '../assets/images/church-st-pauls-lutheran.jpg';
 import islamicHeritageImg from '../assets/images/masjid-royal-pedda.jpg';
 import saraswatiGhatImg from '../assets/images/saraswati-ghat.png';

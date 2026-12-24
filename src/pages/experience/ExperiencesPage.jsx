@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import ResponsibleTourismOrbitGallery from '../../components/ResponsibleTourismOrbitGallery';
-import heroPoster from '../../assets/images/dest_papi_hills.jpg';
+import heroPoster from '../../assets/images/dest_papi_hills.webp';
 import './ExperiencesPage.css';
 
 const ExperiencesPage = () => {

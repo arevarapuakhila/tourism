@@ -2,12 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink, Film, Play, Video } from 'lucide-react';
 import { buildYouTubeEmbedUrl } from '../utils/youtube';
-import papiHillsPoster from '../assets/images/dest_papi_hills.jpg';
+import papiHillsPoster from '../assets/images/dest_papi_hills.webp';
 import maredumilliPoster from '../assets/images/maredumalli-eco-tourism.jpg';
 import templePoster from '../assets/images/saraswati-ghat.png';
 import festivalPoster from '../assets/images/event-godavari-pushkaram.jpg';
 import waterfallPoster from '../assets/images/dest_amruthadhara_waterfall.jpg';
-import corridorPoster from '../assets/images/explore-papi-hill.jpg';
+import corridorPoster from '../assets/images/explore-papi-hill.webp';
 import './VideoGalleryPage.css';
 
 const VIDEO_CATEGORIES = [

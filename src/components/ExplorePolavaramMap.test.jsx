@@ -102,7 +102,7 @@ describe('ExplorePolavaramMap', () => {
       expect(Number.isFinite(place.lng)).toBe(true);
       expect(place.href).toBe(`/destination-page/${place.id}`);
     });
-    expect(homeSectionNavigation.some((item) => item.id === 'home-explore-map')).toBe(true);
+    expect(homeSectionNavigation.some((item) => item.id === 'home-explore-map')).toBe(false);
   });
 
   test('renders initial destination list, map markers, and navigates via client-side Link', async () => {

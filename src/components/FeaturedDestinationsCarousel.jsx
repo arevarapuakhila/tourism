@@ -16,6 +16,18 @@ const CATEGORY_LABELS = {
   nature: 'Nature Attractions'
 };
 
+const SLIDE_IMAGE_POSITIONS = {
+  'papi-hills': 'center 58%',
+  'amruthadhara-waterfalls': 'center 48%',
+  'gudisa-hill-station': 'center 56%',
+  'maredumilli-eco-tourism-area': 'center 56%',
+  'bhupathipalem-reservoir': 'center 55%',
+  'jalatarangini-waterfalls': 'center 64%',
+  'chavadikota-viewpoint': 'center 62%',
+  'jungle-star-nature-camp': 'center 44%',
+  'rampa-waterfalls': 'center 54%'
+};
+
 const prefersReducedMotion = () => (
   typeof window !== 'undefined' &&
   typeof window.matchMedia === 'function' &&
@@ -147,7 +159,7 @@ const FeaturedDestinationsCarousel = ({ items = [] }) => {
                   <Link
                     key={item.id}
                     to={`/destination-page/${item.id}`}
-                    className="gallery-slide destinations-gallery-slide"
+                    className={`gallery-slide destinations-gallery-slide${isActive ? ' is-active' : ''}`}
                     aria-label={`${item.heading}: ${item.description}`}
                     aria-hidden={!isActive}
                     inert={!isActive}
@@ -157,6 +169,7 @@ const FeaturedDestinationsCarousel = ({ items = [] }) => {
                       alt={item.heading}
                       loading="eager"
                       decoding="async"
+                      style={{ objectPosition: SLIDE_IMAGE_POSITIONS[item.id] || 'center 50%' }}
                       onError={(event) => {
                         event.currentTarget.onerror = null;
                         event.currentTarget.src = fallbackImage;

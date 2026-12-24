@@ -76,8 +76,8 @@ const SectionDots = () => {
 
       sections.forEach(section => observer.observe(section));
       window.addEventListener('scroll', requestProgressUpdate, { passive: true });
-      window.addEventListener('resize', requestProgressUpdate);
-      updateProgress();
+      window.addEventListener('resize', requestProgressUpdate, { passive: true });
+      requestProgressUpdate();
 
       return () => {
         observer.disconnect();
@@ -88,8 +88,8 @@ const SectionDots = () => {
     }
 
     window.addEventListener('scroll', requestProgressUpdate, { passive: true });
-    window.addEventListener('resize', requestProgressUpdate);
-    updateProgress();
+    window.addEventListener('resize', requestProgressUpdate, { passive: true });
+    requestProgressUpdate();
 
     return () => {
       window.removeEventListener('scroll', requestProgressUpdate);

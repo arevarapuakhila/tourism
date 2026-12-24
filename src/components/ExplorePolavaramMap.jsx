@@ -80,13 +80,19 @@ const ExplorePolavaramMap = () => {
   }, [category, query]);
 
   useEffect(() => {
-    fetch(m.boundaryUrl)
+    const controller = new AbortController();
+    fetch(m.boundaryUrl, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
         setBorder(data);
         setBoundaryError(false);
       })
-      .catch(() => setBoundaryError(true));
+      .catch((error) => {
+        if (error?.name !== 'AbortError') {
+          setBoundaryError(true);
+        }
+      });
+    return () => controller.abort();
   }, []);
 
   return (

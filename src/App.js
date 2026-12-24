@@ -1,12 +1,14 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FooterLiquidTransition from './components/FooterLiquidTransition';
 import BackButton from './components/BackButton';
+import TourismGuideCharacter from './components/TourismGuideCharacter';
 import Home from './pages/Home';
 
 import * as PageImports from './pages/PageImports';
@@ -39,7 +41,7 @@ const ScrollToTopButton = () => {
       }
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
 
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
@@ -132,6 +134,7 @@ function AppContent() {
       </main>
       <FooterLiquidTransition />
       <Footer />
+      <TourismGuideCharacter />
     </div>
   );
 }
@@ -149,11 +152,13 @@ function AppWrapper() {
 // ============ APP ============
 function App() {
   return (
-    <HelmetProvider>
-      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <AppWrapper />
-      </Router>
-    </HelmetProvider>
+    <MotionConfig reducedMotion="user">
+      <HelmetProvider>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <AppWrapper />
+        </Router>
+      </HelmetProvider>
+    </MotionConfig>
   );
 }
 

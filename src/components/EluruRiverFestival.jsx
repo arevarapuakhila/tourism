@@ -1,5 +1,5 @@
 import React from 'react';
-import godavariRiverImage from '../assets/images/memories-river c-ruise.jpg';
+import godavariRiverImage from '../assets/images/memories-river c-ruise.webp';
 import './EluruRiverFestival.css';
 
 const EluruRiverFestival = () => {

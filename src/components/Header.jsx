@@ -217,6 +217,9 @@ const Header = () => {
                 src="/cm.jpg"
                 alt="CM N. Chandrababu Naidu"
                 className="header-cm-img"
+                width="45"
+                height="45"
+                decoding="async"
               />
 
               <span className="header-cm-text">
@@ -236,6 +239,9 @@ const Header = () => {
                 src="/aplogo.webp"
                 alt="Andhra Pradesh emblem"
                 className="header-emblem"
+                width="50"
+                height="53"
+                decoding="async"
               />
 
               <div className="header-brand-text">
@@ -257,6 +263,9 @@ const Header = () => {
                 src="/minister.jpg"
                 alt="Tourism Minister"
                 className="header-minister-img"
+                width="45"
+                height="45"
+                decoding="async"
               />
 
               <span className="header-minister-name">
@@ -345,6 +354,9 @@ const Header = () => {
                 src="/cm.jpg"
                 alt="CM N. Chandrababu Naidu"
                 className="header-cm-img"
+                width="45"
+                height="45"
+                decoding="async"
               />
 
               <span className="header-cm-text">
@@ -362,6 +374,9 @@ const Header = () => {
                 src="/aplogo.webp"
                 alt="Andhra Pradesh emblem"
                 className="header-emblem"
+                width="50"
+                height="53"
+                decoding="async"
               />
 
               <span className="header-title">
@@ -381,6 +396,9 @@ const Header = () => {
                 src="/minister.jpg"
                 alt="Tourism Minister"
                 className="header-minister-img"
+                width="45"
+                height="45"
+                decoding="async"
               />
 
               <span className="header-minister-name">

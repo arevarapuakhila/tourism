@@ -39,6 +39,14 @@ describe('Polavaram Living Facilities', () => {
       expect(screen.queryByText(name)).not.toBeInTheDocument();
     });
 
+    // Every stay card renders a relevant local image with alt text
+    const cardImages = container.querySelectorAll('.facility-card-img');
+    expect(cardImages).toHaveLength(12);
+    cardImages.forEach((img) => {
+      expect(img).toHaveAttribute('src');
+      expect(img.getAttribute('alt').length).toBeGreaterThan(5);
+    });
+
     // Every View Stay Details & Map link resolves to an existing hospitality detail entry
     const detailLinks = screen.getAllByRole('link', { name: /View Stay Details & Map/i });
     expect(detailLinks).toHaveLength(12);

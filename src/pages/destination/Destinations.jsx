@@ -48,6 +48,7 @@ const Destinations = () => {
   const destinationGridRef = useRef(null);
   const exploreSectionRef = useRef(null);
   const categoryMenuRef = useRef(null);
+  const hasMountedCategoryRef = useRef(false);
 
   useEffect(() => {
     if (categoryFromUrl) {
@@ -66,6 +67,10 @@ const Destinations = () => {
   }, []);
 
   useEffect(() => {
+    if (!hasMountedCategoryRef.current) {
+      hasMountedCategoryRef.current = true;
+      return;
+    }
     const activeButton = categoryMenuRef.current?.querySelector('.destination-category-menu-button.active');
     activeButton?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }, [activeFilter]);

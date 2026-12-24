@@ -13,8 +13,8 @@ import PhotoGallery from '../components/PhotoGallery';
 import VideoGallery from '../components/VideoGallery';
 import SectionDots from '../components/SectionDots';
 import { heroSlides } from '../data/content';
-import heroPoster from '../assets/images/dest_papi_hills.jpg';
-import LazyExplorePolavaramMap from '../components/LazyExplorePolavaramMap';
+import heroPoster from '../assets/images/dest_papi_hills.webp';
+import PolavaramMapPromo from '../components/PolavaramMapPromo';
 
 const Hero = () => (
   <section id="home-hero" className="hero-section" aria-label="Polavaram showcase">
@@ -70,6 +70,7 @@ const HomeVideoBackdrop = ({ status, onReady, onError }) => {
       video.pause?.();
       return;
     }
+    if (video.paused === false) return;
     Promise.resolve(video.play?.()).catch(() => {});
   };
 
@@ -263,7 +264,7 @@ const Home = () => {
       <div className="home-scroll-section"><Spirituality id="home-spirituality" /></div>
       <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery id="home-photo-gallery" /></div>
       <div className="home-scroll-section"><VideoGallery id="home-video-gallery" /></div>
-      <div className="home-scroll-section"><LazyExplorePolavaramMap id="home-explore-map" /></div>
+      <div className="home-scroll-section"><PolavaramMapPromo /></div>
     </div>
   );
 };

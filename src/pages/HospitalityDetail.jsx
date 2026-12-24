@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { getHospitalityServiceById } from '../data/destinationHospitality';
+import LocationMapEmbed from '../components/LocationMapEmbed';
 
 const HospitalityDetail = () => {
   const { id } = useParams();
@@ -17,7 +18,6 @@ const HospitalityDetail = () => {
   }
 
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(service.mapQuery)}`;
-  const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(service.mapQuery)}&output=embed`;
 
   return (
     <div className="hospitality-detail-page">
@@ -48,11 +48,12 @@ const HospitalityDetail = () => {
 
         <section className="hospitality-map-section" aria-labelledby="hospitality-map-title">
           <h2 id="hospitality-map-title">Location</h2>
-          <iframe
-            src={embedUrl}
-            title={`${service.title} map location`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+          <LocationMapEmbed
+            title={service.title}
+            location={service.location}
+            query={service.mapQuery}
+            externalUrl={mapUrl}
+            height={360}
           />
         </section>
       </div>

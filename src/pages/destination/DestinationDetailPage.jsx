@@ -3,37 +3,25 @@ import { useParams, Link } from 'react-router-dom';
 import { destinations } from '../../data/content';
 import { allSpiritualityPlaces } from '../../data/spiritualityPlaces';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
+import HospitalitySection, { getHospitalityTheme } from '../../components/HospitalitySection';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import fallbackPlaceImage from '../../assets/images/saraswati-ghat.png';
 import BannerButterflies, { BUTTERFLY_DESTINATION_IDS } from '../../components/BannerButterflies';
-import { buildYouTubeEmbedUrl, getYouTubeVideoId } from '../../utils/youtube';
+import { buildYouTubeEmbedUrl } from '../../utils/youtube';
+import { getDestinationVideo } from '../../data/destinationVideos';
+import MamidadaRamalayamView from './MamidadaRamalayamView';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
 import '../experience/ExperienceDetail.css';
 import './DestinationDetail.css';
-import { Bus, Camera, Car, Compass, Layers, MapPin, Plane, TrainFront, Video } from 'lucide-react';
+import { Bus, Camera, Car, Compass, ExternalLink, Layers, MapPin, Plane, TrainFront, Video } from 'lucide-react';
 
 // Exact place searches prevent every unmatched destination from falling back to
 // one generic Rajamahendravaram coordinate. Additional destinations use their
 // title and locality below, which Google Maps resolves to the relevant place.
 const destinationMapQueries = {
   'papi-hills': 'Papikondalu, Andhra Pradesh',
-  'amruthadhara-waterfalls': 'Amruthadhara Waterfalls, Maredumilli, Andhra Pradesh'
-};
-
-const destinationVideoLinks = {
-  'papi-hills': 'https://www.youtube.com/watch?v=x8yHvtl6dGc'
-};
-
-const destinationCategoryVideoLinks = {
-  beaches: 'https://www.youtube.com/watch?v=a-qUweS6-1I',
-  heritage: 'https://www.youtube.com/watch?v=TMBcFymIwKo',
-  hills: 'https://www.youtube.com/watch?v=x8yHvtl6dGc',
-  waterfalls: 'https://www.youtube.com/watch?v=x8yHvtl6dGc',
-  wildlife: 'https://www.youtube.com/watch?v=x8yHvtl6dGc',
-  spirituality: 'https://www.youtube.com/watch?v=dmWs9GBzNFo',
-  'river islands': 'https://www.youtube.com/watch?v=a-qUweS6-1I',
-  rivers: 'https://www.youtube.com/watch?v=a-qUweS6-1I',
-  villages: 'https://www.youtube.com/watch?v=a-qUweS6-1I',
-  parks: 'https://www.youtube.com/watch?v=a-qUweS6-1I'
+  'amruthadhara-waterfalls': 'Amruthadhara Waterfalls, Maredumilli, Andhra Pradesh',
+  '34': 'Sri Kodanda Rama Swamy Temple, Gollala Mamidada, Pedapudi Mandal, Kakinada District, Andhra Pradesh'
 };
 
 // Map content.js destinations and spirituality places to destination detail data
@@ -49,7 +37,9 @@ const destinationDetails = Object.fromEntries([
       gallery: d.gallery,
       location: d.location,
       category: d.category,
-      image: d.image
+      image: d.image,
+      coordinates: d.coordinates,
+      hospitalityServices: d.hospitalityServices
     }
   ]),
   ...allSpiritualityPlaces.map((place) => [
@@ -125,19 +115,29 @@ const DestinationDetailPage = () => {
     );
   }
 
+  if (id === '34') {
+    const preferredNearbyIds = ['55', '56', '59', '60'];
+    const nearbyTemples = preferredNearbyIds
+      .filter((placeId) => destinationDetails[placeId])
+      .map((placeId) => ({ id: placeId, ...destinationDetails[placeId] }));
+    return <MamidadaRamalayamView nearbyPlaces={nearbyTemples} />;
+  }
+
   const mapQuery = destinationMapQueries[id] || `${dest.title}, ${dest.location}, Andhra Pradesh`;
   const encodedMapQuery = encodeURIComponent(mapQuery);
   const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodedMapQuery}`;
-  const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodedMapQuery}&zoom=14`;
-  const selectedVideoUrl = destinationVideoLinks[id] || destinationCategoryVideoLinks[dest.category];
-  const youtubeVideoId = getYouTubeVideoId(selectedVideoUrl, 'x8yHvtl6dGc');
-  const youtubeEmbedUrl = buildYouTubeEmbedUrl(youtubeVideoId, { modestbranding: '1' });
+  const destinationVideo = getDestinationVideo(id, dest.category, dest.title);
+  const youtubeEmbedUrl = destinationVideo.type === 'youtube'
+    ? buildYouTubeEmbedUrl(destinationVideo.youtubeId, { modestbranding: '1' })
+    : '';
   const content = destinationContent[id];
   const aboutParagraphs = content?.about
     ? [content.about]
     : (dest.fullDescription?.content || (dest.description ? [dest.description] : []));
   const relatedEvent = destinationEvents[id];
-  const hospitality = getDestinationHospitality(dest.location);
+  const hospitality = dest.hospitalityServices?.items?.length
+    ? dest.hospitalityServices
+    : getDestinationHospitality(dest.location);
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -239,18 +239,17 @@ const DestinationDetailPage = () => {
               <MapPin size={19} strokeWidth={1.9} color="#111111" aria-hidden="true" />
               Location Map
             </h3>
-            <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', width: '100%', height: '280px', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer' }}>
-              <iframe 
-                src={mapEmbedUrl}
-                width="100%" 
-                height="100%" 
-                style={{ border: 'none' }} 
-                allowFullScreen="" 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade" 
-                title={`Map of ${dest.title}`} 
-              />
-            </a>
+            <LocationMapEmbed
+              lat={dest.coordinates?.lat}
+              lng={dest.coordinates?.lng}
+              title={dest.title}
+              location={dest.location}
+              query={mapQuery}
+              externalUrl={mapSearchUrl}
+              zoom={13}
+              height={280}
+              compact
+            />
           </div>
         </div>
 
@@ -398,19 +397,75 @@ const DestinationDetailPage = () => {
         )}
 
         {/* Video Gallery */}
-        <div style={{ marginBottom: '4rem' }}>
-          <h2 className="dest-section-heading"><Video size={26} strokeWidth={1.8} color="#111111" aria-hidden="true" /><span>Video Gallery</span></h2>
-          <p style={{ textAlign: 'center', fontSize: '16px', color: '#666', marginBottom: '2rem' }}>Watch visual stories of {dest.title}</p>
+        <section className="destination-video-section" aria-labelledby="destination-video-heading">
+          <h2 id="destination-video-heading" className="dest-section-heading">
+            <Video size={26} strokeWidth={1.8} color="#111111" aria-hidden="true" />
+            <span>Video Gallery</span>
+          </h2>
+          <p className="destination-video-subtitle">
+            {destinationVideo.isExactMatch
+              ? `Watch visual stories of ${dest.title}`
+              : `Explore the surrounding Polavaram circuit near ${dest.title}`}
+          </p>
           <div className="destination-video-card">
-            <iframe
-              src={youtubeEmbedUrl}
-              title={`Video about ${dest.title}`}
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            <div className="destination-video-frame">
+              {destinationVideo.type === 'local' ? (
+                <video
+                  key={destinationVideo.src}
+                  src={destinationVideo.src}
+                  poster={dest.image}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={destinationVideo.title}
+                >
+                  <track
+                    kind="captions"
+                    src="/godavari-captions.vtt"
+                    srcLang="en"
+                    label="English captions"
+                    default
+                  />
+                </video>
+              ) : (
+                <iframe
+                  key={destinationVideo.youtubeId}
+                  src={youtubeEmbedUrl}
+                  title={destinationVideo.title}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              )}
+            </div>
+            <div className="destination-video-meta">
+              <div className="destination-video-meta__copy">
+                <div className="destination-video-meta__badges">
+                  <span className="destination-video-badge">{destinationVideo.badge}</span>
+                  <span className="destination-video-source">{destinationVideo.sourceLabel}</span>
+                </div>
+                <h3 className="destination-video-title">{destinationVideo.title}</h3>
+                <p className="destination-video-description">{destinationVideo.description}</p>
+              </div>
+              {destinationVideo.type === 'youtube' ? (
+                <a
+                  href={`https://www.youtube.com/watch?v=${destinationVideo.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="destination-video-action"
+                >
+                  <span>Open on YouTube</span>
+                  <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
+                </a>
+              ) : (
+                <Link to="/video-gallery" className="destination-video-action">
+                  <span>Browse All Videos</span>
+                  <Video size={14} strokeWidth={2} aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Nearby Destinations */}
         {(() => {
@@ -439,24 +494,14 @@ const DestinationDetailPage = () => {
         })()}
 
         {/* Hospitality Services */}
-        <section className="destination-detail-hospitality" aria-labelledby="hospitality-title">
-          <div className="destination-detail-hospitality-heading">
-            <span>Stay and dine nearby</span>
-            <h2 id="hospitality-title">Hospitality Services</h2>
-            <p>Hotels, lodges, restaurants, and guest-house options near {dest.title} in {hospitality.nearby}.</p>
-          </div>
-          <div className="destination-detail-hospitality-grid pt-photo-grid">
-            {hospitality.items.map((item) => (
-              <PhotoFeatureCard
-                key={item.id}
-                to={`/hospitality/${item.id}`}
-                image={item.image}
-                title={item.title}
-                description={item.type ? `${item.type} — ${item.description}` : item.description}
-              />
-            ))}
-          </div>
-        </section>
+        {hospitality.items.length > 0 && (
+          <HospitalitySection
+            destinationName={dest.title}
+            categories={hospitality.categories}
+            items={hospitality.items}
+            theme={getHospitalityTheme(id, dest.category)}
+          />
+        )}
       </div>
 
       {/* Global scroll-to-top button rendered in App.js */}

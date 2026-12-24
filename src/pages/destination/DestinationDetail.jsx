@@ -4,7 +4,8 @@ import { Ambulance, ArrowRight, Bus, Camera, Car, ChevronRight, Flame, MapPin, P
 import { destinations } from '../../data/content';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
 import BannerButterflies, { BUTTERFLY_DESTINATION_IDS } from '../../components/BannerButterflies';
-import HospitalitySection from '../../components/HospitalitySection';
+import HospitalitySection, { getHospitalityTheme } from '../../components/HospitalitySection';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
 import './DestinationDetail.css';
 
@@ -31,7 +32,6 @@ const QUICK_INFO_FIELDS = [
 const DestinationDetail = () => {
   const { id } = useParams();
   const dest = destinations.find((d) => d.id === id);
-  const [activeTab, setActiveTab] = useState('hotel');
   const [lightboxImage, setLightboxImage] = useState(null);
 
   useEffect(() => {
@@ -67,11 +67,7 @@ const DestinationDetail = () => {
     nearbyDestinations: dest.nearbyDestinations || [],
     hospitalityServices: (() => {
       if (dest.hospitalityServices?.items?.length) return dest.hospitalityServices;
-      const fallback = getDestinationHospitality(dest.location);
-      return {
-        categories: ['Stay', 'Dining', 'Local Support'],
-        items: fallback.items
-      };
+      return getDestinationHospitality(dest.location);
     })(),
     topLinks: dest.topLinks || []
   };
@@ -208,11 +204,18 @@ const DestinationDetail = () => {
                 </span>
                 <span>View On Map</span>
               </h3>
-              <div style={{ width: '100%', height: '220px', borderRadius: '12px', overflow: 'hidden', cursor: 'pointer' }}>
+              <div style={{ width: '100%', height: '220px', borderRadius: '12px', overflow: 'hidden' }}>
                 {dest.coordinates ? (
-                  <a href={`https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', width: '100%', height: '100%' }}>
-                    <iframe src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${dest.coordinates.lat},${dest.coordinates.lng}&center=${dest.coordinates.lat},${dest.coordinates.lng}&zoom=14`} width="100%" height="100%" style={{ border: 'none', pointerEvents: 'none' }} allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Map of ${dest.heading}`} />
-                  </a>
+                  <LocationMapEmbed
+                    lat={dest.coordinates.lat}
+                    lng={dest.coordinates.lng}
+                    title={dest.heading}
+                    location={dest.location}
+                    externalUrl={`https://www.google.com/maps/dir/current+location/${dest.coordinates.lat},${dest.coordinates.lng}`}
+                    zoom={13}
+                    height={220}
+                    compact
+                  />
                 ) : (
                   <div style={{ width: '100%', height: '100%', background: '#F7F5EF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: '#444444', fontSize: '14px' }}>
                     <MapPin size={32} strokeWidth={1.6} color="#111111" aria-hidden="true" />
@@ -439,48 +442,13 @@ const DestinationDetail = () => {
         )}
 
         {/* Hospitality Services */}
-        {id === 'papi-hills' ? (
+        {destData.hospitalityServices.items.length > 0 && (
           <HospitalitySection
             destinationName={dest.heading}
             categories={destData.hospitalityServices.categories}
             items={destData.hospitalityServices.items}
+            theme={getHospitalityTheme(id, dest.category)}
           />
-        ) : id === 'amruthadhara-waterfalls' ? (
-          <HospitalitySection
-            destinationName={dest.heading}
-            categories={destData.hospitalityServices.categories}
-            items={destData.hospitalityServices.items}
-            theme="forest"
-          />
-        ) : id === 'maredumilli-forests' ? (
-          <HospitalitySection
-            destinationName={dest.heading}
-            categories={destData.hospitalityServices.categories}
-            items={destData.hospitalityServices.items}
-            theme="eco"
-          />
-        ) : destData.hospitalityServices.items.length > 0 && (
-          <div id="hospitality" style={{ marginBottom: '1rem' }}>
-            <h2 className="dest-section-heading">Hospitality Services</h2>
-            <p style={{ textAlign: 'center', fontSize: '16px', color: '#444444', marginBottom: '1.5rem' }}>Here's a wide range of accredited hospitality services available in {dest.heading}.</p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-              {destData.hospitalityServices.categories.map((category, index) => (
-                <button key={index} style={{ padding: '0.65rem 1.35rem', border: '1px solid #214E8A', background: activeTab === category.toLowerCase() ? '#214E8A' : 'white', color: activeTab === category.toLowerCase() ? 'white' : '#111111', borderRadius: '25px', cursor: 'pointer', fontSize: '14px', fontWeight: '500' }} onClick={() => setActiveTab(category.toLowerCase())}>{category}</button>
-              ))}
-            </div>
-            <div className="pt-photo-grid">
-              {destData.hospitalityServices.items.map((item, index) => (
-                <PhotoFeatureCard
-                  key={index}
-                  to={item.id ? `/hospitality/${item.id}` : '/living-facilities'}
-                  image={item.image}
-                  title={item.title}
-                  description={item.description || `Accredited hospitality option near ${dest.heading}`}
-                  showExplore={false}
-                />
-              ))}
-            </div>
-          </div>
         )}
       </div>
     </div>

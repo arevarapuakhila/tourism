@@ -6,6 +6,24 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Temples from './Temples';
 import DestinationDetailPage from '../destination/DestinationDetailPage';
 
+jest.mock('leaflet', () => ({
+  divIcon: (opts) => opts,
+}));
+
+jest.mock('react-leaflet', () => {
+  const container = { addEventListener: jest.fn(), removeEventListener: jest.fn() };
+  return {
+    MapContainer: ({ children, ...props }) => <div data-testid="leaflet-location-map" aria-label={props['aria-label']}>{children}</div>,
+    TileLayer: () => null,
+    Marker: ({ title }) => <div data-testid="leaflet-location-marker">{title}</div>,
+    useMap: () => ({
+      setView: jest.fn(),
+      scrollWheelZoom: { disable: jest.fn(), enable: jest.fn() },
+      getContainer: () => container,
+    }),
+  };
+});
+
 const CurrentPath = () => {
   const { pathname } = useLocation();
   return <output data-testid="current-path">{pathname}</output>;

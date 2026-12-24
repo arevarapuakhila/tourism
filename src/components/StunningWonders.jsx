@@ -2,10 +2,10 @@ import React from 'react';
 import { SectionHeader } from './HomeSectionHelpers';
 import PhotoFeatureCard from './PhotoFeatureCard';
 import stunningWondersBg from '../assets/images/stunning-wonders-bg.jpg';
-import rampachodavaramForest from '../assets/images/rampachodavaram-forest.png';
-import explorePapiHill from '../assets/images/explore-papi-hill.jpg';
-import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.jpg';
-import chinturuForestRegion from '../assets/images/chinturu-forest-region.jpg';
+import rampachodavaramForest from '../assets/images/rampachodavaram-forest.webp';
+import explorePapiHill from '../assets/images/explore-papi-hill.webp';
+import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.webp';
+import chinturuForestRegion from '../assets/images/chinturu-forest-region.webp';
 import './StunningWonders.css';
 
 const wonders = [

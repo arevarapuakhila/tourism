@@ -7,16 +7,17 @@ import artMusic from '../../assets/images/art-music.jpg';
 import artPuppetry from '../../assets/images/art-puppetry.jpg';
 import responsiblePottery from '../../assets/images/responsible-pottery.jpg';
 import cuisinePesarattu from '../../assets/images/cuisine-pesarattu.jpg';
-import memoriesRiverCruise from '../../assets/images/memories-river c-ruise.jpg';
-import memoriesCuisine from '../../assets/images/memories-cuisine.jpg';
+import memoriesRiverCruise from '../../assets/images/memories-river c-ruise.webp';
+import memoriesCuisine from '../../assets/images/memories-cuisine.webp';
 import cuisineKakinadaKaja from '../../assets/images/cuisine-kakinada-kaja.jpg';
 import ecoWildlife from '../../assets/images/eco-wildlife.jpg';
-import memoriesTrekking from '../../assets/images/memories-trekking-hq.jpg';
+import memoriesTrekking from '../../assets/images/memories-trekking-hq.webp';
 import cuisineRichDishes from '../../assets/images/cuisine-rich-dishes.jpg';
 import cuisineSnacks from '../../assets/images/cuisine-snacks.jpg';
 import cuisineSpices from '../../assets/images/cuisine-spices.jpg';
 import responsibleCoconut from '../../assets/images/responsible-coconut.jpg';
 import responsibleFishing from '../../assets/images/responsible-fishing.webp';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
 import './ExperienceDetail.css';
 
 const whereToExperience = {
@@ -307,18 +308,14 @@ const ExperienceDetail = () => {
               </svg>
               Location Map
             </h3>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodedExperienceMapQuery}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', width: '100%', height: '280px', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer' }}>
-              <iframe 
-                src={`https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodedExperienceMapQuery}&zoom=14`} 
-                width="100%" 
-                height="100%" 
-                style={{ border: 'none' }} 
-                allowFullScreen="" 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade" 
-                title={`Map of ${details.title}`} 
-              />
-            </a>
+            <LocationMapEmbed
+              title={details.title}
+              location={details.location}
+              query={experienceMapQuery}
+              externalUrl={`https://www.google.com/maps/search/?api=1&query=${encodedExperienceMapQuery}`}
+              height={280}
+              compact
+            />
           </div>
         </div>
 

@@ -30,6 +30,8 @@ const ResponsibleTourismOrbitGallery = ({
   ));
 
   const stageRef = useRef(null);
+  const viewportRef = useRef(null);
+  const wheelHandlerRef = useRef(null);
   const hasPlayedInitialOrbit = useRef(false);
   const dragRef = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const targetScrollRef = useRef(0);
@@ -186,6 +188,20 @@ const ResponsibleTourismOrbitGallery = ({
     setScrollPosition(next);
     setActiveIndex(Math.round(next));
   };
+
+  wheelHandlerRef.current = handleStageWheel;
+
+  useEffect(() => {
+    const viewportEl = viewportRef.current;
+    if (!viewportEl) return undefined;
+
+    const onWheel = (event) => {
+      wheelHandlerRef.current?.(event);
+    };
+
+    viewportEl.addEventListener('wheel', onWheel, { passive: false });
+    return () => viewportEl.removeEventListener('wheel', onWheel);
+  }, [viewMode, stagePhase]);
 
   const handlePointerDown = (event) => {
     if (viewMode !== 'arc3d' || stagePhase === 'orbit') return;
@@ -369,8 +385,8 @@ const ResponsibleTourismOrbitGallery = ({
 
       {viewMode === 'arc3d' || stagePhase === 'orbit' ? (
         <div
+          ref={viewportRef}
           className="rt-3d-viewport"
-          onWheel={handleStageWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}

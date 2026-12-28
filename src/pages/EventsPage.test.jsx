@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import EventsPage from './EventsPage';
@@ -67,5 +67,22 @@ describe('EventsPage interactive sliding showcase and seasonal guide', () => {
     fireEvent.click(previewButton);
 
     expect(screen.getByText('05 / 07')).toBeInTheDocument();
+  });
+
+  test('registers non-passive wheel listener so horizontal wheel navigation can preventDefault cleanly', () => {
+    const addSpy = jest.spyOn(HTMLElement.prototype, 'addEventListener');
+    const { container } = renderEventsPage();
+
+    const viewport = container.querySelector('.events-slider-viewport');
+    expect(addSpy).toHaveBeenCalledWith('wheel', expect.any(Function), { passive: false });
+
+    const wheelEvent = new WheelEvent('wheel', { deltaX: 80, deltaY: 0, bubbles: true, cancelable: true });
+    act(() => {
+      viewport.dispatchEvent(wheelEvent);
+    });
+    expect(wheelEvent.defaultPrevented).toBe(true);
+    expect(screen.getByText('02 / 07')).toBeInTheDocument();
+
+    addSpy.mockRestore();
   });
 });

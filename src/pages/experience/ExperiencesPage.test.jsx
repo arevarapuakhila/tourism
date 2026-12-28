@@ -74,4 +74,28 @@ describe('ExperiencesPage hero video and Responsible Tourism 3D interactivity', 
     fireEvent.click(screen.getByRole('button', { name: /Replay 3D orbit transition/i }));
     expect(orbitGallery).toHaveClass('phase-orbit');
   });
+
+  test('attaches non-passive wheel listener to 3D orbit viewport so wheel preventDefault works cleanly', () => {
+    const addSpy = jest.spyOn(HTMLElement.prototype, 'addEventListener');
+    const { container } = render(
+      <MemoryRouter initialEntries={['/experiences']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <ExperiencesPage />
+      </MemoryRouter>
+    );
+
+    expect(addSpy).toHaveBeenCalledWith('wheel', expect.any(Function), { passive: false });
+
+    act(() => {
+      jest.advanceTimersByTime(1400);
+    });
+
+    const viewport = container.querySelector('.rt-3d-viewport');
+    const wheelEvent = new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true });
+    act(() => {
+      viewport.dispatchEvent(wheelEvent);
+    });
+    expect(wheelEvent.defaultPrevented).toBe(true);
+
+    addSpy.mockRestore();
+  });
 });

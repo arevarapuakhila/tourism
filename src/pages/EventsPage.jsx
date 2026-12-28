@@ -48,6 +48,7 @@ const EventsPage = () => {
   const pointerStateRef = useRef({ active: false, startX: 0, moved: false });
   const suppressLinkClickRef = useRef(false);
   const wheelLockUntilRef = useRef(0);
+  const wheelHandlerRef = useRef(null);
 
   const totalSlides = Math.max(1, Math.ceil(eventsPageItems.length / cardsPerView));
 
@@ -137,6 +138,20 @@ const EventsPage = () => {
       goToSlide(activeSlide - 1);
     }
   };
+
+  wheelHandlerRef.current = handleWheel;
+
+  useEffect(() => {
+    const viewportEl = viewportRef.current;
+    if (!viewportEl) return undefined;
+
+    const onWheel = (event) => {
+      wheelHandlerRef.current?.(event);
+    };
+
+    viewportEl.addEventListener('wheel', onWheel, { passive: false });
+    return () => viewportEl.removeEventListener('wheel', onWheel);
+  }, []);
 
   const handlePointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -266,7 +281,6 @@ const EventsPage = () => {
           <div
             ref={viewportRef}
             className={`events-slider-viewport${isDragging ? ' is-dragging' : ''}`}
-            onWheel={handleWheel}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={finishPointerDrag}

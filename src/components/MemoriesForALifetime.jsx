@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { SectionHeader } from './HomeSectionHelpers';
 import {
   memories_village_life,
@@ -132,14 +132,9 @@ const MemoriesForALifetime = ({ id }) => {
     >
       <div className="memories-ambient-backdrop" aria-hidden="true">
         {items.map((item, index) => (
-          <img
+          <span
             key={item.heading}
-            src={item.image}
-            alt=""
-            role="presentation"
             className={`memories-ambient-layer${index === activeIndex ? ' is-active' : ''}`}
-            loading="eager"
-            decoding="async"
           />
         ))}
         <div className="memories-ambient-scrim" />
@@ -152,7 +147,6 @@ const MemoriesForALifetime = ({ id }) => {
               <SectionHeader
                 heading="Memories for a Lifetime"
                 description="Here is a bouquet of unforgettable experiences Polavaram offers: charming village life, thrilling treks, serene safaris, vibrant farms, unique cuisine, tranquil river cruises and the magic of monsoon."
-                light
               />
             </div>
 
@@ -165,34 +159,54 @@ const MemoriesForALifetime = ({ id }) => {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="memories-showcase-frame">
-                <div
-                  className="memories-showcase-track"
-                  style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+              <div className="memories-showcase-viewport">
+                <button
+                  type="button"
+                  className="memories-carousel-arrow memories-carousel-arrow--prev"
+                  onClick={showPrev}
+                  aria-label="Previous experiences"
                 >
-                  {items.map((item, index) => (
-                    <Link
-                      key={item.heading}
-                      to={experienceLinks[index]}
-                      className="memories-showcase-slide"
-                      aria-hidden={index !== activeIndex}
-                      inert={index !== activeIndex}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.heading}
-                        className="memories-showcase-img"
-                        loading="eager"
-                        decoding="async"
-                      />
-                      <div className="memories-showcase-overlay" aria-hidden="true" />
-                      <div className="memories-showcase-caption">
-                        <h3>{item.heading}</h3>
-                        <p>{item.description}</p>
-                      </div>
-                    </Link>
-                  ))}
+                  <ChevronLeft size={40} strokeWidth={1.85} aria-hidden="true" />
+                </button>
+
+                <div className="memories-showcase-frame">
+                  <div
+                    className="memories-showcase-track"
+                    style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+                  >
+                    {items.map((item, index) => (
+                      <Link
+                        key={item.heading}
+                        to={experienceLinks[index]}
+                        className="memories-showcase-slide"
+                        aria-hidden={index !== activeIndex}
+                        inert={index !== activeIndex}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.heading}
+                          className="memories-showcase-img"
+                          loading="eager"
+                          decoding="async"
+                        />
+                        <div className="memories-showcase-overlay" aria-hidden="true" />
+                        <div className="memories-showcase-caption">
+                          <h3>{item.heading}</h3>
+                          <p>{item.description}</p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  className="memories-carousel-arrow memories-carousel-arrow--next"
+                  onClick={showNext}
+                  aria-label="Next experiences"
+                >
+                  <ChevronRight size={40} strokeWidth={1.85} aria-hidden="true" />
+                </button>
               </div>
 
               <div className="memories-showcase-footer">
@@ -207,25 +221,6 @@ const MemoriesForALifetime = ({ id }) => {
                       aria-pressed={activeIndex === index}
                     />
                   ))}
-                </div>
-
-                <div className="memories-showcase-arrows">
-                  <button
-                    type="button"
-                    className="memories-carousel-arrow memories-carousel-arrow--prev"
-                    onClick={showPrev}
-                    aria-label="Previous experiences"
-                  >
-                    <ArrowLeft size={22} strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="memories-carousel-arrow memories-carousel-arrow--next"
-                    onClick={showNext}
-                    aria-label="Next experiences"
-                  >
-                    <ArrowRight size={22} strokeWidth={1.75} aria-hidden="true" />
-                  </button>
                 </div>
               </div>
             </div>

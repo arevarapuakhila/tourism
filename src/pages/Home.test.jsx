@@ -228,7 +228,17 @@ describe('Home hero video view', () => {
     expect(cultureSection).toBeInTheDocument();
     expect(cultureSection.style.backgroundImage).toBeTruthy();
     expect(container.querySelector('.culture-polavaram-veil')).toBeInTheDocument();
-    expect(cultureGrid.querySelectorAll('.pt-photo-card')).toHaveLength(4);
+    const cards = cultureGrid.querySelectorAll('.culture-card');
+    expect(cards).toHaveLength(4);
+    expect(cultureGrid.querySelector('.pt-photo-card__gradient')).not.toBeInTheDocument();
+    cards.forEach((card) => {
+      const img = card.querySelector('img.culture-card__img');
+      expect(img).toHaveAttribute('loading', 'eager');
+      expect(img).toHaveAttribute('decoding', 'async');
+      expect(img).toHaveAttribute('width');
+      expect(img).toHaveAttribute('height');
+      expect(card.querySelector('.culture-card__body')).toBeInTheDocument();
+    });
     expect(screen.getByText('Classical Dance & Music')).toBeInTheDocument();
     expect(screen.getByText('Handloom Weaving')).toBeInTheDocument();
     expect(screen.getByText('Festivals & Traditions')).toBeInTheDocument();

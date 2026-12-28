@@ -87,8 +87,8 @@
 
 .tgc-minimize-btn {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: -30px;
+  right: 4px;
   z-index: 4;
   width: 26px;
   height: 26px;
@@ -102,14 +102,18 @@
   justify-content: center;
   cursor: pointer;
   opacity: 0;
+  pointer-events: none;
   transform: scale(0.88);
   box-shadow: 0 4px 10px rgba(15, 35, 64, 0.12);
   transition: opacity 200ms ease, transform 200ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .tgc-character-wrap:hover .tgc-minimize-btn,
-.tgc-character-wrap:focus-within .tgc-minimize-btn {
+.tgc-character-wrap:focus-within .tgc-minimize-btn,
+.tgc-minimize-btn:hover,
+.tgc-minimize-btn:focus-visible {
   opacity: 1;
+  pointer-events: auto;
   transform: scale(1);
 }
 
@@ -235,14 +239,13 @@
 
 .tgc-img--base {
   opacity: 1;
-}
-
-.tgc-img--base.is-hidden {
-  opacity: 0;
+  z-index: 0;
 }
 
 .tgc-img--blink {
   opacity: 0;
+  z-index: 1;
+  clip-path: inset(6% 24% 62% 24%);
 }
 
 .tgc-img--blink.is-visible {
@@ -712,10 +715,11 @@
 
   .tgc-minimize-btn {
     opacity: 0.92;
+    pointer-events: auto;
     transform: scale(1);
     width: 24px;
     height: 24px;
-    top: 2px;
+    top: -28px;
     right: 2px;
   }
 

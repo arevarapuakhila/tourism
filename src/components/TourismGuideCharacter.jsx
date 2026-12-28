@@ -146,31 +146,29 @@ const TourismGuideCharacter = () => {
   const toggleButtonRef = useRef(null);
   const panelRef = useRef(null);
   const returnToWaveTimerRef = useRef(null);
+  const hasPreloadedSecondaryRef = useRef(false);
 
   const activePose = GUIDE_POSES.find((p) => p.id === poseId) || GUIDE_POSES[0];
   const hasBlinkFrame = Boolean(activePose.blinkImage);
 
-  // Defer preloading secondary expressions until browser idle so initial LCP stays fast.
-  useEffect(() => {
+  const preloadSecondaryPoses = useCallback(() => {
+    if (hasPreloadedSecondaryRef.current) return;
+    hasPreloadedSecondaryRef.current = true;
     const secondaryUrls = GUIDE_POSES.slice(1).flatMap((pose) =>
       pose.blinkImage ? [pose.image, pose.blinkImage] : [pose.image]
     );
-    const preloadSecondary = () => {
-      secondaryUrls.forEach((src) => {
-        const img = new window.Image();
-        img.decoding = 'async';
-        img.src = src;
-      });
-    };
-
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(preloadSecondary, { timeout: 2500 });
-      return () => window.cancelIdleCallback?.(idleId);
-    }
-
-    const timeoutId = window.setTimeout(preloadSecondary, 2000);
-    return () => window.clearTimeout(timeoutId);
+    secondaryUrls.forEach((src) => {
+      const img = new window.Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
   }, []);
+
+  // Preload secondary expressions shortly before first rotation (or on interaction) so initial page load stays lean.
+  useEffect(() => {
+    const timeoutId = window.setTimeout(preloadSecondaryPoses, 4500);
+    return () => window.clearTimeout(timeoutId);
+  }, [preloadSecondaryPoses]);
 
   // Briefly surface the welcome speech bubble after initial load without cluttering the page.
   useEffect(() => {
@@ -491,6 +489,7 @@ const TourismGuideCharacter = () => {
           className={`tgc-trigger tgc-trigger--${poseId}`}
           onClick={handleToggleOpen}
           onMouseEnter={() => {
+            preloadSecondaryPoses();
             setIsHovered(true);
             setShowGreeting(true);
           }}
@@ -498,7 +497,10 @@ const TourismGuideCharacter = () => {
             setIsHovered(false);
             setShowGreeting(false);
           }}
-          onFocus={() => setIsHovered(true)}
+          onFocus={() => {
+            preloadSecondaryPoses();
+            setIsHovered(true);
+          }}
           onBlur={() => setIsHovered(false)}
           whileHover={prefersReducedMotion ? undefined : { scale: 1.055, y: -4 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
@@ -545,7 +547,7 @@ const TourismGuideCharacter = () => {
                         loading="eager"
                         fetchPriority={poseId === 'wave' ? 'high' : 'auto'}
                         decoding={poseId === 'wave' ? 'sync' : 'async'}
-                        className={`tgc-img tgc-img--base${isBlinking && hasBlinkFrame ? ' is-hidden' : ''}`}
+                        className="tgc-img tgc-img--base"
                         draggable={false}
                       />
                       {activePose.blinkImage && (
@@ -556,7 +558,7 @@ const TourismGuideCharacter = () => {
                           width={232}
                           height={232}
                           loading="eager"
-                          fetchPriority="low"
+                          fetchPriority="auto"
                           decoding="async"
                           className={`tgc-img tgc-img--blink${isBlinking ? ' is-visible' : ''}`}
                           draggable={false}

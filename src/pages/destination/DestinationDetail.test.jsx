@@ -8,6 +8,11 @@ import NearbyDestinationDetail from './NearbyDestinationDetail';
 import { destinations } from '../../data/content';
 import { getHospitalityServiceById } from '../../data/destinationHospitality';
 import { DESTINATION_VIDEO_MAP, getDestinationVideo } from '../../data/destinationVideos';
+import {
+  churchGalleryPhotos,
+  masjidGalleryPhotos,
+  templeGalleryPhotos
+} from '../../data/spiritualityPlaces';
 
 jest.mock('leaflet', () => ({
   divIcon: (opts) => opts,
@@ -412,4 +417,30 @@ test('DestinationDetailPage renders clean light video card for YouTube and local
   expect(videoEl).toHaveAttribute('src', '/spirit.mp4');
   expect(screen.getByRole('link', { name: /Browse All Videos/i })).toHaveAttribute('href', '/video-gallery');
   unmountLocal();
+});
+
+test.each([
+  ['31', templeGalleryPhotos],
+  ['church-1', churchGalleryPhotos],
+  ['masjid-1', masjidGalleryPhotos]
+])('spirituality detail %s shows its own photo collection and current location, not nearby destinations', (id, photos) => {
+  const { container } = render(
+    <MemoryRouter
+      initialEntries={[`/destination-page/${id}`]}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/destination-page/:id" element={<DestinationDetailPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const gallery = container.querySelector('.photo-gallery-scroll');
+  const galleryImages = Array.from(gallery.querySelectorAll('img'));
+  expect(galleryImages).toHaveLength(photos.length);
+  photos.forEach(({ image }) => {
+    expect(galleryImages.some((galleryImage) => galleryImage.getAttribute('src') === image)).toBe(true);
+  });
+  expect(screen.getByRole('region', { name: /Location details for/i })).toBeInTheDocument();
+  expect(screen.queryByText('Nearby Destinations')).not.toBeInTheDocument();
 });

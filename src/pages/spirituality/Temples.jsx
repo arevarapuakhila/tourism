@@ -1,73 +1,47 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Search, X } from 'lucide-react';
-import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import { Link } from 'react-router-dom';
+import { ArrowRight, MapPin, Search, X } from 'lucide-react';
 import SacredShowcaseCarousel from '../../components/SacredShowcaseCarousel';
-import { templeItems } from '../../data/spiritualityPlaces';
-import templeMandalaBackdrop from '../../assets/images/temple-carousel-mandala-bg.jpg';
+import {
+  SacredPhotoGallery,
+  SacredVideoGallery
+} from '../../components/SacredMediaSections';
+import {
+  templeGalleryPhotos,
+  templeItems,
+  templeVideos
+} from '../../data/spiritualityPlaces';
+import templeMandalaBackdrop from '../../assets/images/temple-carousel-mandala-bg.webp';
 
 import './Spirituality.css';
 import './Temples.css';
-
-const HIDDEN_TEMPLE_IDS = new Set(['35']);
-const visibleTempleItems = templeItems.filter((item) => !HIDDEN_TEMPLE_IDS.has(item.id));
 
 const Temples = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTemples = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    if (!query) return visibleTempleItems;
-    return visibleTempleItems.filter((item) =>
-      `${item.title} ${item.description}`.toLowerCase().includes(query)
+    if (!query) return templeItems;
+    return templeItems.filter((item) =>
+      `${item.title} ${item.location} ${item.description}`.toLowerCase().includes(query)
     );
   }, [searchQuery]);
 
-  useEffect(() => {
-    const fadeElements = document.querySelectorAll('.temples-page .fade-in');
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      fadeElements.forEach((el) => el.classList.add('visible'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
-    fadeElements.forEach((el) => observer.observe(el));
-    const fallbackTimer = setTimeout(() => {
-      fadeElements.forEach((el) => el.classList.add('visible'));
-    }, 500);
-    return () => {
-      clearTimeout(fallbackTimer);
-      observer.disconnect();
-    };
-  }, [filteredTemples]);
-
   return (
-    <div className="spirituality-page temples-page">
+    <div className="spirituality-page temples-page sacred-theme--temples">
       <Helmet>
-        <title>Temples in Polavaram &amp; Godavari Circuit | Polavaram Tourism</title>
-        <meta name="description" content="Explore core temples of Polavaram District alongside nearby Godavari and regional shrines across East Godavari, Kakinada, and Konaseema." />
+        <title>Temples in Polavaram District | Polavaram Tourism</title>
+        <meta
+          name="description"
+          content="Explore sacred temples in and beside Polavaram District—Pattiseema, Rampa, Devipatnam, and Maredumilli—with photo gallery, YouTube videos, and nearby hospitality."
+        />
       </Helmet>
 
-      {/* 3D White-Framed Temple Showcase */}
       <SacredShowcaseCarousel
-        items={visibleTempleItems}
+        items={templeItems}
         heading="Explore Temples"
-        subtitle="Discover the divine temples that showcase the rich spiritual heritage of Polavaram"
+        subtitle="Discover the sacred temples in and beside Polavaram District along the Godavari and Eastern Ghats"
         backdropImage={templeMandalaBackdrop}
         theme="temples"
         ariaLabel="Explore Temples Showcase"
@@ -75,13 +49,13 @@ const Temples = () => {
         headingTag="h1"
       />
 
-      {/* Explore Temples Grid */}
-      <section className="temples-directory-section" aria-labelledby="explore-temples-heading">
+      <section className="sacred-directory-section temples-directory-section" aria-labelledby="explore-temples-heading">
         <div className="container">
-          <div className="temples-directory-header fade-in">
+          <div className="temples-directory-header">
             <div>
+              <span className="sacred-section-eyebrow">Polavaram District &amp; Corridor</span>
               <h2 id="explore-temples-heading">Explore Temples</h2>
-              <p>Discover the divine temples that showcase the rich spiritual heritage of Polavaram</p>
+              <p>Sacred shrines situated within Polavaram District and its immediate Godavari river corridor</p>
             </div>
 
             <div className="temples-search-wrap">
@@ -93,7 +67,7 @@ const Temples = () => {
                 className="temples-search-input"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search temples..."
+                placeholder="Search Polavaram temples..."
                 aria-label="Search temples"
               />
               {searchQuery && (
@@ -109,18 +83,31 @@ const Temples = () => {
             </div>
           </div>
 
-          <div className="spirituality-items-grid pt-photo-grid">
-            {filteredTemples.map((item, i) => (
-              <PhotoFeatureCard
-                key={item.link}
+          <div id="temple-directory-grid" className="sacred-directory-grid temples-directory-grid">
+            {filteredTemples.map((item) => (
+              <Link
+                key={item.id}
                 to={item.link}
-                image={item.image}
-                title={item.title}
-                description={item.description}
-                exploreLabel="View Details"
-                className="fade-in"
-                style={{ animationDelay: `${Math.min(i, 8) * 0.08}s` }}
-              />
+                className="sacred-place-card"
+                aria-label={`View Details for ${item.title}`}
+              >
+                <div className="sacred-place-card__media">
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                  <span className="sacred-place-card__tier">{item.badge}</span>
+                </div>
+                <div className="sacred-place-card__body">
+                  <h3>{item.title}</h3>
+                  <p className="sacred-place-card__loc">
+                    <MapPin size={14} strokeWidth={2.1} aria-hidden="true" />
+                    <span>{item.location}</span>
+                  </p>
+                  <p className="sacred-place-card__desc">{item.description}</p>
+                  <span className="sacred-place-card__cta">
+                    <span>View Shrine Details</span>
+                    <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
 
@@ -134,6 +121,23 @@ const Temples = () => {
           )}
         </div>
       </section>
+
+      <SacredPhotoGallery
+        theme="temples"
+        layout="paired-carousel"
+        eyebrow="Temple Photo Gallery"
+        heading="Moments of Devotion in Polavaram"
+        subtitle="Island gopurams, forest streams, and riverfront shrines across the Polavaram corridor"
+        photos={templeGalleryPhotos}
+      />
+
+      <SacredVideoGallery
+        theme="temples"
+        eyebrow="Temple Video Gallery"
+        heading="Sacred Temple Tours &amp; Heritage"
+        subtitle="Watch curated YouTube journeys through Pattiseema and Rampa Sivalayam near Polavaram"
+        videos={templeVideos}
+      />
     </div>
   );
 };

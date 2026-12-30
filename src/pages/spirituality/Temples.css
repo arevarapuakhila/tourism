@@ -7,8 +7,28 @@
 }
 
 .temples-directory-section {
-  background: #FFFFFF;
-  padding: 2.25rem 0 3rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(255, 202, 180, 0.48), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgba(246, 190, 202, 0.42), transparent 36rem),
+    linear-gradient(135deg, #fff8f1 0%, #fff1ed 48%, #fff8f5 100%);
+}
+
+.temples-directory-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.62), transparent 72%);
+  content: '';
+  pointer-events: none;
+}
+
+.temples-directory-section .container {
+  position: relative;
+  z-index: 1;
 }
 
 .temples-directory-header {
@@ -18,17 +38,17 @@
   justify-content: center;
   text-align: center;
   gap: 0.85rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(217, 199, 163, 0.55);
+  margin-bottom: 2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--st-border, rgba(184, 117, 104, 0.2));
 }
 
 .temples-directory-header h2 {
-  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-family: var(--st-heading-font, 'Cinzel', 'Playfair Display', Georgia, serif);
   font-size: clamp(1.9rem, 3.2vw, 2.55rem);
   font-weight: 700;
   letter-spacing: 0.025em;
-  color: #111111;
+  color: var(--st-ink, #482b2c);
   margin: 0 0 0.45rem;
   line-height: 1.2;
 }
@@ -36,7 +56,7 @@
 .temples-directory-header p {
   font-family: 'Cormorant Garamond', Georgia, serif;
   margin: 0 auto;
-  color: #444444;
+  color: var(--st-muted, #68484a);
   font-size: 1.18rem;
   font-weight: 600;
   line-height: 1.55;
@@ -54,7 +74,7 @@
   top: 50%;
   left: 0.95rem;
   transform: translateY(-50%);
-  color: #111111;
+  color: var(--st-accent, #68484a);
   pointer-events: none;
 }
 
@@ -62,10 +82,10 @@
   width: 100%;
   min-height: 2.75rem;
   padding: 0.62rem 2.35rem 0.62rem 2.55rem;
-  border: 1px solid rgba(17, 17, 17, 0.2);
+  border: 1px solid var(--st-border, rgba(120, 75, 74, 0.22));
   border-radius: 999px;
-  background: #FFFFFF;
-  color: #111111;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--st-ink, #482b2c);
   font-size: 0.92rem;
   font-weight: 500;
   transition: border-color 220ms ease, box-shadow 220ms ease;
@@ -76,10 +96,10 @@
 }
 
 .temples-search-input:focus {
-  outline: 2px solid #214E8A;
+  outline: 2px solid var(--st-accent, #214E8A);
   outline-offset: 2px;
-  border-color: #214E8A;
-  box-shadow: 0 0 0 3px rgba(213, 168, 91, 0.25);
+  border-color: var(--st-accent, #a95458);
+  box-shadow: 0 0 0 3px var(--st-accent-soft, rgba(201, 125, 126, 0.2));
 }
 
 .temples-search-clear {
@@ -91,8 +111,8 @@
   height: 26px;
   border: 0;
   border-radius: 50%;
-  background: rgba(17, 17, 17, 0.08);
-  color: #111111;
+  background: rgba(120, 75, 74, 0.1);
+  color: #68484a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,14 +121,20 @@
 
 .temples-search-clear:hover,
 .temples-search-clear:focus-visible {
-  background: #214E8A;
+  background: #824048;
   color: #FFFFFF;
 }
 
-.temples-page .pt-photo-card {
-  border-radius: 14px;
-  border: 1px solid rgba(217, 199, 163, 0.45);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+.temples-page .temples-directory-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+}
+
+.temples-directory-section .pt-photo-card {
+  height: clamp(270px, 26vw, 330px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 30px rgba(91, 50, 49, 0.13);
 }
 
 .temples-page .pt-photo-card__title {
@@ -117,35 +143,62 @@
   letter-spacing: 0.015em;
 }
 
-.temples-page .pt-photo-card-link:hover .pt-photo-card,
-.temples-page .pt-photo-card-link:focus-visible .pt-photo-card {
-  border-color: rgba(213, 168, 91, 0.85);
-  box-shadow: 0 18px 36px rgba(18, 59, 50, 0.18);
+.temples-directory-section .pt-photo-card-link:hover .pt-photo-card,
+.temples-directory-section .pt-photo-card-link:focus-visible .pt-photo-card {
+  border-color: rgba(169, 84, 88, 0.58);
+  box-shadow: 0 20px 42px rgba(91, 50, 49, 0.22);
 }
 
 .temples-empty-state {
   text-align: center;
   padding: 3rem 1.5rem;
   border-radius: 18px;
-  border: 1px solid rgba(213, 168, 91, 0.55);
-  background: #FFFFFF;
+  border: 1px solid rgba(169, 84, 88, 0.25);
+  background: rgba(255, 255, 255, 0.78);
   max-width: 500px;
   margin: 1rem auto 0;
 }
 
 .temples-empty-state p {
   margin: 0 0 1rem;
-  color: #444444;
+  color: #68484a;
 }
 
 .temples-empty-state button {
   padding: 0.55rem 1.25rem;
   border-radius: 999px;
-  border: 1px solid #214E8A;
-  background: #214E8A;
+  border: 1px solid #824048;
+  background: #824048;
   color: #FFFFFF;
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .temples-page .temples-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .temples-directory-section .pt-photo-card {
+    height: clamp(250px, 40vw, 320px);
+  }
+}
+
+@media (max-width: 520px) {
+  .temples-directory-section {
+    padding: 2.5rem 0;
+  }
+
+  .temples-page .temples-directory-grid {
+    gap: 0.8rem;
+  }
+
+  .temples-directory-section .pt-photo-card {
+    height: 245px;
+    border-radius: 14px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

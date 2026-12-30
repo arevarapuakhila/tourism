@@ -1,3 +1,5 @@
+import { churchVideos, masjidVideos, templeVideos } from './spiritualityPlaces';
+
 // Verified video catalog for all Polavaram destination webpages.
 // Every YouTube ID below was verified against its actual video title and region.
 // Riverfront temples without a dedicated verified YouTube ID use the portal's
@@ -216,7 +218,26 @@ const CATEGORY_VIDEO_FALLBACKS = {
   nature: VERIFIED_VIDEO_CATALOG.maredumilliDiaries
 };
 
-export const getDestinationVideo = (id, category = '', title = '') => {
+const spiritualityVideoLists = {
+  temple: templeVideos,
+  church: churchVideos,
+  masjid: masjidVideos
+};
+
+export const getDestinationVideo = (id, category = '', title = '', spiritualityType = '') => {
+  const spiritualityVideo = spiritualityVideoLists[spiritualityType]?.[0];
+  if (spiritualityVideo) {
+    return {
+      type: 'youtube',
+      youtubeId: spiritualityVideo.youtubeId,
+      title: spiritualityVideo.title,
+      description: spiritualityVideo.description,
+      sourceLabel: spiritualityVideo.source,
+      badge: spiritualityVideo.tag,
+      isExactMatch: true
+    };
+  }
+
   if (DESTINATION_VIDEO_MAP[id]) {
     return DESTINATION_VIDEO_MAP[id];
   }

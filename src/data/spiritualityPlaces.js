@@ -28,6 +28,15 @@ import polavaramDamImg from '../assets/images/polavaram-dam.webp';
 import hospForestStayImg from '../assets/images/hosp-forest-stay.webp';
 import hospDiningImg from '../assets/images/hosp-dining.webp';
 import hospGuestHouseImg from '../assets/images/hosp-guest-house.webp';
+import mamidadaGopuramImage from '../assets/images/mamidada-ramalayam-gopuram.jpg';
+import exploreDeviChowk from '../assets/images/spirituality-devichowk.webp';
+import annavaramTempleImage from '../assets/images/annavaram-satyanarayana-temple.webp';
+import draksharamamTempleImage from '../assets/images/draksharamam-bhimeswara-temple.webp';
+import antarvediTempleImage from '../assets/images/antarvedi-lakshmi-narasimha-temple.webp';
+import ainavilliTempleImage from '../assets/images/ainavilli-siddhi-vinayaka-temple.webp';
+import bikkavoluTempleImage from '../assets/images/bikkavolu-golingeswara-temple.webp';
+import pithapuramTempleImage from '../assets/images/pithapuram-kukkuteswara-temple.webp';
+import iskconTempleImage from '../assets/images/iskcon-rajamahendravaram.webp';
 
 /* ===== POLAVARAM DISTRICT & IMMEDIATE CORRIDOR TEMPLES ===== */
 export const templeItems = [
@@ -607,8 +616,112 @@ export const masjidHospitalityServices = [
   }
 ];
 
+/* ===== LEGACY REGIONAL CIRCUIT TEMPLES (kept for direct detail routes) ===== */
+const legacyRegionalTemples = [
+  {
+    id: '34',
+    title: 'Mamidada Ramalayam',
+    image: mamidadaGopuramImage,
+    description: 'Sri Kodanda Rama Swamy Temple in Gollala Mamidada ("Chinna Bhadradri"), renowned for its towering sculpted Rajagopurams dating back to 1889.',
+    location: 'Gollala Mamidada, Pedapudi Mandal, Kakinada District',
+    district: 'Kakinada District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/34'
+  },
+  {
+    id: '42',
+    title: 'Devi Chowk Mandir',
+    image: exploreDeviChowk,
+    description: 'Historic Devi shrine in Rajamahendravaram city (Nearby Godavari Gateway — East Godavari District).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
+    category: 'spirituality',
+    link: '/destination-page/42'
+  },
+  {
+    id: '55',
+    title: 'Annavaram Satyanarayana Swamy Temple',
+    image: annavaramTempleImage,
+    description: 'Renowned Ratnagiri hill pilgrimage shrine in Kakinada District (Wider Regional Circuit).',
+    location: 'Annavaram, Kakinada District (Wider Regional Circuit)',
+    district: 'Kakinada District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/55'
+  },
+  {
+    id: '56',
+    title: 'Draksharamam Bhimeswara Swamy Temple',
+    image: draksharamamTempleImage,
+    description: 'Historic Pancharama Shiva temple in Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit).',
+    location: 'Draksharamam, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/56'
+  },
+  {
+    id: '57',
+    title: 'Antarvedi Lakshmi Narasimha Swamy Temple',
+    image: antarvediTempleImage,
+    description: 'Sacred shrine where the Vashishta Godavari meets the Bay of Bengal (Wider Regional Circuit).',
+    location: 'Antarvedi, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/57'
+  },
+  {
+    id: '58',
+    title: 'Ainavilli Siddhi Vinayaka Temple',
+    image: ainavilliTempleImage,
+    description: 'Ancient Ganesha shrine in Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit).',
+    location: 'Ainavilli, Dr. B.R. Ambedkar Konaseema District (Wider Regional Circuit)',
+    district: 'Dr. B.R. Ambedkar Konaseema District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/58'
+  },
+  {
+    id: '59',
+    title: 'Bikkavolu Golingeswara Swamy Temple',
+    image: bikkavoluTempleImage,
+    description: 'Ancient Eastern Chalukyan stone temple in East Godavari District (Wider Regional Circuit).',
+    location: 'Bikkavolu, East Godavari District (Wider Regional Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/59'
+  },
+  {
+    id: '60',
+    title: 'Pithapuram Kukkuteswara Swamy Temple',
+    image: pithapuramTempleImage,
+    description: 'Ancient Shiva & Shakti Peetham pilgrimage complex in Kakinada District (Wider Regional Circuit).',
+    location: 'Pithapuram, Kakinada District (Wider Regional Circuit)',
+    district: 'Kakinada District',
+    regionTier: 'regional',
+    category: 'spirituality',
+    link: '/destination-page/60'
+  },
+  {
+    id: '61',
+    title: 'ISKCON Temple, Rajamahendravaram',
+    image: iskconTempleImage,
+    description: 'Peaceful riverfront devotional centre on the Godavari banks in East Godavari District (Nearby Gateway).',
+    location: 'Rajamahendravaram, East Godavari District (Nearby Godavari Circuit)',
+    district: 'East Godavari District',
+    regionTier: 'nearby',
+    category: 'spirituality',
+    link: '/destination-page/61'
+  }
+];
+
 export const allSpiritualityPlaces = [
   ...templeItems.map((place) => ({ ...place, spiritualityType: 'temple' })),
   ...churchItems.map((place) => ({ ...place, spiritualityType: 'church' })),
-  ...masjidItems.map((place) => ({ ...place, spiritualityType: 'masjid' }))
+  ...masjidItems.map((place) => ({ ...place, spiritualityType: 'masjid' })),
+  ...legacyRegionalTemples
 ];

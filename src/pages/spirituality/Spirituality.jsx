@@ -1,36 +1,46 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
-import mandalaBackdrop from '../../assets/images/spirituality-mandala-bg.jpg';
+import { ArrowRight, Pause, Play } from 'lucide-react';
+import mandalaBackdrop from '../../assets/images/spirituality-mandala-bg.webp';
+import templePreview from '../../assets/images/temple-pattiseema-veerabhadra.webp';
+import churchPreview from '../../assets/images/church-polavaram-christ.webp';
+import masjidPreview from '../../assets/images/masjid-kovvur-jamia.webp';
+import { churchItems, masjidItems, templeItems } from '../../data/spiritualityPlaces';
 import './Spirituality.css';
 
 const categories = [
   {
     id: 'temples',
     title: 'Temples',
-    icon: '🛕',
-    color: '#9A4E16',
-    bgColor: 'rgba(252, 238, 218, 0.78)',
-    description: 'Explore the ancient temples of Polavaram, where centuries-old architecture meets spiritual serenity.',
+    count: `${templeItems.length} Polavaram Shrines`,
+    color: '#A64419',
+    accentBorder: '#C18324',
+    image: templePreview,
+    description:
+      'Discover island, riverfront, and forest temples in and beside Polavaram District—with photo gallery, heritage videos, and nearby pilgrim stays.',
     link: '/spirituality/temples'
   },
   {
     id: 'churches',
     title: 'Churches',
-    icon: '⛪',
-    color: '#214E8A',
-    bgColor: 'rgba(235, 243, 252, 0.78)',
-    description: 'Discover the beautiful churches of Polavaram, where stunning architecture and peaceful sanctuaries offer solace to the soul.',
+    count: `${churchItems.length} Sanctuaries`,
+    color: '#215182',
+    accentBorder: '#5A8AB5',
+    image: churchPreview,
+    description:
+      'Visit welcoming churches and hillside chapels across Polavaram, Maredumilli, Rampachodavaram, and Kovvur—complete with choir videos and stays.',
     link: '/spirituality/churches'
   },
   {
     id: 'masjids',
     title: 'Masjids',
-    icon: '🕌',
-    color: '#265B46',
-    bgColor: 'rgba(236, 246, 240, 0.78)',
-    description: 'Experience the peaceful ambiance of Polavaram\'s mosques, where Islamic architecture and spiritual devotion create an atmosphere of serenity.',
+    count: `${masjidItems.length} Community Masjids`,
+    color: '#145C46',
+    accentBorder: '#B58D37',
+    image: masjidPreview,
+    description:
+      'Experience peaceful masjids in Polavaram town and the Kovvur–Jangareddygudem corridor—with photo gallery, mosque tours, and hospitality info.',
     link: '/spirituality/masjids'
   }
 ];
@@ -189,30 +199,37 @@ const Spirituality = () => {
       >
         <div className="spirituality-categories-veil" aria-hidden="true" />
         <div className="container spirituality-categories-inner">
-          <span className="spirituality-section-eyebrow fade-in">Sacred Heritage</span>
+          <span className="spirituality-section-eyebrow fade-in">Polavaram Sacred Heritage</span>
           <h2 className="section-heading fade-in">Choose Your Path</h2>
-          <p className="section-subheading fade-in">Click on a category to explore its sacred places</p>
+          <p className="section-subheading fade-in">
+            Explore sacred temples, churches, and masjids exclusively in and beside Polavaram District
+          </p>
           <div className="spirituality-categories-grid">
             {categories.map((cat) => (
               <Link
                 key={cat.id}
                 to={cat.link}
-                className="spirituality-category-card fade-in"
+                className={`spirituality-category-card spirituality-category-card--${cat.id} fade-in`}
                 style={{
                   '--cat-color': cat.color,
-                  '--cat-bg': cat.bgColor
+                  '--cat-border': cat.accentBorder
                 }}
               >
-                <div className="spirituality-category-card-image">
-                  <span className="spirituality-category-icon-ring" aria-hidden="true">
-                    <span className="spirituality-category-icon">{cat.icon}</span>
-                  </span>
+                <div className="spirituality-category-card-media">
+                  <img
+                    src={cat.image}
+                    alt={`${cat.title} in Polavaram`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="spirituality-category-card-count">{cat.count}</span>
                 </div>
                 <div className="spirituality-category-card-content">
                   <h3>{cat.title}</h3>
                   <p>{cat.description}</p>
                   <span className="spirituality-category-card-btn" style={{ color: cat.color }}>
-                    Explore {cat.title} <span className="arrow" aria-hidden="true">→</span>
+                    <span>Explore {cat.title}</span>
+                    <ArrowRight size={16} strokeWidth={2.2} className="arrow" aria-hidden="true" />
                   </span>
                 </div>
               </Link>

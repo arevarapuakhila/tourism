@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { destinations } from '../../data/content';
-import { allSpiritualityPlaces } from '../../data/spiritualityPlaces';
+import {
+  allSpiritualityPlaces,
+  churchGalleryPhotos,
+  masjidGalleryPhotos,
+  templeGalleryPhotos
+} from '../../data/spiritualityPlaces';
 import { getDestinationHospitality } from '../../data/destinationHospitality';
 import HospitalitySection, { getHospitalityTheme } from '../../components/HospitalitySection';
 import PhotoFeatureCard from '../../components/PhotoFeatureCard';
@@ -22,6 +27,12 @@ const destinationMapQueries = {
   'papi-hills': 'Papikondalu, Andhra Pradesh',
   'amruthadhara-waterfalls': 'Amruthadhara Waterfalls, Maredumilli, Andhra Pradesh',
   '34': 'Sri Kodanda Rama Swamy Temple, Gollala Mamidada, Pedapudi Mandal, Kakinada District, Andhra Pradesh'
+};
+
+const spiritualityGalleryImages = {
+  temple: templeGalleryPhotos.map(({ image }) => image),
+  church: churchGalleryPhotos.map(({ image }) => image),
+  masjid: masjidGalleryPhotos.map(({ image }) => image)
 };
 
 // Map content.js destinations and spirituality places to destination detail data
@@ -51,9 +62,13 @@ const destinationDetails = Object.fromEntries([
         title: place.title,
         content: [place.description]
       },
-      gallery: [place.image],
+      gallery: [
+        place.image,
+        ...(spiritualityGalleryImages[place.spiritualityType] || [])
+      ],
       location: place.location,
       category: place.category,
+      spiritualityType: place.spiritualityType,
       image: place.image
     }
   ])
@@ -126,7 +141,7 @@ const DestinationDetailPage = () => {
   const mapQuery = destinationMapQueries[id] || `${dest.title}, ${dest.location}, Andhra Pradesh`;
   const encodedMapQuery = encodeURIComponent(mapQuery);
   const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodedMapQuery}`;
-  const destinationVideo = getDestinationVideo(id, dest.category, dest.title);
+  const destinationVideo = getDestinationVideo(id, dest.category, dest.title, dest.spiritualityType);
   const youtubeEmbedUrl = destinationVideo.type === 'youtube'
     ? buildYouTubeEmbedUrl(destinationVideo.youtubeId, { modestbranding: '1' })
     : '';
@@ -468,7 +483,7 @@ const DestinationDetailPage = () => {
         </section>
 
         {/* Nearby Destinations */}
-        {(() => {
+        {!dest.spiritualityType && (() => {
           const nearbyPlaces = Object.entries(destinationDetails)
             .filter(([key, value]) => value.category === dest.category && value.title !== dest.title)
             .slice(0, 4)

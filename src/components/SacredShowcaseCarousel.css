@@ -91,31 +91,41 @@
 }
 
 .sacred-showcase--churches {
-  --ss-primary: #111111;
-  --ss-accent: #D5A85B;
+  --ss-primary: #16304c;
+  --ss-accent: #215182;
   --ss-font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --ss-font-subtitle: 'Cormorant Garamond', Georgia, serif;
   --ss-veil: linear-gradient(
     180deg,
-    rgba(255, 251, 242, 0.28) 0%,
-    rgba(255, 249, 236, 0.38) 46%,
-    rgba(255, 251, 242, 0.82) 86%,
-    rgba(255, 255, 255, 0.98) 100%
+    rgba(240, 246, 253, 0.42) 0%,
+    rgba(232, 241, 251, 0.5) 46%,
+    rgba(244, 248, 252, 0.88) 86%,
+    #f4f8fc 100%
   );
+  background: #eaf1f9;
+}
+
+.sacred-showcase--churches .sacred-showcase__dot.is-active {
+  background: #215182;
 }
 
 .sacred-showcase--masjids {
-  --ss-primary: #111111;
-  --ss-accent: #C99E4C;
+  --ss-primary: #113a2e;
+  --ss-accent: #145c46;
   --ss-font-heading: 'Cinzel', 'Playfair Display', Georgia, serif;
   --ss-font-subtitle: 'Cormorant Garamond', Georgia, serif;
   --ss-veil: linear-gradient(
     180deg,
-    rgba(255, 250, 238, 0.24) 0%,
-    rgba(255, 247, 227, 0.34) 45%,
-    rgba(255, 250, 240, 0.82) 86%,
-    rgba(255, 255, 255, 0.98) 100%
+    rgba(235, 246, 240, 0.38) 0%,
+    rgba(227, 242, 235, 0.48) 45%,
+    rgba(242, 248, 245, 0.88) 86%,
+    #f2f8f5 100%
   );
+  background: #e4f1eb;
+}
+
+.sacred-showcase--masjids .sacred-showcase__dot.is-active {
+  background: #145c46;
 }
 
 .sacred-showcase--standalone {

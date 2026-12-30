@@ -318,6 +318,60 @@
   outline-offset: 3px;
 }
 
+.spirituality-category-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.spirituality-category-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spirituality-category-card:hover .spirituality-category-card-media img {
+  transform: scale(1.06);
+}
+
+.spirituality-category-card-count {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--cat-color, #3E2411);
+  font-family: 'IBM Plex Sans', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+/* Distinct silhouettes per sacred path on /spirituality */
+.spirituality-category-card--temples {
+  border-radius: 28px 28px 14px 14px;
+  border-color: rgba(166, 68, 25, 0.34);
+  border-bottom: 4px solid #C18324;
+}
+
+.spirituality-category-card--churches {
+  border-radius: 999px 999px 16px 16px / 70px 70px 16px 16px;
+  border-color: rgba(33, 81, 130, 0.32);
+  border-top: 3px solid #215182;
+}
+
+.spirituality-category-card--masjids {
+  border-radius: 8px 30px 8px 30px;
+  border-color: rgba(20, 92, 70, 0.32);
+  border-left: 4px solid #145C46;
+}
+
 .spirituality-category-card-image {
   display: flex;
   align-items: center;

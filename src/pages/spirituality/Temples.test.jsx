@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Temples from './Temples';
 import DestinationDetailPage from '../destination/DestinationDetailPage';
+import { templeGalleryPhotos, templeItems, templeVideos } from '../../data/spiritualityPlaces';
 
 jest.mock('leaflet', () => ({
   divIcon: (opts) => opts,
@@ -29,7 +30,7 @@ const CurrentPath = () => {
   return <output data-testid="current-path">{pathname}</output>;
 };
 
-test('Temples page renders 3D showcase carousel, supports navigation, search filtering, and opens real detail pages', () => {
+test('Temples page displays Polavaram-only shrines, photo and video galleries, and detail navigation', () => {
   render(
     <HelmetProvider>
       <MemoryRouter
@@ -56,54 +57,75 @@ test('Temples page renders 3D showcase carousel, supports navigation, search fil
   const getCenterTitle = () => document.querySelector('.sacred-showcase__card.is-center .sacred-showcase__card-title')?.textContent;
 
   expect(screen.getAllByText('Explore Temples').length).toBe(2);
-  expect(screen.getAllByText('Discover the divine temples that showcase the rich spiritual heritage of Polavaram').length).toBe(2);
-  expect(document.querySelector('.sacred-showcase--temples .sacred-showcase__backdrop-img')).toBeInTheDocument();
-  expect(getCenterTitle()).toBe('Sri Someswara Swamy Temple, Kotipalli');
+  expect(getCenterTitle()).toBe('Sri Veerabhadra Swamy Temple, Pattiseema');
 
-  // Next / Previous buttons
+  // Distant temples removed
+  expect(screen.queryByText(/Annavaram/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Draksharamam/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/ISKCON/i)).not.toBeInTheDocument();
+
+  // Carousel navigation
   fireEvent.click(screen.getByRole('button', { name: /Next slide/i }));
   expect(getCenterTitle()).toBe('Sri Neelakanteswara Swamy Temple, Rampa');
 
   fireEvent.click(screen.getByRole('button', { name: /Previous slide/i }));
-  expect(getCenterTitle()).toBe('Sri Someswara Swamy Temple, Kotipalli');
+  expect(getCenterTitle()).toBe('Sri Veerabhadra Swamy Temple, Pattiseema');
 
-  // Keyboard navigation
   fireEvent.keyDown(carousel, { key: 'ArrowRight' });
   expect(getCenterTitle()).toBe('Sri Neelakanteswara Swamy Temple, Rampa');
 
-  // Pagination tab selection
-  fireEvent.click(screen.getByRole('tab', { name: /Show Annavaram Satyanarayana Swamy Temple/i }));
-  expect(getCenterTitle()).toBe('Annavaram Satyanarayana Swamy Temple');
+  // Directory cards + search
+  const directoryCards = () => document.querySelectorAll('.temples-directory-grid .sacred-place-card');
+  expect(directoryCards().length).toBe(templeItems.length);
 
-  // Autoplay Pause / Play toggle
-  const autoplayBtn = screen.getByRole('button', { name: /Pause showcase rotation|Play showcase rotation/i });
-  const initialLabel = autoplayBtn.getAttribute('aria-label');
-  fireEvent.click(autoplayBtn);
-  expect(autoplayBtn.getAttribute('aria-label')).not.toBe(initialLabel);
+  const searchInput = screen.getByPlaceholderText('Search Polavaram temples...');
+  fireEvent.change(searchInput, { target: { value: 'Pattiseema' } });
+  expect(directoryCards().length).toBe(2);
 
-  // All 12 temples in balanced directory grid
-  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(12);
-  expect(screen.queryByRole('heading', { name: /^Vinayaka Temple$/i })).not.toBeInTheDocument();
-
-  // Search filtering in directory
-  const searchInput = screen.getByPlaceholderText('Search temples...');
-  fireEvent.change(searchInput, { target: { value: 'Annavaram' } });
-  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(1);
-
-  // Empty state and reset
   fireEvent.change(searchInput, { target: { value: 'zzznomatch' } });
   expect(screen.getByText(/No temples match your search query\./i)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Show all temples/i }));
-  expect(document.querySelectorAll('.spirituality-items-grid .pt-photo-card').length).toBe(12);
+  expect(directoryCards().length).toBe(templeItems.length);
 
-  // Clicking center card navigates to /destination-page/55 and renders the temple detail page (not "Destination not found")
-  const viewTempleLink = within(carousel).getByRole('link', { name: /View Details for Annavaram Satyanarayana Swamy Temple/i });
-  fireEvent.click(viewTempleLink);
-  expect(screen.getByTestId('current-path')).toHaveTextContent('/destination-page/55');
-  expect(screen.queryByText(/Destination not found/i)).not.toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 1, name: /Annavaram Satyanarayana Swamy Temple/i })).toBeInTheDocument();
-  // Verify Nearby Destinations links do not contain NaN
-  const nearbyLinks = Array.from(document.querySelectorAll('.destination-page-nearby-grid a')).map((a) => a.getAttribute('href'));
-  expect(nearbyLinks.length).toBeGreaterThan(0);
-  nearbyLinks.forEach((href) => expect(href).not.toContain('NaN'));
+  // Photo gallery, video gallery, and hospitality sections present
+  expect(screen.getByRole('heading', { name: /Moments of Devotion in Polavaram/i })).toBeInTheDocument();
+  expect(templeGalleryPhotos).toHaveLength(6);
+  expect(screen.queryByText('Rampa Waterfalls & Shiva Shrine Trail')).not.toBeInTheDocument();
+  expect(screen.queryByText('Papi Hills Godavari Backdrop')).not.toBeInTheDocument();
+  expect(screen.getAllByText('Sri Varahi Devi & Local Shrines, Polavaram').length).toBeGreaterThan(0);
+  const photoGallery = document.querySelector('.sacred-gallery-section.sacred-theme--temples');
+  const visiblePhotos = () => within(photoGallery).getAllByRole('button', { name: /^Open photo:/ });
+  expect(visiblePhotos()).toHaveLength(2);
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Devakuta Parvatham Island, Pattiseema' })).toBeInTheDocument();
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Gandi Pochamma Riverfront Ghat' })).toBeInTheDocument();
+  fireEvent.click(within(photoGallery).getByRole('button', { name: 'Next two photos' }));
+  expect(visiblePhotos()).toHaveLength(2);
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Bhavanarayana Swamy Courtyard' })).toBeInTheDocument();
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Maredumilli Forest Rama Shrine' })).toBeInTheDocument();
+  fireEvent.click(within(photoGallery).getByRole('button', { name: 'Next two photos' }));
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Sri Varahi Devi & Local Shrines, Polavaram' })).toBeInTheDocument();
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Rampa Shrine & Waterfall Circuit' })).toBeInTheDocument();
+  fireEvent.click(within(photoGallery).getByRole('button', { name: 'Previous two photos' }));
+  expect(within(photoGallery).getByRole('button', { name: 'Open photo: Bhavanarayana Swamy Courtyard' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /Sacred Temple Tours/i })).toBeInTheDocument();
+  const templePlayer = screen.getByTitle(templeVideos[0].title);
+  expect(templePlayer).toHaveAttribute('src', expect.stringContaining(`/embed/${templeVideos[0].youtubeId}`));
+  expect(templePlayer).toHaveAttribute('loading', 'eager');
+  expect(templeVideos.map((video) => video.youtubeId)).not.toContain('weSLl1UAJoY');
+  fireEvent.click(document.querySelectorAll('.sacred-theme--temples .sacred-video-item')[1]);
+  expect(screen.getByTitle(templeVideos[1].title)).toHaveAttribute(
+    'src',
+    expect.stringContaining(`/embed/${templeVideos[1].youtubeId}`)
+  );
+  expect(screen.queryByRole('heading', { name: /Stays & Services Near Polavaram Temples/i })).not.toBeInTheDocument();
+
+  // Navigating to detail page works
+  const viewLink = within(carousel).getByRole('link', { name: /View Details for Sri Neelakanteswara Swamy Temple, Rampa/i });
+  fireEvent.click(viewLink);
+  expect(screen.getByTestId('current-path')).toHaveTextContent('/destination-page/32');
+  expect(screen.getByRole('heading', { level: 1, name: /Sri Neelakanteswara Swamy Temple, Rampa/i })).toBeInTheDocument();
+  expect(document.querySelector('.destination-video-frame iframe')).toHaveAttribute(
+    'src',
+    expect.stringContaining(`/embed/${templeVideos[0].youtubeId}`)
+  );
 });

@@ -1,135 +1,203 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import WhatsNew from '../components/WhatsNew';
 import StunningWonders from '../components/StunningWonders';
-import CultureEastGodavari from '../components/CultureEastGodavari';
+import CulturePolavaram from '../components/CulturePolavaram';
 import MemoriesForALifetime from '../components/MemoriesForALifetime';
-import GatewayToEastGodavari from '../components/GatewayToEastGodavari';
+import GatewayToPolavaram from '../components/GatewayToPolavaram';
 import Events from '../components/Events';
 import PopularDestinations from '../components/PopularDestinations';
 import Spirituality from '../components/Spirituality';
 import PhotoGallery from '../components/PhotoGallery';
 import VideoGallery from '../components/VideoGallery';
+import SectionDots from '../components/SectionDots';
 import { heroSlides } from '../data/content';
+import heroPoster from '../assets/images/dest_papi_hills.webp';
+import PolavaramMapPromo from '../components/PolavaramMapPromo';
 
-const Hero = () => {
-  const slide = heroSlides[0];
+const Hero = () => (
+  <section id="home-hero" className="hero-section" aria-label="Polavaram showcase">
+    <h1 className="sr-only">Polavaram Tourism</h1>
+  </section>
+);
 
-  return (
-    <section className="hero-section">
-      <div className="hero-content">
-        <div className="container hero-content-container">
-          <div className="hero-content-inner">
-            <div className="hero-content-body">
-              <hr aria-orientation="vertical" className="hero-divider" />
-              <p className="hero-eyebrow">Discover the river kingdom</p>
-              <h1 className="hero-category">{slide.heading}</h1>
-              <p className="hero-description">{slide.description}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+const getIntroTitlePhase = (currentTime = 0) => {
+  if (currentTime >= 0.7 && currentTime < 1.75) return 'entering';
+  if (currentTime >= 1.75 && currentTime < 3.4) return 'active';
+  if (currentTime >= 3.4 && currentTime < 4.15) return 'exiting';
+  return 'idle';
 };
 
 const HomeVideoBackdrop = ({ status, onReady, onError }) => {
   const videoRef = useRef(null);
-  const hasAttemptedAudio = useRef(false);
+  const hasStartedMutedPlayback = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [isPaused, setIsPaused] = useState(() => (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ));
+  const [introPhase, setIntroPhase] = useState('idle');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = isMuted;
+  }, [isMuted]);
+
+  const syncIntroPhase = (event) => {
+    const nextPhase = getIntroTitlePhase(event.currentTarget.currentTime);
+    setIntroPhase((prevPhase) => (prevPhase === nextPhase ? prevPhase : nextPhase));
+  };
+
+  const syncMuteState = (event) => {
+    const video = event.currentTarget;
+    setIsMuted(Boolean(video.muted || video.volume === 0));
+  };
 
   const startVideo = () => {
     const video = videoRef.current;
-    if (!video || hasAttemptedAudio.current) return;
-    hasAttemptedAudio.current = true;
+    if (!video || hasStartedMutedPlayback.current) return;
+    hasStartedMutedPlayback.current = true;
 
-    video.muted = false;
-    video.play()
-      .then(() => setIsMuted(false))
-      .catch(() => {
-        // Browsers may block audible autoplay. Keep the video running silently
-        // until the visitor explicitly enables sound.
-        video.muted = true;
-        setIsMuted(true);
-        video.play().catch(() => {});
-      });
+    // WCAG 1.4.2: background video must never autoplay with sound; require explicit user action to unmute.
+    video.defaultMuted = true;
+    video.muted = true;
+    setIsMuted(true);
+    if (isPaused) {
+      video.pause?.();
+      return;
+    }
+    if (video.paused === false) return;
+    Promise.resolve(video.play?.()).catch(() => {});
+  };
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isPaused) {
+      setIsPaused(false);
+      Promise.resolve(video.play?.()).catch(() => {});
+      return;
+    }
+
+    video.pause?.();
+    setIsPaused(true);
   };
 
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.muted = !isMuted;
-    setIsMuted(video.muted);
-    if (!video.muted) {
-      video.play().catch(() => {
+    const shouldMute = !video.muted;
+    video.muted = shouldMute;
+    if (!shouldMute) {
+      video.volume = 1;
+      setIsMuted(false);
+      Promise.resolve(video.play?.()).catch(() => {
         video.muted = true;
         setIsMuted(true);
       });
+      return;
     }
+
+    setIsMuted(true);
   };
 
   return (
-    <div className={`home-video-backdrop video-${status}`}>
-      <video
-        ref={videoRef}
-        className="home-background-video"
-        src={heroSlides[0].video}
-        preload="metadata"
-        playsInline
-        muted={isMuted}
-        autoPlay
-        loop
-        onCanPlay={() => {
-          onReady();
-          startVideo();
-        }}
-        onError={onError}
-        aria-hidden="true"
-        tabIndex="-1"
-      />
-      <button
-        type="button"
-        className="home-video-sound-toggle"
-        onClick={toggleSound}
-        aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
+    <>
+      <div
+        className={`home-video-backdrop video-${status}`}
+        style={{ backgroundImage: `url(${heroPoster})` }}
       >
-        <span aria-hidden="true">{isMuted ? '🔇' : '🔊'}</span>
-        <span>{isMuted ? 'Sound on' : 'Mute'}</span>
-      </button>
-      {status === 'loading' && (
-        <div className="home-video-status" role="status" aria-live="polite">
-          <span className="home-video-spinner" />
-          <span>Loading Polavaram</span>
+        <video
+          ref={videoRef}
+          className="home-background-video"
+          src={heroSlides[0].video}
+          poster={heroPoster}
+          preload="auto"
+          playsInline
+          muted={isMuted}
+          autoPlay={!isPaused}
+          loop
+          onLoadedData={onReady}
+          onCanPlay={() => {
+            onReady();
+            startVideo();
+          }}
+          onPlay={() => setIsPaused(false)}
+          onPause={() => setIsPaused(true)}
+          onVolumeChange={syncMuteState}
+          onTimeUpdate={syncIntroPhase}
+          onSeeked={syncIntroPhase}
+          onError={onError}
+          aria-hidden="true"
+        >
+          <track
+            kind="captions"
+            src="/godavari-captions.vtt"
+            srcLang="en"
+            label="English captions"
+            default
+          />
+        </video>
+        <div
+          className={`home-video-intro-layer phase-${status === 'ready' ? introPhase : 'idle'}`}
+          aria-hidden="true"
+        >
+          <div className="home-video-intro-word" data-text="TOURISM">
+            <span>TOURISM</span>
+          </div>
         </div>
-      )}
-      {status === 'error' && (
-        <div className="home-video-error" role="status">
-          Video unavailable
-        </div>
-      )}
-    </div>
-  );
-};
-const ScrollToTop = () => {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 300);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  return (
-    <div className={`scroll-to-top ${visible ? 'visible' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-      <svg className="progress-circle" viewBox="-1 -1 102 102" width="100%" height="100%">
-        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" fill="none" />
-      </svg>
-    </div>
+        {status === 'loading' && (
+          <div className="home-video-status" role="status" aria-live="polite">
+            <span className="home-video-spinner" />
+            <span>Loading Polavaram</span>
+          </div>
+        )}
+        {status === 'error' && (
+          <div className="home-video-error" role="status">
+            Video unavailable
+          </div>
+        )}
+      </div>
+      <div className="home-video-controls" role="group" aria-label="Hero video controls">
+        <button
+          type="button"
+          className="home-video-control-btn home-video-playback-toggle"
+          onClick={togglePlayback}
+          aria-label={isPaused ? 'Play background video' : 'Pause background video'}
+          aria-pressed={isPaused}
+        >
+          {isPaused ? <Play size={15} strokeWidth={2} aria-hidden="true" /> : <Pause size={15} strokeWidth={2} aria-hidden="true" />}
+          <span>{isPaused ? 'Play video' : 'Pause video'}</span>
+        </button>
+        <button
+          type="button"
+          className="home-video-control-btn home-video-sound-toggle"
+          onClick={toggleSound}
+          aria-label={isMuted ? 'Turn on hero video sound' : 'Mute hero video sound'}
+          aria-pressed={!isMuted}
+        >
+          {isMuted ? <VolumeX size={16} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={2} aria-hidden="true" />}
+          <span>{isMuted ? 'Sound on' : 'Mute'}</span>
+        </button>
+      </div>
+    </>
   );
 };
 
 const Home = () => {
   const [videoStatus, setVideoStatus] = useState('loading');
   const homeContentRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.classList.add('home-page-scrollbar');
+    return () => document.documentElement.classList.remove('home-page-scrollbar');
+  }, []);
 
   useEffect(() => {
     const root = homeContentRef.current;
@@ -154,30 +222,49 @@ const Home = () => {
     return () => observer.disconnect();
   }, []);
 
+  const siteOrigin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://polavaramtourism.ap.gov.in';
+  const canonicalUrl = `${siteOrigin}/`;
+  const pageTitle = 'Polavaram Tourism | Official AP Tourism Portal';
+  const pageDescription =
+    'Explore Polavaram Tourism: Papikondalu hills, Godavari river cruises, waterfalls, temples, culture, and travel planning in Andhra Pradesh.';
+
   return (
     <div className="home-experience" ref={homeContentRef}>
       <Helmet>
-        <title>Welcome to Polavaram - Official Website of Department of Tourism, Government of Andhra Pradesh</title>
-        <meta name="description" content="Polavaram Tourism official website provides text, photos, video, on travel destinations, hotels, accommodation, culture, heritage, art forms and people of God's own Country" />
-        <meta property="og:title" content="Welcome to Polavaram Tourism - Official Website of Department of Tourism, Government of Polavaram" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta
+          name="keywords"
+          content="Polavaram Tourism, Papikondalu, Godavari River, Andhra Pradesh Tourism, Maredumilli, Eco Tourism, Temples"
+        />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:image" content={`${siteOrigin}/est-logo.png`} />
+        <meta property="og:url" content={canonicalUrl} />
       </Helmet>
       <HomeVideoBackdrop
         status={videoStatus}
         onReady={() => setVideoStatus('ready')}
         onError={() => setVideoStatus('error')}
       />
+      <SectionDots />
       <Hero />
-      <div className="home-scroll-section"><WhatsNew /></div>
-      <div className="home-scroll-section"><StunningWonders /></div>
-      <div className="home-scroll-section"><CultureEastGodavari /></div>
-      <div className="home-scroll-section"><MemoriesForALifetime /></div>
-      <div className="home-scroll-section"><GatewayToEastGodavari /></div>
-      <div className="home-scroll-section"><Events /></div>
-      <div className="home-scroll-section"><PopularDestinations /></div>
-      <div className="home-scroll-section"><Spirituality /></div>
-      <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery /></div>
-      <div className="home-scroll-section"><VideoGallery /></div>
-      <ScrollToTop />
+      <div className="home-scroll-section"><WhatsNew id="home-whats-new" /></div>
+      <div className="home-scroll-section"><StunningWonders id="home-stunning-wonders" /></div>
+      <div className="home-scroll-section"><CulturePolavaram id="home-culture" /></div>
+      <div className="home-scroll-section"><MemoriesForALifetime id="home-memories" /></div>
+      <div className="home-scroll-section"><GatewayToPolavaram id="home-gateway" /></div>
+      <div className="home-scroll-section"><Events id="home-events" /></div>
+      <div className="home-scroll-section"><PopularDestinations id="home-popular-destinations" /></div>
+      <div className="home-scroll-section"><Spirituality id="home-spirituality" /></div>
+      <div className="home-scroll-section home-photo-gallery-section"><PhotoGallery id="home-photo-gallery" /></div>
+      <div className="home-scroll-section"><VideoGallery id="home-video-gallery" /></div>
+      <div className="home-scroll-section"><PolavaramMapPromo /></div>
     </div>
   );
 };

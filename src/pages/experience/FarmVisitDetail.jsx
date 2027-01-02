@@ -1,9 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
+import { buildYouTubeEmbedUrl } from '../../utils/youtube';
+import LocationMapEmbed from '../../components/LocationMapEmbed';
+import responsibleFarm from '../../assets/images/responsible-farm.jpg';
+import memoriesAgriTourism from '../../assets/images/memories-agri-tourism-hq.webp';
+import memoriesVillageLife from '../../assets/images/memories-village-life-hq.webp';
+import kadiamNurseries from '../../assets/images/kadiam-nurseries.png';
+import responsibleCoconut from '../../assets/images/responsible-coconut.jpg';
+import responsibleDairy from '../../assets/images/responsible-dairy.jpg';
 
 const FarmVisitDetail = () => {
-  const { experienceId } = useParams();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [activeVideo, setActiveVideo] = useState(null);
@@ -27,12 +34,12 @@ const FarmVisitDetail = () => {
 
   // Gallery images
   const galleryImages = farmVisit?.gallery || [
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
-    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
-    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
-    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800",
-    "https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=800",
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
+    responsibleFarm,
+    memoriesAgriTourism,
+    memoriesVillageLife,
+    kadiamNurseries,
+    responsibleCoconut,
+    responsibleDairy
   ];
 
   // YouTube videos about farming
@@ -44,12 +51,12 @@ const FarmVisitDetail = () => {
 
   // Farming villages data
   const farmingVillages = [
-    { name: 'Ramanayuni', district: 'East Godavari', mainCrop: 'Rice', area: '450 hectares', farmers: 120 },
-    { name: 'Korumam', district: 'East Godavari', mainCrop: 'Coconut', area: '320 hectares', farmers: 85 },
-    { name: 'Kakinada', district: 'East Godavari', mainCrop: 'Vegetables', area: '280 hectares', farmers: 95 },
-    { name: 'Kadiyam', district: 'East Godavari', mainCrop: 'Flowers', area: '190 hectares', farmers: 150 },
-    { name: 'Rajahmundry', district: 'East Godavari', mainCrop: 'Pulses', area: '360 hectares', farmers: 110 },
-    { name: 'Peddapuram', district: 'East Godavari', mainCrop: 'Oil Seeds', area: '410 hectares', farmers: 130 }
+    { name: 'Maredumilli', district: 'Polavaram', mainCrop: 'Coffee & spice gardens', area: '450 hectares', farmers: 120 },
+    { name: 'Devipatnam', district: 'Polavaram', mainCrop: 'Coconut & paddy', area: '320 hectares', farmers: 85 },
+    { name: 'Rampachodavaram', district: 'Polavaram', mainCrop: 'Vegetables & millets', area: '280 hectares', farmers: 95 },
+    { name: 'Kadiyam', district: 'East Godavari', mainCrop: 'Flowers & nursery plants', area: '190 hectares', farmers: 150 },
+    { name: 'Rajamahendravaram', district: 'East Godavari', mainCrop: 'Pulses & paddy', area: '360 hectares', farmers: 110 },
+    { name: 'Peddapuram', district: 'Kakinada', mainCrop: 'Oil seeds & vegetables', area: '410 hectares', farmers: 130 }
   ];
 
   if (!farmVisit) {
@@ -78,6 +85,7 @@ const FarmVisitDetail = () => {
         <img 
           src={farmVisit.image} 
           alt={farmVisit.title} 
+          decoding="async"
           style={{ 
             width: '100%', 
             height: '100%', 
@@ -201,12 +209,12 @@ const FarmVisitDetail = () => {
               marginBottom: '2rem',
               textAlign: 'justify'
             }}>
-              Experience the authentic rural lifestyle of East Godavari through our immersive farm visit program. 
+              Experience the authentic rural lifestyle of Polavaram through our immersive farm visit program.
               Spend a day with local farmers and learn about sustainable agricultural practices that have been passed 
               down through generations. Get your hands dirty while participating in daily farming activities like 
               planting, harvesting, and caring for livestock. Enjoy fresh, organic meals prepared from farm-fresh 
               ingredients. This unique experience connects you with the land and the people who cultivate it, 
-              offering a genuine glimpse into the heart of East Godavari's agricultural heritage.
+              offering a genuine glimpse into the heart of Polavaram's agricultural heritage.
             </p>
 
             {farmVisit.location && (
@@ -274,7 +282,7 @@ const FarmVisitDetail = () => {
               🌾 Farming Villages
             </h2>
             <p style={{ fontSize: '16px', color: '#666' }}>
-              Explore the agricultural heartland of East Godavari
+              Explore the agricultural heartland of Polavaram
             </p>
           </div>
 
@@ -311,8 +319,8 @@ const FarmVisitDetail = () => {
                       <span style={{
                         display: 'inline-block',
                         padding: '0.25rem 0.75rem',
-                        background: '#e8f5e9',
-                        color: '#2e7d32',
+                        background: '#EEF4FB',
+                        color: '#111111',
                         borderRadius: '12px',
                         fontSize: '13px',
                         fontWeight: '500'
@@ -359,7 +367,7 @@ const FarmVisitDetail = () => {
               📍 Farm Locations
             </h2>
             <p style={{ fontSize: '16px', color: '#666' }}>
-              Explore farming villages across East Godavari
+              Explore farming villages across Polavaram
             </p>
           </div>
 
@@ -375,12 +383,13 @@ const FarmVisitDetail = () => {
               borderRadius: '12px',
               overflow: 'hidden'
             }}>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48389.123456789!2d81.7000!3d17.1000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDA4JzQ1LjQiTiA4McKwNDUnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
-                style={{ width: '100%', height: '100%', border: 'none' }}
-                allowFullScreen=""
-                loading="lazy"
-                title="Farm Locations Map"
+              <LocationMapEmbed
+                lat={17.59}
+                lng={81.71}
+                title="Maredumilli Farming Region"
+                location="Maredumilli, Polavaram District, Andhra Pradesh"
+                zoom={12}
+                height={400}
               />
             </div>
           </div>
@@ -430,7 +439,9 @@ const FarmVisitDetail = () => {
                 >
                   <img 
                     src={imgUrl} 
-                    alt={`Farm Visit - Photo ${index + 1}`} 
+                    alt={`Farm Visit ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{ 
                       width: '100%', 
                       height: '100%', 
@@ -568,7 +579,7 @@ const FarmVisitDetail = () => {
                 {activeVideo === index ? (
                   <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
                     <iframe
-                      src={`https://www.youtube.com/embed/${video.id}`}
+                      src={buildYouTubeEmbedUrl(video.id)}
                       style={{
                         position: 'absolute',
                         top: 0,
@@ -577,7 +588,8 @@ const FarmVisitDetail = () => {
                         height: '100%',
                         border: 'none'
                       }}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       title={video.title}
                     />
@@ -597,6 +609,8 @@ const FarmVisitDetail = () => {
                       <img 
                         src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
                         alt={video.title}
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           position: 'absolute',
                           top: 0,
@@ -692,6 +706,8 @@ const FarmVisitDetail = () => {
                     <img 
                       src={relatedExp.image} 
                       alt={relatedExp.title}
+                      loading="lazy"
+                      decoding="async"
                       style={{ 
                         width: '100%', 
                         height: '100%', 

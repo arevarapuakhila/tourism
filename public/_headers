@@ -1,0 +1,14 @@
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.mp4
+  Cache-Control: no-store, no-transform
+  Accept-Ranges: bytes
+
+/*.webm
+  Cache-Control: no-store, no-transform
+  Accept-Ranges: bytes
+
+/*.ogg
+  Cache-Control: no-store, no-transform
+  Accept-Ranges: bytes

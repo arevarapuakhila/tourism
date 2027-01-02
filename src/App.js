@@ -1,9 +1,14 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import FooterLiquidTransition from './components/FooterLiquidTransition';
 import BackButton from './components/BackButton';
+import TourismGuideCharacter from './components/TourismGuideCharacter';
 import Home from './pages/Home';
 
 import * as PageImports from './pages/PageImports';
@@ -36,7 +41,7 @@ const ScrollToTopButton = () => {
       }
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
 
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
@@ -49,15 +54,15 @@ const ScrollToTopButton = () => {
   };
 
   return (
-    <div
+    <button
+      type="button"
       className={`scroll-to-top ${isVisible ? 'visible' : ''}`}
       onClick={scrollToTop}
-      style={{ cursor: 'pointer' }}
+      aria-label="Scroll to top"
+      title="Scroll to top"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 19V5M12 5L7 10M12 5L17 10" stroke="#333" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    </div>
+      <ArrowUp size={20} strokeWidth={2.2} aria-hidden="true" />
+    </button>
   );
 };
 
@@ -68,11 +73,15 @@ function AppContent() {
   
   return (
     <div className="App">
+      <a href="#main-content" className="skip-to-main">
+        Skip to main content
+      </a>
       <Header />
       <ScrollToTop />
       <ScrollToTopButton />
       <BackButton />
       <main
+        id="main-content"
         key={hasPageLoadingEffects ? location.pathname : undefined}
         className={[
           location.pathname === '/' ? 'home-page' : '',
@@ -83,42 +92,49 @@ function AppContent() {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
           <Route path="/" element={<Home />} />
+                    <Route path="/help" element={<PageImports.TrendingPlaces />} />
                     <Route path="/trending-places" element={<PageImports.TrendingPlaces />} />
                     <Route path="/where-to-go" element={<PageImports.WhereToGo />} />
                     <Route path="/destinations" element={<PageImports.Destinations />} />
                     <Route path="/destination/:id" element={<PageImports.DestinationDetail />} />
                     <Route path="/nearby-destination/:id" element={<PageImports.NearbyDestinationDetail />} />
                     <Route path="/events" element={<PageImports.EventsPage />} />
+                    <Route path="/festivals" element={<PageImports.EventsPage />} />
                     <Route path="/events/:id" element={<PageImports.EventDetail />} />
                     <Route path="/spirituality" element={<PageImports.Spirituality />} />
                     <Route path="/spirituality/temples" element={<PageImports.Temples />} />
                     <Route path="/spirituality/churches" element={<PageImports.Churches />} />
                     <Route path="/spirituality/masjids" element={<PageImports.Masjids />} />
-                    <Route path="/religion-east-godavari" element={<PageImports.ReligionPage />} />
-                    <Route path="/wellness-east-godavari" element={<PageImports.PhotoGallery />} />
+                    <Route path="/religion-polavaram" element={<PageImports.ReligionPage />} />
+                    <Route path="/wellness-polavaram" element={<PageImports.PhotoGallery />} />
                     <Route path="/experiences" element={<PageImports.ExperiencesPage />} />
                     <Route path="/experience/:category/:experienceId" element={<PageImports.ExperienceDetail />} />
                     <Route path="/destination-page/:id" element={<PageImports.DestinationDetailPage />} />
                     <Route path="/plan-trip" element={<PageImports.PlanTrip />} />          
                     <Route path="/photo-gallery" element={<PageImports.PhotoGallery />} />
-                    <Route path="/video-gallery" element={<PageImports.PhotoGallery />} />
+                    <Route path="/gallery" element={<PageImports.PhotoGallery />} />
+                    <Route path="/video-gallery" element={<PageImports.VideoGalleryPage />} />
                     <Route path="/about" element={<PageImports.About />} />
                     <Route path="/contact" element={<PageImports.Contact />} />
                     <Route path="/services/:destinationId" element={<PageImports.DestinationServices />} />
                     <Route path="/all-tour-guides" element={<PageImports.AllTourGuides />} />
                     <Route path="/how-to-reach" element={<PageImports.HowToReach />} />
-                    <Route path="/east-godavari-map" element={<PageImports.EastGodavariMap />} />
+                    <Route path="/polavaram-map" element={<PageImports.PolavaramMap />} />
                     <Route path="/living-facilities" element={<PageImports.LivingFacilities />} />
                     <Route path="/hospitality/:id" element={<PageImports.HospitalityDetail />} />
+                    <Route path="/hospitality" element={<PageImports.LivingFacilities />} />
                     <Route path="/all-tourist-offices" element={<PageImports.AllTouristOffices />} />
                     <Route path="/services/:destinationId/tourist-office" element={<PageImports.TouristOffice />} />
                     <Route path="/services/:destinationId/tour-guide" element={<PageImports.TourGuide />} />
                     <Route path="/services/:destinationId/police-services" element={<PageImports.PoliceServices />} />
                     <Route path="/services/:destinationId/health-services" element={<PageImports.HealthServices />} />
+                    <Route path="*" element={<PageImports.Destinations />} />
           </Routes>
         </Suspense>
       </main>
+      <FooterLiquidTransition />
       <Footer />
+      <TourismGuideCharacter />
     </div>
   );
 }
@@ -136,9 +152,13 @@ function AppWrapper() {
 // ============ APP ============
 function App() {
   return (
-    <Router>
-      <AppWrapper />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <HelmetProvider>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <AppWrapper />
+        </Router>
+      </HelmetProvider>
+    </MotionConfig>
   );
 }
 

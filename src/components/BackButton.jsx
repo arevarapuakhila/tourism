@@ -5,9 +5,9 @@ import './BackButton.css';
 
 const routesWithBackLinks = [
   /^\/about$/,
-  /^\/(?:photo-gallery|video-gallery|wellness-east-godavari)$/,
+  /^\/(?:photo-gallery|video-gallery|wellness-polavaram)$/,
   /^\/services\/[^/]+(?:\/(?:tourist-office|tour-guide|police-services|health-services))?$/,
-  /^\/(?:all-tour-guides|all-tourist-offices|how-to-reach|east-godavari-map|living-facilities)$/
+  /^\/(?:all-tour-guides|all-tourist-offices|how-to-reach|polavaram-map|living-facilities)$/
 ];
 
 const getFallbackPath = (pathname) => {
@@ -17,7 +17,7 @@ const getFallbackPath = (pathname) => {
   if (/^\/spirituality\/(?:temples|churches|masjids)$/.test(pathname)) return '/spirituality';
   if (/^\/services\/[^/]+\//.test(pathname)) return `/services/${pathname.split('/')[2]}`;
   if (/^\/services\/[^/]+$/.test(pathname)) return '/destinations';
-  if (/^\/(?:all-tour-guides|all-tourist-offices|how-to-reach|east-godavari-map|living-facilities)$/.test(pathname)) return '/plan-trip';
+  if (/^\/(?:all-tour-guides|all-tourist-offices|how-to-reach|polavaram-map|living-facilities)$/.test(pathname)) return '/plan-trip';
   return '/';
 };
 

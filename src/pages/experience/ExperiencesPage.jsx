@@ -1,7 +1,10 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { experienceCategories } from '../../data/content';
+import PhotoFeatureCard from '../../components/PhotoFeatureCard';
+import ResponsibleTourismOrbitGallery from '../../components/ResponsibleTourismOrbitGallery';
+import heroPoster from '../../assets/images/dest_papi_hills.webp';
 import './ExperiencesPage.css';
 
 const ExperiencesPage = () => {
@@ -20,36 +23,27 @@ const ExperiencesPage = () => {
 
   // Create subcategory card
   const createSubcategoryCard = useCallback((item, index, categoryKey) => (
-    <Link
-      key={`${categoryKey}-${index}`} 
+    <PhotoFeatureCard
+      key={`${categoryKey}-${index}`}
       to={`/experience/${categoryKey}/${index}`}
-      className="subcategory-card fade-in" 
-      id={`card-${categoryKey}-${index}`}
-      style={{ textDecoration: 'none', color: 'inherit' }}
-    >
-      <div className="card-image-wrapper">
-        <img src={item.image} alt={item.title} loading="lazy" />
-        <div className="card-image-overlay"></div>
-        <span className="card-badge">Discover</span>
-      </div>
-      <div className="subcategory-card-content">
-       
-        <h4>{item.title}</h4>
-        <p>{item.description}</p>
-        {item.location && <p className="card-location">{item.location}</p>}
-      </div>
-      <div className="card-explore-btn">
-        <span>Explore</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </div>
-    </Link>
+      image={item.image}
+      title={item.title}
+      description={item.description}
+      className="fade-in"
+    />
   ), []);
 
 
   // Initialize intersection observer for scroll animations
   useEffect(() => {
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const showAll = () => fadeElements.forEach((el) => el.classList.add('visible'));
+
+    if (!('IntersectionObserver' in window)) {
+      showAll();
+      return undefined;
+    }
+
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -64,15 +58,16 @@ const ExperiencesPage = () => {
       }
     );
 
-    // Observe all fade-in elements
-    const fadeElements = document.querySelectorAll('.fade-in');
     fadeElements.forEach((el) => {
       if (observerRef.current) {
         observerRef.current.observe(el);
       }
     });
 
+    const fallbackTimer = setTimeout(showAll, 500);
+
     return () => {
+      clearTimeout(fallbackTimer);
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
@@ -82,11 +77,21 @@ const ExperiencesPage = () => {
   // Track video load
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      const handleLoad = () => setVideoLoaded(true);
-      video.addEventListener('loadeddata', handleLoad);
-      return () => video.removeEventListener('loadeddata', handleLoad);
+    if (!video) return undefined;
+
+    if (video.readyState >= 2) {
+      setVideoLoaded(true);
     }
+
+    const handleLoad = () => setVideoLoaded(true);
+    video.addEventListener('loadeddata', handleLoad);
+    video.addEventListener('canplay', handleLoad);
+    video.addEventListener('error', handleLoad);
+    return () => {
+      video.removeEventListener('loadeddata', handleLoad);
+      video.removeEventListener('canplay', handleLoad);
+      video.removeEventListener('error', handleLoad);
+    };
   }, []);
 
   // Auto-scroll to category section when category changes or page loads
@@ -103,32 +108,38 @@ const ExperiencesPage = () => {
 
   return (
     <div className="experiences-page">
-      {/* ===== HERO VIDEO SECTION (Home Page Style) ===== */}
-      <section className="hero-section">
-        <div className="hero-video-wrapper">
+      {/* ===== HERO VIDEO SECTION (Enhanced Cinema Clarity) ===== */}
+      <section className="hero-section experiences-hero-section">
+        <div
+          className="hero-video-wrapper experiences-video-wrapper"
+          style={{ backgroundImage: `url(${heroPoster})` }}
+        >
           <video
             ref={videoRef}
-            height="100%" width="100%"
-            preload="metadata"
+            className={`experiences-banner-video ${videoLoaded ? 'is-loaded' : ''}`}
+            height="100%"
+            width="100%"
+            poster={heroPoster}
+            preload="auto"
             playsInline
             muted
             autoPlay
             loop
             onLoadedData={() => setVideoLoaded(true)}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+            aria-label="Polavaram experiences highlight reel"
           >
             <source src="/experience.mp4" type="video/mp4" />
-            <source src="/godavari.mp4" type="video/mp4" />
           </video>
+          <div className="hero-video-scrim" aria-hidden="true" />
         </div>
-        <div className="hero-content" style={{ opacity: videoLoaded ? 1 : 0, transition: 'opacity 1s ease' }}>
+        <div className="hero-content experiences-hero-content">
           <div className="container" style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <div className="hero-content-inner">
               <div className="hero-content-body">
                 <hr aria-orientation="vertical" className="hero-divider" />
-                <h6 className="hero-category">East Godavari Tourism</h6>
-                <h1 style={{ fontFamily: "var(--kt-fonts-heading)", fontSize: '2.5rem', color: 'white', marginBottom: '0.5rem', marginLeft: '1.5rem' }}>Unforgettable Experiences</h1>
-                <p className="hero-description">Discover the magic of East Godavari through immersive journeys that stay with you forever</p>
+                <h6 className="hero-category">Polavaram Tourism</h6>
+                <h1 className="experiences-hero-title">Unforgettable Experiences</h1>
+                <p className="hero-description">Discover the magic of Polavaram through immersive journeys that stay with you forever</p>
               </div>
             </div>
           </div>
@@ -199,9 +210,17 @@ const ExperiencesPage = () => {
               <h2>{category.title}</h2>
               <p>{category.description}</p>
             </div>
-            <div className="subcategories">
-              {category.items.map((item, index) => createSubcategoryCard(item, index, key))}
-            </div>
+            {key === 'responsible-tourism' ? (
+              <ResponsibleTourismOrbitGallery
+                items={category.items}
+                categoryKey={key}
+                isActive={activeCategory === key}
+              />
+            ) : (
+              <div className="subcategories pt-photo-grid">
+                {category.items.map((item, index) => createSubcategoryCard(item, index, key))}
+              </div>
+            )}
           </div>
         </section>
       ))}

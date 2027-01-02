@@ -1,150 +1,198 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { destinations } from '../data/content';
+import fallbackCardImage from '../assets/images/yeleru-reservoir.png';
 
-const PopularDestinations = () => {
-  const items = destinations.slice(0, 20);
+const FEATURED_DESTINATION_IDS = [
+  'papi-hills',
+  'amruthadhara-waterfalls',
+  'jalatarangini-waterfalls',
+  'maredumilli-forests',
+  'jungle-star-nature-camp',
+  'rampa-waterfalls'
+];
+
+const PopularDestinations = ({ id }) => {
+  const curated = FEATURED_DESTINATION_IDS
+    .map((id) => destinations.find((item) => item.id === id))
+    .filter(Boolean);
+  const items = curated.length >= 3 ? curated : destinations.slice(0, 6);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
+  const count = items.length;
+
+  const prevIndex = (activeIndex - 1 + count) % count;
+  const nextIndex = (activeIndex + 1) % count;
+
+  const prevDest = items[prevIndex];
+  const centerDest = items[activeIndex];
+  const nextDest = items[nextIndex];
+
+  const showPrev = () => setActiveIndex(prevIndex);
+  const showNext = () => setActiveIndex(nextIndex);
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showPrev();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showNext();
+    }
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const endX = event.changedTouches[0]?.clientX;
+    if (typeof endX !== 'number') return;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) showNext();
+      else showPrev();
+    }
+    touchStartX.current = null;
+  };
+
+  const handleImgError = (event) => {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = fallbackCardImage;
+  };
 
   return (
-    <section className="section">
+    <section
+      id={id}
+      className="section home-popular-destinations-section"
+      aria-labelledby="popular-destinations-heading"
+      onKeyDown={handleKeyDown}
+    >
       <div className="container">
-        <div className="section-header" style={{ paddingBottom: "1.25rem" }}>
-          <h2>Popular Destinations</h2>
-          <p>Check out these enthralling tourism spots that cast a magical spell!</p>
+        <div className="popular-destinations-topbar">
+          <div className="popular-destinations-heading-wrap">
+            <span className="popular-destinations-accent" aria-hidden="true" />
+            <div>
+              <h2 id="popular-destinations-heading">Popular Destinations</h2>
+              <p>Check out these enthralling tourism spots that cast a magical spell!</p>
+            </div>
+          </div>
+
+          <Link to="/destinations" className="popular-destinations-view-all">
+            <span>View All Destinations</span>
+            <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="home-feature-cards-grid popular-destinations-grid">
-          {items.map((dest, i) => (
-            <Link
-              key={i}
-              to={`/destination/${dest.id}`}
-              className="home-feature-card-link"
-            >
-              <div
-                className="home-feature-card"
-                style={{
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                  background: "white",
-                  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)",
-                  transition: "all 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
-                  cursor: "pointer",
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  border: "1px solid rgba(0, 0, 0, 0.04)",
-                  position: "relative"
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = "translateY(-10px) scale(1.01)";
-                  e.currentTarget.style.boxShadow = "0 24px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06)";
-                  const btn = e.currentTarget.querySelector(".pd-explore-btn");
-                  if (btn) {
-                    btn.style.background = "linear-gradient(135deg, #FF9D00 0%, #FF6B35 100%)";
-                    btn.style.color = "#ffffff";
-                  }
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = "translateY(0) scale(1)";
-                  e.currentTarget.style.boxShadow = "0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)";
-                  const btn = e.currentTarget.querySelector(".pd-explore-btn");
-                  if (btn) {
-                    btn.style.background = "#f8f9fc";
-                    btn.style.color = "#1a1a2e";
-                  }
-                }}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    aspectRatio: "4 / 3",
-                    overflow: "hidden"
-                  }}
-                >
-                  <img
-                    src={dest.image}
-                    alt={dest.heading}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                      transition: "transform 0.7s cubic-bezier(0.23, 1, 0.32, 1)"
-                    }}
-                    onMouseOver={(e) => { e.target.style.transform = "scale(1.1)"; }}
-                    onMouseOut={(e) => { e.target.style.transform = "scale(1)"; }}
-                  />
-                  <div style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 40%)",
-                    opacity: 0,
-                    transition: "opacity 0.5s ease"
-                  }}></div>
-                </div>
+        <div
+          className="popular-destinations-stage"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured popular destinations"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Left Secondary Card (Bottom-aligned) */}
+          <button
+            type="button"
+            className="pd-stage-side pd-stage-side--left"
+            onClick={showPrev}
+            aria-label={`Focus ${prevDest.heading}`}
+          >
+            <div className="pd-stage-side-media pd-card-shine">
+              <img
+                src={prevDest.image || fallbackCardImage}
+                alt={prevDest.heading}
+                loading="eager"
+                decoding="async"
+                onError={handleImgError}
+              />
+            </div>
+            <div className="pd-stage-side-meta">
+              <h3>{prevDest.heading}</h3>
+              <p>
+                <MapPin size={14} strokeWidth={2} aria-hidden="true" />
+                <span>{prevDest.location || 'Polavaram, Andhra Pradesh'}</span>
+              </p>
+            </div>
+          </button>
 
-                <div
-                  style={{
-                    padding: "1.5rem 1.5rem 0",
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    position: "relative",
-                    background: "white"
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontSize: "1.2rem",
-                      fontWeight: "700",
-                      color: "#1a1a2e",
-                      marginBottom: "0.5rem",
-                      fontFamily: "Georgia, serif",
-                      lineHeight: "1.3",
-                      transition: "all 0.3s ease"
-                    }}
-                  >
-                    {dest.heading}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.88rem",
-                      color: "#6b7280",
-                      margin: 0,
-                      lineHeight: "1.6",
-                      flex: 1
-                    }}
-                  >
-                    {dest.description}
-                  </p>
-                </div>
-
-                <div
-                  className="pd-explore-btn"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "1rem 2.5rem",
-                    background: "#f8f9fc",
-                    fontSize: "1rem",
-                    fontWeight: "600",
-                    color: "black",
-                    height: "50px",
-                    border: "none",
-                    transition: "all 0.3s ease",
-                    marginTop: "auto",
-                    borderRadius: "100px",
-                    letterSpacing: "0.5px"
-                  }}
-                >
-                  <span>Explore</span>
-                  <span style={{ fontSize: "18px" }}>→</span>
-                </div>
+          {/* Center Featured Highlight Card */}
+          <Link
+            to={`/destination/${centerDest.id}`}
+            key={centerDest.id}
+            className="pd-stage-hero pd-card-shine"
+          >
+            <img
+              src={centerDest.image || fallbackCardImage}
+              alt={centerDest.heading}
+              className="pd-stage-hero-img"
+              loading="eager"
+              decoding="async"
+              onError={handleImgError}
+            />
+            <div className="pd-stage-hero-scrim" aria-hidden="true" />
+            <div className="pd-stage-hero-content">
+              <div className="pd-stage-hero-text">
+                <h3>{centerDest.heading}</h3>
+                <p>
+                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                  <span>{centerDest.location || 'Polavaram, Andhra Pradesh'}</span>
+                </p>
               </div>
-            </Link>
-          ))}
+              <span className="pd-stage-hero-cta">
+                <span>Explore</span>
+                <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Right Secondary Card (Top-aligned) */}
+          <button
+            type="button"
+            className="pd-stage-side pd-stage-side--right"
+            onClick={showNext}
+            aria-label={`Focus ${nextDest.heading}`}
+          >
+            <div className="pd-stage-side-media pd-card-shine">
+              <img
+                src={nextDest.image || fallbackCardImage}
+                alt={nextDest.heading}
+                loading="eager"
+                decoding="async"
+                onError={handleImgError}
+              />
+            </div>
+            <div className="pd-stage-side-meta">
+              <h3>{nextDest.heading}</h3>
+              <p>
+                <MapPin size={14} strokeWidth={2} aria-hidden="true" />
+                <span>{nextDest.location || 'Polavaram, Andhra Pradesh'}</span>
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <div className="pd-stage-controls">
+          <button
+            type="button"
+            className="pd-stage-arrow"
+            onClick={showPrev}
+            aria-label="Previous popular destination"
+          >
+            <ChevronLeft size={19} strokeWidth={2.1} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="pd-stage-arrow"
+            onClick={showNext}
+            aria-label="Next popular destination"
+          >
+            <ChevronRight size={19} strokeWidth={2.1} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

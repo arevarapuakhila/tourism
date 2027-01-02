@@ -1,0 +1,330 @@
+/* ===== POLAVARAM MAP PAGE — CLEAN LIGHT EDITORIAL LAYOUT ===== */
+
+.pm-page {
+  background: var(--pt-ivory, #F7F5EF);
+  color: var(--pt-ink, #111111);
+  font-family: var(--pt-font-body, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  min-height: 100vh;
+}
+
+.pm-container {
+  width: min(100% - 2rem, 1280px);
+  margin: 0 auto;
+}
+
+/* Header */
+.pm-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F5EF 100%);
+  border-bottom: 1px solid var(--pt-border, rgba(217, 199, 163, 0.55));
+  padding: 2rem 0 1.85rem;
+}
+
+.pm-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: #5B6472;
+  margin-bottom: 1.15rem;
+}
+
+.pm-breadcrumb a {
+  color: var(--pt-forest-mid, #214E8A);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pm-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.pm-breadcrumb-sep {
+  display: inline-flex;
+  align-items: center;
+  color: #9AA5B1;
+}
+
+.pm-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  flex-wrap: wrap;
+}
+
+.pm-hero-copy {
+  max-width: 680px;
+  min-width: 0;
+}
+
+.pm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(213, 168, 91, 0.16);
+  border: 1px solid rgba(213, 168, 91, 0.45);
+  color: #8A6118;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.pm-title {
+  font-family: var(--pt-font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--pt-ink, #111111);
+  margin: 0 0 0.55rem;
+}
+
+.pm-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #4B5563;
+  margin: 0;
+}
+
+.pm-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pm-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--pt-border, rgba(217, 199, 163, 0.6));
+  box-shadow: var(--pt-shadow-sm, 0 4px 14px rgba(15, 23, 42, 0.05));
+}
+
+.pm-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(33, 78, 138, 0.08);
+  color: var(--pt-forest-mid, #214E8A);
+  flex-shrink: 0;
+}
+
+.pm-stat strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--pt-ink, #111111);
+  line-height: 1.25;
+}
+
+.pm-stat > div span {
+  display: block;
+  font-size: 0.74rem;
+  color: #5B6472;
+}
+
+/* Map section (reuses Home ExplorePolavaramMap styling) */
+.pm-map-section {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.pm-map-section .explore-map-layout {
+  margin-top: 0;
+  grid-template-columns: minmax(20rem, 25.5rem) minmax(0, 1fr);
+}
+
+.pm-map-section .explore-map-stage,
+.pm-map-section .explore-map-canvas {
+  min-height: 37rem;
+}
+
+.pm-map-section .explore-map-results {
+  max-height: 15.5rem;
+}
+
+/* Useful next links under map */
+.pm-links-section {
+  padding: 0 0 3.25rem;
+}
+
+.pm-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.pm-link-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--pt-border, rgba(217, 199, 163, 0.58));
+  box-shadow: var(--pt-shadow-sm, 0 4px 14px rgba(15, 23, 42, 0.05));
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.pm-link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pt-shadow-md, 0 10px 24px rgba(15, 23, 42, 0.08));
+  border-color: rgba(213, 168, 91, 0.78);
+}
+
+.pm-link-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(33, 78, 138, 0.08);
+  color: var(--pt-forest-mid, #214E8A);
+  flex-shrink: 0;
+}
+
+.pm-link-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.pm-link-card-body h2 {
+  font-family: var(--pt-font-display, 'Playfair Display', Georgia, serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--pt-ink, #111111);
+  margin: 0 0 0.25rem;
+}
+
+.pm-link-card-body p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #4B5563;
+  margin: 0;
+}
+
+.pm-link-card-arrow {
+  color: var(--pt-forest-mid, #214E8A);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.pm-back-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.pm-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(33, 78, 138, 0.35);
+  color: var(--pt-forest-mid, #214E8A);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--pt-shadow-sm, 0 4px 14px rgba(15, 23, 42, 0.04));
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pm-back-btn:hover {
+  background: var(--pt-forest-mid, #214E8A);
+  border-color: var(--pt-forest-mid, #214E8A);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.pm-page a:focus-visible {
+  outline: 2px solid var(--pt-forest-mid, #214E8A);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .pm-map-section .explore-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pm-map-section .explore-map-stage,
+  .pm-map-section .explore-map-canvas {
+    min-height: 26rem;
+  }
+
+  .pm-links-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pm-container {
+    width: min(100% - 1.5rem, 1280px);
+  }
+
+  .pm-hero {
+    padding: 1.35rem 0 1.4rem;
+  }
+
+  .pm-hero-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .pm-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.6rem 0.65rem;
+  }
+
+  .pm-stat-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pm-stat strong {
+    font-size: 0.82rem;
+  }
+
+  .pm-stat > div span {
+    font-size: 0.68rem;
+  }
+
+  .pm-map-section {
+    padding: 1.1rem 0 2rem;
+  }
+
+  .pm-map-section .explore-map-stage,
+  .pm-map-section .explore-map-canvas {
+    min-height: 22rem;
+  }
+
+  .pm-back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-link-card,
+  .pm-back-btn {
+    transition: none;
+  }
+}

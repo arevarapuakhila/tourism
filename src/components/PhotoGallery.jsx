@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { SectionHeader } from './HomeSectionHelpers';
 import { photoGallery } from '../data/content';
 
-const PhotoGallery = () => {
+const PhotoGallery = ({ id }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isAutoplayPaused, setIsAutoplayPaused] = useState(() => (
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -12,7 +13,9 @@ const PhotoGallery = () => {
   const showNext = () => setActiveSlide(index => (index + 1) % photoGallery.length);
 
   useEffect(() => {
-    if (isAutoplayPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isAutoplayPaused || prefersReducedMotion) return undefined;
 
     const intervalId = window.setInterval(() => {
       setActiveSlide(index => (index + 1) % photoGallery.length);
@@ -22,7 +25,7 @@ const PhotoGallery = () => {
   }, [isAutoplayPaused]);
 
   return (
-    <section className="section photo-gallery-section">
+    <section id={id} className="section photo-gallery-section">
       <div className="container">
         <div className="container-xl" style={{ margin: '0 auto' }}>
           <SectionHeader heading="Photo Gallery" description="Photographs that capture the spirit and splendour of Land of Riches." />
@@ -37,9 +40,9 @@ const PhotoGallery = () => {
                   className="gallery-slide"
                   aria-label={`${item.heading}: ${item.description}`}
                   aria-hidden={activeSlide !== index}
-                  tabIndex={activeSlide === index ? 0 : -1}
+                  inert={activeSlide !== index}
                 >
-                  <img src={item.image} alt={item.heading} loading="lazy" />
+                  <img src={item.image} alt={item.heading} loading="eager" decoding="async" />
                   <div className="gallery-slide-caption">
                     <h3>{item.heading}</h3>
                     <p>{item.description}</p>
@@ -48,10 +51,10 @@ const PhotoGallery = () => {
               ))}
             </div>
             <button type="button" className="gallery-slide-control gallery-slide-previous" onClick={showPrevious} aria-label="Previous photo">
-              <span aria-hidden="true">‹</span>
+              <ChevronLeft size={20} strokeWidth={2.2} aria-hidden="true" />
             </button>
             <button type="button" className="gallery-slide-control gallery-slide-next" onClick={showNext} aria-label="Next photo">
-              <span aria-hidden="true">›</span>
+              <ChevronRight size={20} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
           <div className="gallery-slide-indicators" role="group" aria-label="Choose a photo">
@@ -71,8 +74,10 @@ const PhotoGallery = () => {
             className="gallery-autoplay-toggle"
             onClick={() => setIsAutoplayPaused(paused => !paused)}
             aria-pressed={isAutoplayPaused}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
           >
-            {isAutoplayPaused ? 'Play slides' : 'Pause slides'}
+            {isAutoplayPaused ? <Play size={14} strokeWidth={2.2} aria-hidden="true" /> : <Pause size={14} strokeWidth={2.2} aria-hidden="true" />}
+            <span>{isAutoplayPaused ? 'Play slides' : 'Pause slides'}</span>
           </button>
         </div>
       </div>

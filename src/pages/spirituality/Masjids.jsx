@@ -1,81 +1,142 @@
-import React, { useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { ArrowRight, MapPin, Search, X } from 'lucide-react';
+import SacredShowcaseCarousel from '../../components/SacredShowcaseCarousel';
+import {
+  SacredPhotoGallery,
+  SacredVideoGallery
+} from '../../components/SacredMediaSections';
+import {
+  masjidGalleryPhotos,
+  masjidItems,
+  masjidVideos
+} from '../../data/spiritualityPlaces';
+import masjidBackdrop from '../../assets/images/masjids-background.webp';
 import './Spirituality.css';
-
-const masjidItems = [
-  { title: 'Royal Mosque (Pedda Masjid)', image: 'https://praysalat.com/assets/images/mosque/6887c114e2a0435.jpg', description: 'A prominent mosque and peaceful place of prayer for the local community.', link: '#' },
-  { title: 'Ghazi Syed Ababakarsha Masjid', image: 'https://praysalat.com/assets/images/mosque/6887d3680bd1331.jpg', description: 'A respected masjid serving worshippers and the surrounding community.', link: '#' },
-  { title: 'Masjid-E-Ahl-E-Hadees', image: 'https://praysalat.com/assets/images/mosque/6887bafa2953839.jpg', description: 'A masjid offering a serene setting for prayer and reflection.', link: '#' },
-  { title: 'Noor Masjid', image: 'https://praysalat.com/assets/images/mosque/6887ce176c2b049.jpg', description: 'A welcoming mosque and spiritual centre for the local community.', link: '#' },
-  { title: 'Dal Galli Masjid', image: 'https://praysalat.com/assets/images/mosque/688abe390182c17.jpg', description: 'A neighbourhood masjid providing a peaceful place for worship.', link: '#' }
-];
+import './Temples.css';
 
 const Masjids = () => {
-  useEffect(() => {
-    const fadeElements = document.querySelectorAll('.fade-in');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredMasjids = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return masjidItems;
+    return masjidItems.filter((item) =>
+      `${item.title} ${item.location} ${item.description}`.toLowerCase().includes(query)
     );
-    fadeElements.forEach((el) => observer.observe(el));
-    const fallbackTimer = setTimeout(() => {
-      fadeElements.forEach((el) => el.classList.add('visible'));
-    }, 500);
-    return () => { clearTimeout(fallbackTimer); observer.disconnect(); };
-  }, []);
+  }, [searchQuery]);
 
   return (
-    <div className="spirituality-page">
+    <div className="spirituality-page masjids-page sacred-theme--masjids">
       <Helmet>
-        <title>Masjids in East Godavari | East Godavari Tourism</title>
-        <meta name="description" content="Experience the peaceful ambiance of East Godavari's mosques - tranquil abodes of prayer." />
+        <title>Masjids in Polavaram District | Polavaram Tourism</title>
+        <meta
+          name="description"
+          content="Experience masjids in and beside Polavaram District—Polavaram town, Kovvur, Jangareddygudem, and Amberpeta—with photo gallery, YouTube mosque architecture videos, and real hospitality services."
+        />
       </Helmet>
 
-      {/* Hero Section */}
-      
+      <SacredShowcaseCarousel
+        items={masjidItems}
+        heading="Explore Masjids"
+        subtitle="Discover peaceful masjids serving daily prayers and gatherings in and beside Polavaram District"
+        backdropImage={masjidBackdrop}
+        theme="masjids"
+        ariaLabel="Explore Masjids Showcase"
+        ctaLabel="View Details"
+        headingTag="h1"
+      />
 
-      {/* Cards Section */}
-      <section className="spirituality-items-section" style={{ background: '#F0FFF4' }}>
+      <section className="sacred-directory-section masjids-directory-section" aria-labelledby="explore-masjids-dir-heading">
         <div className="container">
-          <div className="spirituality-items-header fade-in">
-            <h2>Explore Masjids</h2>
-            <p>Discover the peaceful mosques that reflect the rich Islamic heritage of East Godavari</p>
+          <div className="temples-directory-header">
+            <div>
+              <span className="sacred-section-eyebrow">Polavaram District &amp; Corridor</span>
+              <h2 id="explore-masjids-dir-heading">Explore Masjids</h2>
+              <p>Tranquil houses of prayer located in Polavaram town and its nearest Kovvur and Jangareddygudem gateways</p>
+            </div>
+
+            <div className="temples-search-wrap">
+              <label className="sr-only" htmlFor="masjids-search">Search masjids</label>
+              <Search size={16} strokeWidth={2} className="temples-search-icon" aria-hidden="true" />
+              <input
+                id="masjids-search"
+                type="search"
+                className="temples-search-input"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Search Polavaram masjids..."
+                aria-label="Search masjids"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="temples-search-clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear masjid search"
+                >
+                  <X size={14} strokeWidth={2.2} aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
-          <div className="spirituality-items-grid">
-            {masjidItems.map((item, i) => (
+
+          <div className="sacred-directory-grid masjids-directory-grid">
+            {filteredMasjids.map((item) => (
               <Link
-                key={i}
+                key={item.id}
                 to={item.link}
-                className="spirituality-subcategory-card fade-in"
-                style={{ animationDelay: `${i * 0.1}s` }}
+                className="sacred-place-card"
+                aria-label={`View Details for ${item.title}`}
               >
-                <div className="spirituality-card-image-wrapper">
-                  <img src={item.image} alt={item.title} loading="lazy" />
-                  <div className="spirituality-card-image-overlay"></div>
-                  <span className="spirituality-card-badge" style={{ color: '#2E8B57' }}>Masjid</span>
+                <div className="sacred-place-card__media">
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                  <span className="sacred-place-card__tier">{item.badge}</span>
                 </div>
-                <div className="spirituality-subcategory-card-content">
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
-                </div>
-                <div className="spirituality-card-explore-btn">
-                  <span>Explore</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                <div className="sacred-place-card__body">
+                  <h3>{item.title}</h3>
+                  <p className="sacred-place-card__loc">
+                    <MapPin size={14} strokeWidth={2.1} aria-hidden="true" />
+                    <span>{item.location}</span>
+                  </p>
+                  <p className="sacred-place-card__desc">{item.description}</p>
+                  <span className="sacred-place-card__cta">
+                    <span>View Masjid Details</span>
+                    <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             ))}
           </div>
+
+          {filteredMasjids.length === 0 && (
+            <div className="temples-empty-state" role="status">
+              <p>No masjids match your search query.</p>
+              <button type="button" onClick={() => setSearchQuery('')}>
+                Show all masjids
+              </button>
+            </div>
+          )}
         </div>
       </section>
+
+      <SacredPhotoGallery
+        theme="masjids"
+        layout="paired-carousel"
+        eyebrow="Masjid Photo Gallery"
+        heading="Spaces of Stillness &amp; Prayer"
+        subtitle="Community masjids across Polavaram, Kovvur, Jangareddygudem, and Amberpeta"
+        photos={masjidGalleryPhotos}
+      />
+
+      <SacredVideoGallery
+        theme="masjids"
+        eyebrow="Masjid Video Gallery"
+        heading="Islamic Architecture &amp; Heritage Tours"
+        subtitle="Watch curated YouTube walkthroughs celebrating serene mosque design and heritage"
+        videos={masjidVideos}
+      />
     </div>
   );
 };

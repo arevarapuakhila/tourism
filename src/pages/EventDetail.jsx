@@ -24,6 +24,7 @@ const EventDetail = () => {
         <img 
           src={event.image}
           alt={event.heading} 
+          decoding="async"
           style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}
         />
         <EventImageCredit
@@ -100,7 +101,7 @@ const EventDetail = () => {
             color:'#4F5051',
             marginBottom:'1.5rem'
           }}>
-            {event.longDesc || event.description || "Experience this unique cultural event in East Godavari."}
+            {event.longDesc || event.description || "Experience this unique cultural event in Polavaram."}
           </p>
         </div>
 
@@ -128,7 +129,7 @@ const EventDetail = () => {
                 <>
                   <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Traditional cultural experience</li>
                   <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Community participation</li>
-                  <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Authentic East Godavari heritage</li>
+                  <li style={{padding:'0.75rem 0',borderBottom:'1px solid #eee',color:'#4F5051'}}>• Authentic Polavaram heritage</li>
                 </>
               )}
             </ul>
@@ -150,6 +151,8 @@ const EventDetail = () => {
                     <img 
                       src={relatedEvent.image} 
                       alt={relatedEvent.heading} 
+                      loading="eager"
+                      decoding="async"
                       style={{width:'150px',height:'150px',objectFit:'cover',borderRadius:'8px',boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}}
                     />
                     <div>
@@ -157,7 +160,7 @@ const EventDetail = () => {
                         <h4 style={{margin:'0 0 0.25rem 0',fontSize:'1.1rem',color:'#333'}}>{relatedEvent.heading}</h4>
                       </Link>
                       <p style={{margin:'0 0 0.25rem 0',fontSize:'0.9rem',color:'#666'}}>{relatedEvent.description}</p>
-                      <span style={{fontSize:'0.85rem',color:'#FF9D00'}}>{relatedEvent.date}</span>
+                      <span style={{fontSize:'0.85rem',color:'#111111',fontWeight:'600'}}>{relatedEvent.date}</span>
                       <EventImageCredit
                         attribution={relatedEvent.imageAttribution}
                         className="event-image-credit--inline"
@@ -171,18 +174,20 @@ const EventDetail = () => {
 
         {/* Plan Your Visit Button */}
         <div style={{textAlign:'center',marginTop:'2rem'}}>
-          <button style={{
+          <Link to="/plan-trip" style={{
+            display: 'inline-block',
+            textDecoration: 'none',
             padding:'1rem 3rem',
-            border:'none',
-            background:'#FF9D00',
-            color:'white',
+            border:'1px solid rgba(213, 168, 91, 0.55)',
+            background:'linear-gradient(135deg, #163663 0%, #214E8A 55%, #2D68A8 100%)',
+            color:'#FFFFFF',
             borderRadius:'30px',
             fontSize:'1rem',
             cursor:'pointer',
-            fontWeight:'500'
+            fontWeight:'600'
           }}>
             Plan Your Visit
-          </button>
+          </Link>
         </div>
       </div>
     </div>

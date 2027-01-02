@@ -1,0 +1,202 @@
+/* ===== INTERACTIVE BANNER BUTTERFLY FLIGHT ===== */
+
+.banner-butterflies-layer {
+  --breeze-x: 0px;
+  --breeze-y: 0px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--breeze-x), var(--breeze-y), 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-butterflies-layer--carousel {
+  z-index: 4;
+}
+
+.banner-butterfly-flight {
+  position: absolute;
+  left: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.24));
+}
+
+.banner-butterfly-wing-wrap {
+  width: 100%;
+  height: auto;
+  transform-origin: 48% 58%;
+  animation: butterfly-wing-flutter var(--flutter-duration, 440ms) ease-in-out infinite alternate;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+}
+
+.banner-butterfly-flight.is-boosted .banner-butterfly-wing-wrap {
+  animation-duration: 180ms;
+  transform: translateY(-18px) scale(1.14) rotate(-8deg);
+  filter: drop-shadow(0 0 12px rgba(245, 158, 45, 0.72));
+}
+
+.banner-butterflies-layer .banner-butterfly-img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Staggered organic left-to-right wind lanes */
+.banner-butterfly-flight.lane-high {
+  top: 10%;
+  width: clamp(64px, 7.2vw, 106px);
+  animation: butterfly-glide-high 15.5s linear infinite;
+  animation-delay: -2.5s;
+}
+
+.banner-butterfly-flight.lane-mid {
+  top: 29%;
+  width: clamp(78px, 8.8vw, 126px);
+  animation: butterfly-glide-mid 19.5s linear infinite;
+  animation-delay: -10.2s;
+}
+
+.banner-butterfly-flight.lane-low {
+  top: 50%;
+  width: clamp(54px, 6vw, 88px);
+  animation: butterfly-glide-low 17s linear infinite;
+  animation-delay: -6.4s;
+}
+
+@keyframes butterfly-glide-high {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14vw, 14px, 0) rotate(-6deg);
+  }
+  8% {
+    opacity: 0.96;
+  }
+  25% {
+    transform: translate3d(20vw, -16px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(50vw, 10px, 0) rotate(-7deg);
+  }
+  75% {
+    transform: translate3d(82vw, -18px, 0) rotate(5deg);
+  }
+  92% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(114vw, 6px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes butterfly-glide-mid {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16vw, -10px, 0) rotate(4deg);
+  }
+  7% {
+    opacity: 0.98;
+  }
+  28% {
+    transform: translate3d(22vw, 20px, 0) rotate(-8deg);
+  }
+  54% {
+    transform: translate3d(52vw, -18px, 0) rotate(6deg);
+  }
+  78% {
+    transform: translate3d(80vw, 14px, 0) rotate(-6deg);
+  }
+  93% {
+    opacity: 0.98;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(114vw, -8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes butterfly-glide-low {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 8px, 0) rotate(-4deg);
+  }
+  8% {
+    opacity: 0.92;
+  }
+  30% {
+    transform: translate3d(26vw, -14px, 0) rotate(5deg);
+  }
+  58% {
+    transform: translate3d(56vw, 16px, 0) rotate(-6deg);
+  }
+  82% {
+    transform: translate3d(86vw, -10px, 0) rotate(4deg);
+  }
+  93% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(114vw, 10px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes butterfly-wing-flutter {
+  0% {
+    transform: scale(1, 1) skewY(0deg) rotate(0deg);
+  }
+  100% {
+    transform: scale(0.84, 1.07) skewY(-6deg) rotate(3deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-butterfly-flight.lane-high {
+    width: clamp(46px, 11vw, 72px);
+    top: 8%;
+  }
+
+  .banner-butterfly-flight.lane-mid {
+    width: clamp(56px, 13vw, 86px);
+    top: 26%;
+  }
+
+  .banner-butterfly-flight.lane-low {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-butterflies-layer {
+    transform: none;
+    transition: none;
+  }
+
+  .banner-butterfly-flight,
+  .banner-butterfly-wing-wrap {
+    animation: none;
+  }
+
+  .banner-butterfly-flight.lane-high {
+    top: 14%;
+    left: 14%;
+    opacity: 0.85;
+  }
+
+  .banner-butterfly-flight.lane-mid {
+    top: 26%;
+    left: 72%;
+    opacity: 0.9;
+  }
+
+  .banner-butterfly-flight.lane-low {
+    display: none;
+  }
+}

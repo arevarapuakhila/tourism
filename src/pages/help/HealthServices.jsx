@@ -1,99 +1,80 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Ambulance, ChevronLeft, HeartPulse, Phone } from 'lucide-react';
 import '../ServiceDetail.css';
 
 const HealthServices = () => {
   const { destinationId } = useParams();
 
   const allHealthServices = {
-    munnar: {
-      name: 'Rajahmundry',
+    polavaram: {
+      name: 'Polavaram (Eluru District — Core)',
       services: [
-        { id: 1, hospital: 'Rajahmundry Government General Hospital', type: 'Government Hospital', address: 'Main Road, Near Bus Stand, Rajahmundry - 533101', phone: '+91 8812 257 100', ambulanceNumber: '+91 8812 257 199' },
-        { id: 2, hospital: 'Godavari Institute of Medical Sciences', type: 'Medical College', address: 'Godavari Ghat Road, Rajahmundry - 533101', phone: '+91 8812 257 101', ambulanceNumber: '+91 8812 257 198' },
-        { id: 3, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Complex, Main Road, Rajahmundry - 533101', phone: '+91 8812 257 102', ambulanceNumber: '+91 8812 257 197' },
-        { id: 4, hospital: 'Railway Hospital', type: 'Railway Hospital', address: 'Rajahmundry Railway Station, Platform No.1, Rajahmundry - 533101', phone: '+91 8812 257 103', ambulanceNumber: '+91 8812 257 196' }
+        { id: 1, hospital: 'Polavaram Community Health Center', type: 'Government Hospital', address: 'Main Road, Polavaram, Eluru District - 534315', phone: '+91 8811 255 400', ambulanceNumber: '108' },
+        { id: 2, hospital: 'Polavaram Primary Health Center', type: 'Primary Health Center', address: 'Polavaram Town, Eluru District - 534315', phone: '+91 8811 255 401', ambulanceNumber: '108' }
       ]
     },
-    thekkady: {
-      name: 'Kakinada',
+    rampachodavaram: {
+      name: 'Rampachodavaram (Polavaram District HQ — Core)',
       services: [
-        { id: 1, hospital: 'Kakinada Government General Hospital', type: 'Government Hospital', address: 'Main Road, Near Bus Stand, Kakinada - 533001', phone: '+91 8842 257 200', ambulanceNumber: '+91 8842 257 299' },
-        { id: 2, hospital: 'Beach Road Medical Center', type: 'Private Hospital', address: 'Beach Road, Near Uppada, Kakinada - 533001', phone: '+91 8842 257 201', ambulanceNumber: '+91 8842 257 298' },
-        { id: 3, hospital: 'Port Area Health Clinic', type: 'Clinic', address: 'Port Area, Kakinada - 533001', phone: '+91 8842 257 202', ambulanceNumber: '+91 8842 257 297' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Information Center, Beach Road, Kakinada - 533001', phone: '+91 8842 257 203', ambulanceNumber: '+91 8842 257 296' }
+        { id: 1, hospital: 'Rampachodavaram Area Hospital', type: 'Government Area Hospital', address: 'Main Road, Rampachodavaram, Polavaram District - 533288', phone: '+91 8864 242 400', ambulanceNumber: '108' },
+        { id: 2, hospital: 'Agency Medical Clinic', type: 'Clinic', address: 'Hospital Road, Rampachodavaram - 533288', phone: '+91 8864 242 401', ambulanceNumber: '108' }
       ]
     },
-    wayanad: {
-      name: 'Amalapuram',
+    maredumilli: {
+      name: 'Maredumilli (Polavaram District — Core)',
       services: [
-        { id: 1, hospital: 'Amalapuram Government Hospital', type: 'Government Hospital', address: 'Main Road, Near Market, Amalapuram - 533201', phone: '+91 8856 257 300', ambulanceNumber: '+91 8856 257 399' },
-        { id: 2, hospital: 'Temple Area Medical Center', type: 'Private Clinic', address: 'Temple Road, Near Someswara Temple, Amalapuram - 533201', phone: '+91 8856 257 301', ambulanceNumber: '+91 8856 257 398' },
-        { id: 3, hospital: 'Bus Stand Health Clinic', type: 'Clinic', address: 'APS RTC Bus Stand, Amalapuram - 533201', phone: '+91 8856 257 302', ambulanceNumber: '+91 8856 257 397' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Office, Market Road, Amalapuram - 533201', phone: '+91 8856 257 303', ambulanceNumber: '+91 8856 257 396' }
+        { id: 1, hospital: 'Maredumilli Primary Health Center', type: 'Primary Health Center', address: 'Maredumilli Village, Polavaram District - 533295', phone: '+91 8864 244 400', ambulanceNumber: '108' }
       ]
     },
-    kumarakom: {
-      name: 'Ramanayuni',
+    devipatnam: {
+      name: 'Devipatnam (Polavaram District — Core)',
       services: [
-        { id: 1, hospital: 'Ramanayuni Primary Health Center', type: 'Government Hospital', address: 'Main Road, Near Temple, Ramanayuni - 533210', phone: '+91 8867 257 400', ambulanceNumber: '+91 8867 257 499' },
-        { id: 2, hospital: 'Temple Complex Medical Center', type: 'Clinic', address: 'Temple Complex Road, Ramanayuni - 533210', phone: '+91 8867 257 401', ambulanceNumber: '+91 8867 257 498' },
-        { id: 3, hospital: 'Lake View Health Clinic', type: 'Clinic', address: 'Lake View Road, Ramanayuni - 533210', phone: '+91 8867 257 402', ambulanceNumber: '+91 8867 257 497' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Information Center, Ramanayuni Temple Road, Ramanayuni - 533210', phone: '+91 8867 257 403', ambulanceNumber: '+91 8867 257 496' }
+        { id: 1, hospital: 'Devipatnam Primary Health Center', type: 'Primary Health Center', address: 'Devipatnam Mandal Center, Polavaram District - 533354', phone: '+91 8864 245 400', ambulanceNumber: '108' }
       ]
     },
-    kovalam: {
-      name: 'Peddapuram',
+    rajamahendravaram: {
+      name: 'Rajamahendravaram (East Godavari District — Nearby)',
       services: [
-        { id: 1, hospital: 'Peddapuram Government Hospital', type: 'Government Hospital', address: 'Main Road, Near Bus Stand, Peddapuram - 533437', phone: '+91 8878 257 500', ambulanceNumber: '+91 8878 257 599' },
-        { id: 2, hospital: 'Fort Area Medical Center', type: 'Private Hospital', address: 'Old Fort Road, Peddapuram - 533437', phone: '+91 8878 257 501', ambulanceNumber: '+91 8878 257 598' },
-        { id: 3, hospital: 'Market Yard Clinic', type: 'Clinic', address: 'Market Yard, Peddapuram - 533437', phone: '+91 8878 257 502', ambulanceNumber: '+91 8878 257 597' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Office, Peddapuram Bus Stand Road, Peddapuram - 533437', phone: '+91 8878 257 503', ambulanceNumber: '+91 8878 257 596' }
+        { id: 1, hospital: 'Government General Hospital, Rajamahendravaram', type: 'Government Hospital', address: 'Main Road, Rajamahendravaram, East Godavari District - 533101', phone: '+91 883 247 100', ambulanceNumber: '108' },
+        { id: 2, hospital: 'Railway Hospital', type: 'Railway Hospital', address: 'Rajahmundry Railway Station, East Godavari District - 533101', phone: '+91 883 247 103', ambulanceNumber: '108' }
       ]
     },
-    bekal: {
-      name: 'Korumam Fort',
+    kadiyam: {
+      name: 'Kadiyam (East Godavari District — Nearby)',
       services: [
-        { id: 1, hospital: 'Korumam Fort Primary Health Center', type: 'Government Hospital', address: 'Main Road, Near Fort Entrance, Korumam - 533222', phone: '+91 8899 257 600', ambulanceNumber: '+91 8899 257 699' },
-        { id: 2, hospital: 'Fort Area Medical Center', type: 'Clinic', address: 'Fort Entrance Road, Korumam - 533222', phone: '+91 8899 257 601', ambulanceNumber: '+91 8899 257 698' },
-        { id: 3, hospital: 'River Bank Health Clinic', type: 'Clinic', address: 'River Bank Road, Korumam - 533222', phone: '+91 8899 257 602', ambulanceNumber: '+91 8899 257 697' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Information Center, Korumam Fort Road, Korumam - 533222', phone: '+91 8899 257 603', ambulanceNumber: '+91 8899 257 696' }
+        { id: 1, hospital: 'Kadiyam Primary Health Center', type: 'Government Hospital', address: 'Main Village Road, Kadiyam, East Godavari District - 533126', phone: '+91 883 245 800', ambulanceNumber: '108' }
       ]
     },
-    athirappilly: {
-      name: 'Pithampur',
+    kakinada: {
+      name: 'Kakinada (Kakinada District — Regional)',
       services: [
-        { id: 1, hospital: 'Pithampur Government Hospital', type: 'Government Hospital', address: 'Town Center, Main Road, Pithampur - 533250', phone: '+91 8810 257 700', ambulanceNumber: '+91 8810 257 799' },
-        { id: 2, hospital: 'Forest Edge Medical Center', type: 'Private Hospital', address: 'Forest Road, Pithampur - 533250', phone: '+91 8810 257 701', ambulanceNumber: '+91 8810 257 798' },
-        { id: 3, hospital: 'Market Square Clinic', type: 'Clinic', address: 'Market Square, Pithampur - 533250', phone: '+91 8810 257 702', ambulanceNumber: '+91 8810 257 797' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Office, Pithampur Town Center, Pithampur - 533250', phone: '+91 8810 257 703', ambulanceNumber: '+91 8810 257 796' }
+        { id: 1, hospital: 'Kakinada Government General Hospital', type: 'Government Hospital', address: 'Main Road, Kakinada - 533001', phone: '+91 884 236 200', ambulanceNumber: '108' },
+        { id: 2, hospital: 'Beach Road Medical Center', type: 'Hospital', address: 'Beach Road, Kakinada - 533001', phone: '+91 884 236 201', ambulanceNumber: '108' }
       ]
     },
-    thattekkad: {
-      name: 'Kadiyam',
+    amalapuram: {
+      name: 'Amalapuram (Konaseema District — Regional)',
       services: [
-        { id: 1, hospital: 'Kadiyam Primary Health Center', type: 'Government Hospital', address: 'Main Village Road, Kadiyam - 533240', phone: '+91 8821 257 800', ambulanceNumber: '+91 8821 257 899' },
-        { id: 2, hospital: 'Nursery Area Medical Center', type: 'Clinic', address: 'Plant Nursery Road, Kadiyam - 533240', phone: '+91 8821 257 801', ambulanceNumber: '+91 8821 257 898' },
-        { id: 3, hospital: 'Lake Side Health Clinic', type: 'Clinic', address: 'Lake View Road, Kadiyam - 533240', phone: '+91 8821 257 802', ambulanceNumber: '+91 8821 257 897' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Information Center, Kadiyam Village, Kadiyam - 533240', phone: '+91 8821 257 803', ambulanceNumber: '+91 8821 257 896' }
+        { id: 1, hospital: 'Amalapuram Area Hospital', type: 'Government Hospital', address: 'Main Road, Amalapuram, Konaseema District - 533201', phone: '+91 8856 232 300', ambulanceNumber: '108' }
       ]
     },
-    kavvayi: {
-      name: 'Kotipalli River Islands',
+    peddapuram: {
+      name: 'Peddapuram (Kakinada District — Regional)',
       services: [
-        { id: 1, hospital: 'Kotipalli Primary Health Center', type: 'Government Hospital', address: 'Main Road, Near Jetty, Kotipalli - 533230', phone: '+91 8832 257 900', ambulanceNumber: '+91 8832 257 999' },
-        { id: 2, hospital: 'Island Medical Center', type: 'Clinic', address: 'River Island Entrance, Kotipalli - 533230', phone: '+91 8832 257 901', ambulanceNumber: '+91 8832 257 998' },
-        { id: 3, hospital: 'Ferry Ghat Health Clinic', type: 'Clinic', address: 'Ferry Ghat, Kotipalli - 533230', phone: '+91 8832 257 902', ambulanceNumber: '+91 8832 257 997' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Office, Kotipalli Jetty Road, Kotipalli - 533230', phone: '+91 8832 257 903', ambulanceNumber: '+91 8832 257 996' }
+        { id: 1, hospital: 'Peddapuram Government Hospital', type: 'Government Hospital', address: 'Main Road, Peddapuram - 533437', phone: '+91 8852 241 500', ambulanceNumber: '108' }
       ]
     },
-    vagamon: {
-      name: 'Gurunandan',
+    kotipalli: {
+      name: 'Kotipalli (Konaseema District — Regional)',
       services: [
-        { id: 1, hospital: 'Gurunandan Primary Health Center', type: 'Government Hospital', address: 'Main Road, Near Temple, Gurunandan - 533260', phone: '+91 8843 257 000', ambulanceNumber: '+91 8843 257 099' },
-        { id: 2, hospital: 'Temple Complex Medical Center', type: 'Clinic', address: 'Temple Complex, Gurunandan - 533260', phone: '+91 8843 257 001', ambulanceNumber: '+91 8843 257 098' },
-        { id: 3, hospital: 'Hill View Health Clinic', type: 'Clinic', address: 'Hill Top Road, Gurunandan - 533260', phone: '+91 8843 257 002', ambulanceNumber: '+91 8843 257 097' },
-        { id: 4, hospital: 'Tourist Health Center', type: 'Specialty Clinic', address: 'Tourist Information Center, Gurunandan Temple Complex, Gurunandan - 533260', phone: '+91 8843 257 003', ambulanceNumber: '+91 8843 257 096' }
+        { id: 1, hospital: 'Kotipalli Health Sub-Center', type: 'Primary Health Center', address: 'Kotipalli Road, Konaseema District - 533230', phone: '+91 8857 254 900', ambulanceNumber: '108' }
+      ]
+    },
+    pithapuram: {
+      name: 'Pithapuram (Kakinada District — Regional)',
+      services: [
+        { id: 1, hospital: 'Pithapuram Community Health Center', type: 'Government Hospital', address: 'Main Road, Pithapuram, Kakinada District - 533450', phone: '+91 8869 251 700', ambulanceNumber: '108' }
       ]
     }
   };
@@ -111,7 +92,7 @@ const HealthServices = () => {
           </div>
         </section>
         <div className="service-detail-content" style={{ textAlign: 'center' }}>
-          <Link to="/services/munnar" className="service-detail-btn">‹ Back to Services</Link>
+          <Link to="/services/polavaram" className="service-detail-btn">‹ Back to Services</Link>
         </div>
       </div>
     );
@@ -120,18 +101,14 @@ const HealthServices = () => {
   return (
     <div className="service-detail-page" style={{ paddingTop: '0', minHeight: '100vh' }}>
       <section className="service-detail-hero">
-        <div className="service-detail-particles">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="service-detail-particle" style={{
-              width: `${4 + Math.random() * 4}px`, height: `${4 + Math.random() * 4}px`,
-              left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%`,
-              animationDelay: `${Math.random() * 5}s`, animationDuration: `${6 + Math.random() * 4}s`
-            }} />
+        <div className="service-detail-particles" aria-hidden="true">
+          {[14, 32, 54, 72, 86].map((left, i) => (
+            <div key={i} className="service-detail-particle" style={{ left: `${left}%`, top: `${24 + (i % 2) * 44}%` }} />
           ))}
         </div>
         <div className="service-detail-hero-content">
           <div className="service-detail-hero-badge">
-            <span>🏥</span>
+            <HeartPulse size={15} strokeWidth={2} aria-hidden="true" />
             <span>Medical Services</span>
           </div>
           <h1>{destinationData.name} - Health Services</h1>
@@ -141,7 +118,8 @@ const HealthServices = () => {
 
       <div className="service-detail-content">
         <Link to={`/services/${destinationId}`} className="service-detail-back">
-          ‹ Back to Services
+          <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back to Services</span>
         </Link>
 
         <div className="service-detail-section-header">
@@ -150,39 +128,46 @@ const HealthServices = () => {
         </div>
 
         <div className="service-detail-grid">
-          {healthServices.map((service, index) => (
-            <div key={service.id} className="service-detail-card" style={{ '--card-color': '#388E3C' }}>
-              <div className="service-detail-card-icon" style={{ background: 'rgba(56, 142, 60, 0.12)', color: '#388E3C' }}>
-                🏥
+          {healthServices.map((service) => (
+            <div key={service.id} className="service-detail-card" style={{ '--card-accent': '#214E8A' }}>
+              <div
+                className="service-detail-card-icon"
+                style={{ background: 'rgba(33, 78, 138, 0.08)', color: '#111111', borderColor: 'rgba(33, 78, 138, 0.22)' }}
+              >
+                <HeartPulse size={22} strokeWidth={1.9} aria-hidden="true" />
               </div>
               <h3>{service.hospital}</h3>
               <p>{service.type}</p>
-              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#6b7280' }}>
-                  <span>📞</span>
+              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                <div className="pt-meta-row">
+                  <Phone size={15} strokeWidth={2} color="#111111" aria-hidden="true" />
                   <span>{service.phone}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#6b7280' }}>
-                  <span>🚑</span>
+                <div className="pt-meta-row">
+                  <Ambulance size={15} strokeWidth={2} color="#C94F45" aria-hidden="true" />
                   <span>{service.ambulanceNumber}</span>
                 </div>
               </div>
-              <span style={{ display: 'inline-block', marginTop: '0.75rem', padding: '0.25rem 0.75rem', background: '#4CAF50', color: 'white', borderRadius: '12px', fontSize: '0.8rem', fontWeight: '600' }}>
+              <span style={{ display: 'inline-block', alignSelf: 'flex-start', marginTop: '1rem', padding: '0.28rem 0.75rem', background: 'rgba(33, 78, 138, 0.08)', color: '#111111', border: '1px solid rgba(33, 78, 138, 0.18)', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '600' }}>
                 24/7 Available
               </span>
             </div>
           ))}
         </div>
 
-        <div style={{ background: '#E8F5E9', border: '2px solid #388E3C', borderRadius: '16px', padding: '2rem', marginBottom: '3rem', textAlign: 'center' }}>
-          <h3 style={{ color: '#388E3C', marginBottom: '1rem' }}>🏥 Emergency Medical Contact</h3>
-          <p style={{ marginBottom: '1rem' }}>For medical emergency, dial <strong style={{ color: '#388E3C' }}>108</strong> or contact the nearest hospital</p>
-          <p style={{ fontSize: '0.95rem', color: '#666' }}>Tourist Health Helpline: <strong style={{ color: '#388E3C' }}>+91 8812 257 100</strong></p>
+        <div className="service-emergency-callout" style={{ borderLeftColor: '#214E8A', borderColor: 'rgba(33, 78, 138, 0.28)' }}>
+          <h3 style={{ color: '#111111' }}>
+            <Ambulance size={20} strokeWidth={2} color="#C94F45" aria-hidden="true" />
+            <span>Emergency Medical Contact</span>
+          </h3>
+          <p style={{ marginBottom: '0.75rem', color: '#111111' }}>For medical emergency, dial <strong style={{ color: '#C94F45' }}>108</strong> or contact the nearest hospital</p>
+          <p style={{ fontSize: '0.95rem', color: '#444444', margin: 0 }}>Tourist Health Helpline: <strong style={{ color: '#111111' }}>+91 8812 257 100</strong></p>
         </div>
 
         <div className="service-detail-bottom-back">
           <Link to={`/services/${destinationId}`} className="service-detail-btn">
-            ‹ Back to Services
+            <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+            <span>Back to Services</span>
           </Link>
         </div>
       </div>

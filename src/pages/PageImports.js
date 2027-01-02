@@ -1,4 +1,4 @@
-import React, { lazy } from 'react';
+import { lazy } from 'react';
 
 export const Destinations = lazy(() => import('./destination/Destinations'));
 export const DestinationDetail = lazy(() => import('./destination/DestinationDetail'));
@@ -9,6 +9,7 @@ export const ExperienceDetail = lazy(() => import('./experience/ExperienceDetail
 export const DestinationDetailPage = lazy(() => import('./destination/DestinationDetailPage'));
 export const PlanTrip = lazy(() => import('./plan-trip/PlanTrip'));
 export const PhotoGallery = lazy(() => import('./PhotoGallery'));
+export const VideoGalleryPage = lazy(() => import('./VideoGalleryPage'));
 export const About = lazy(() => import('./About'));
 export const Contact = lazy(() => import('./plan-trip/Contact'));
 export const WhereToGo = lazy(() => import('./WhereToGo'));
@@ -27,6 +28,6 @@ export const TouristOffice = lazy(() => import('./plan-trip/TouristOffice'));
 export const AllTouristOffices = lazy(() => import('./plan-trip/AllTouristOffices'));
 export const AllTourGuides = lazy(() => import('./plan-trip/AllTourGuides'));
 export const HowToReach = lazy(() => import('./plan-trip/HowToReach'));
-export const EastGodavariMap = lazy(() => import('./plan-trip/EastGodavariMap'));
+export const PolavaramMap = lazy(() => import('./plan-trip/PolavaramMap'));
 export const LivingFacilities = lazy(() => import('./plan-trip/LivingFacilities'));
 export const HospitalityDetail = lazy(() => import('./HospitalityDetail'));

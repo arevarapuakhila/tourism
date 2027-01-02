@@ -1,10 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { SectionHeader } from './HomeSectionHelpers';
-import exploreRajahmundryBridge from '../assets/images/explore-rajahmundry-bridge.jpg';
-import explorePapiHill from '../assets/images/explore-papi-hill.jpg';
-import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.jpg';
-import exploreCoringaWildlife from '../assets/images/explore-coringa-willdlife.jpg';
+import PhotoFeatureCard from './PhotoFeatureCard';
+import stunningWondersBg from '../assets/images/stunning-wonders-bg.jpg';
+import rampachodavaramForest from '../assets/images/rampachodavaram-forest.webp';
+import explorePapiHill from '../assets/images/explore-papi-hill.webp';
+import exploreMaridimilliHill from '../assets/images/explore-maredimilli-hill.webp';
+import chinturuForestRegion from '../assets/images/chinturu-forest-region.webp';
 import './StunningWonders.css';
 
 const wonders = [
@@ -21,49 +22,44 @@ const wonders = [
     link: '/destination-page/maredumilli-forests'
   },
   {
-    heading: 'Godavari Bridges',
-    description: 'See the historic rail and road bridges spanning the Godavari at Rajamahendravaram.',
-    image: exploreRajahmundryBridge,
-    link: '/destination-page/godavari-river-gorge'
+    heading: 'Rampachodavaram',
+    description: 'Discover serene Eastern Ghats forest trails, scenic valleys, and tribal heritage at Rampachodavaram.',
+    image: rampachodavaramForest,
+    link: '/destination-page/rampachodavaram-forest'
   },
   {
-    heading: 'Coringa Wildlife Sanctuary',
-    description: 'Explore mangrove forests, tidal creeks, and rich wildlife near the Godavari estuary.',
-    image: exploreCoringaWildlife,
-    link: '/destination-page/sileru-river'
+    heading: 'Chinturu',
+    description: 'Explore serene river valleys, lush Eastern Ghats forests, and scenic trails in Chinturu.',
+    image: chinturuForestRegion,
+    link: '/destination-page/chinturu-forest-region'
   }
 ];
 
-const StunningWonders = () => (
-  <section className="section stunning-wonders-section">
-    <div className="container">
+const StunningWonders = ({ id }) => (
+  <section id={id} className="section stunning-wonders-section">
+    <div
+      className="stunning-wonders-bg"
+      style={{ backgroundImage: `url(${stunningWondersBg})` }}
+      aria-hidden="true"
+    />
+    <div className="stunning-wonders-veil" aria-hidden="true" />
+    <div className="container stunning-wonders-inner">
       <div className="container-xl stunning-wonders-heading">
         <SectionHeader
           heading="Polavaram's Stunning Wonders"
-          description="Explore the river, hills, and forests that make East Godavari unforgettable."
+          description="Explore the river, hills, and forests that make Polavaram unforgettable."
         />
       </div>
-      <div className="stunning-wonders-grid">
+      <div className="stunning-wonders-grid pt-photo-grid">
         {wonders.map((item) => (
-          <Link
-            key={item.heading}
-            className="destination-card-link home-feature-card-link"
-            to={item.link}
-          >
-            <article className="destination-card">
-              <div className="destination-card__image">
-                <img src={item.image} alt={item.heading} loading="lazy" />
-              </div>
-              <div className="destination-card__content">
-                <h3>{item.heading}</h3>
-                <p>{item.description}</p>
-                <span className="destination-card__explore">
-                  <span>Explore</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </article>
-          </Link>
+          <div className="home-feature-card-link" key={item.heading}>
+            <PhotoFeatureCard
+              to={item.link}
+              image={item.image}
+              title={item.heading}
+              description={item.description}
+            />
+          </div>
         ))}
       </div>
     </div>
